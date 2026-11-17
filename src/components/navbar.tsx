@@ -1,0 +1,154 @@
+"use client";
+
+import * as React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { getAssetUrl } from "@/lib/utils";
+import { ArrowRight, Menu, X } from "lucide-react";
+
+export function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const logoUrl = getAssetUrl("/brand/logo-static.jpg");
+
+  const scrollToTop = (e: React.MouseEvent) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (typeof window !== "undefined" && window.location.hash) {
+      window.history.pushState(null, "", window.location.pathname);
+    }
+  };
+
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      window.history.pushState(null, "", `#${sectionId}`);
+    }
+  };
+
+  return (
+    <div className="sticky top-5 z-40 w-full px-4 flex justify-center pointer-events-none">
+      <header className="pointer-events-auto max-w-fit rounded-full border border-border/80 bg-surface/85 backdrop-blur-md px-3.5 py-1.5 shadow-sm transition-all duration-200 hover:border-border flex items-center gap-3 sm:gap-6">
+        {/* Brand Logo & Title */}
+        <Link
+          href="/"
+          onClick={scrollToTop}
+          className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-full"
+          aria-label="ValidatorVc Home"
+        >
+          {/* Dark Mode Shielded Logo Container */}
+          <div className="w-7 h-7 rounded-full border border-border/60 bg-surface/90 p-0.5 flex items-center justify-center overflow-hidden transition-transform duration-200 group-hover:scale-105">
+            <Image
+              src={logoUrl}
+              alt="ValidatorVc Logo"
+              width={24}
+              height={24}
+              className="w-full h-full object-contain rounded-full"
+              priority
+            />
+          </div>
+          <span className="font-semibold tracking-tight text-foreground text-sm leading-none flex items-center">
+            Validator<span className="text-primary">Vc</span>
+          </span>
+        </Link>
+
+        {/* Desktop Navigation Links */}
+        <nav
+          className="hidden md:flex items-center gap-6 text-xs font-medium text-muted-foreground"
+          aria-label="Main Navigation"
+        >
+          <a
+            href="#how-it-works"
+            onClick={(e) => scrollToSection(e, "how-it-works")}
+            className="hover:text-foreground transition-colors duration-150 cursor-pointer"
+          >
+            How it Works
+          </a>
+          <a
+            href="#sources"
+            onClick={(e) => scrollToSection(e, "sources")}
+            className="hover:text-foreground transition-colors duration-150 cursor-pointer"
+          >
+            100+ Sources
+          </a>
+          <a
+            href="#preview"
+            onClick={(e) => scrollToSection(e, "preview")}
+            className="hover:text-foreground transition-colors duration-150 cursor-pointer"
+          >
+            Audit Preview
+          </a>
+          <a
+            href="#faq"
+            onClick={(e) => scrollToSection(e, "faq")}
+            className="hover:text-foreground transition-colors duration-150 cursor-pointer"
+          >
+            FAQ
+          </a>
+        </nav>
+
+        {/* Header Right Actions */}
+        <div className="flex items-center gap-2.5">
+          <a
+            href="#waitlist"
+            onClick={(e) => scrollToSection(e, "waitlist")}
+            className="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-white text-xs font-medium px-3.5 py-1.5 rounded-full transition-all duration-150 shadow-xs hover:shadow-primary/25 cursor-pointer"
+          >
+            <span>Join Waitlist</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+
+          {/* Mobile Hamburger Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-1.5 rounded-full border border-border/80 bg-surface text-foreground hover:bg-surface-elevated transition-colors"
+            aria-label="Toggle navigation menu"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Menu Dropdown Modal / Pill Overlay */}
+      {mobileMenuOpen && (
+        <div className="pointer-events-auto fixed top-20 inset-x-4 max-w-sm mx-auto z-50 rounded-2xl border border-border bg-surface/95 backdrop-blur-xl p-4 shadow-xl space-y-3">
+          <nav className="flex flex-col gap-2 text-sm font-medium">
+            <a
+              href="#how-it-works"
+              onClick={(e) => scrollToSection(e, "how-it-works")}
+              className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
+            >
+              How it Works
+            </a>
+            <a
+              href="#sources"
+              onClick={(e) => scrollToSection(e, "sources")}
+              className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
+            >
+              100+ Sources
+            </a>
+            <a
+              href="#preview"
+              onClick={(e) => scrollToSection(e, "preview")}
+              className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
+            >
+              Audit Preview
+            </a>
+            <a
+              href="#faq"
+              onClick={(e) => scrollToSection(e, "faq")}
+              className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
+            >
+              FAQ
+            </a>
+          </nav>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default Navbar;

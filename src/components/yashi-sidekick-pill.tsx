@@ -1,0 +1,141 @@
+"use client";
+
+import * as React from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { getAssetUrl } from "@/lib/utils";
+import { Sparkles, X, ArrowUpRight } from "lucide-react";
+
+export function YashiSidekickPill() {
+  const [visible, setVisible] = React.useState(false);
+  const [bubbleOpen, setBubbleOpen] = React.useState(true);
+  const [tipText, setTipText] = React.useState(
+    "Tip: Pick a preset to inspect live SEC EDGAR, Reddit, and CAC reality checks."
+  );
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const shouldShow = scrollY > 480;
+      setVisible(shouldShow);
+
+      // Section-aware contextual guidance
+      if (scrollY < 1200) {
+        setTipText(
+          "Tip: Scroll through the 3 cards below to see how we stress-test assumptions."
+        );
+      } else if (scrollY < 1900) {
+        setTipText(
+          "We query 100+ databases in parallel—zero manual searching or polite sugarcoating."
+        );
+      } else if (scrollY < 2600) {
+        setTipText(
+          "Adjust the TAM and pricing sliders to test your unit economics in real time!"
+        );
+      } else if (scrollY < 3400) {
+        setTipText(
+          "Every signal is backed by real startup post-mortems and live market data."
+        );
+      } else {
+        setTipText(
+          "Ready to validate your startup? Join 300+ founders in our private beta!"
+        );
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToWaitlist = () => {
+    const el = document.getElementById("waitlist");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const yashiImgUrl = getAssetUrl("/brand/yashi-hero.png");
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 20, scale: 0.9 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          className="fixed bottom-6 right-6 z-40 flex flex-col items-end pointer-events-none select-none max-w-xs"
+        >
+          {/* Context-aware Speech Bubble */}
+          <AnimatePresence>
+            {bubbleOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                className="pointer-events-auto relative mb-2 p-3 rounded-2xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-xl text-left"
+              >
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <div className="flex items-center gap-1.5 text-primary text-xs font-semibold">
+                    <Sparkles className="w-3.5 h-3.5 text-accent-warning" />
+                    <span>Yashi Sidekick</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setBubbleOpen(false)}
+                    className="text-muted-foreground hover:text-foreground p-0.5 rounded transition-colors cursor-pointer"
+                    aria-label="Close message"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+                <p className="text-xs text-foreground leading-relaxed">
+                  {tipText}
+                </p>
+                <button
+                  type="button"
+                  onClick={scrollToWaitlist}
+                  className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:text-primary-hover underline underline-offset-2 transition-colors cursor-pointer"
+                >
+                  Join Waitlist <ArrowUpRight className="w-3 h-3" />
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Avatar Capsule Pill */}
+          <button
+            type="button"
+            onClick={() => {
+              if (!bubbleOpen) setBubbleOpen(true);
+              else scrollToWaitlist();
+            }}
+            className="pointer-events-auto flex items-center gap-2.5 p-1.5 pr-3 rounded-full border border-border/90 bg-surface/90 backdrop-blur-md shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 hover:border-primary/50 cursor-pointer group"
+            aria-label="Yashi Assistant - Click to view tips or join waitlist"
+          >
+            {/* Circular Mascot Thumbnail */}
+            <div className="relative w-8 h-8 rounded-full border border-border bg-surface-elevated overflow-hidden flex items-center justify-center">
+              <Image
+                src={yashiImgUrl}
+                alt="Yashi Avatar"
+                width={32}
+                height={32}
+                className="w-full h-full object-cover object-top"
+              />
+              <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-accent-success ring-1 ring-surface" />
+            </div>
+
+            <div className="flex flex-col items-start text-left">
+              <span className="text-xs font-semibold text-foreground leading-none group-hover:text-primary transition-colors">
+                Yashi
+              </span>
+              <span className="text-[10px] font-mono text-muted-foreground leading-tight">
+                AI Partner
+              </span>
+            </div>
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
