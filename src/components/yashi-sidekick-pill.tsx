@@ -16,25 +16,26 @@ export function YashiSidekickPill() {
   React.useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      const shouldShow = scrollY > 480;
+      // Stays strictly hidden throughout the entire Hero pin (2200px) and only appears after unpinning
+      const shouldShow = scrollY > 2250;
       setVisible(shouldShow);
 
-      // Section-aware contextual guidance
-      if (scrollY < 1200) {
+      // Section-aware contextual guidance for unpinned sections
+      if (scrollY < 3200) {
+        setTipText(
+          "Move your cursor over the Startup Kundali card to inspect dynamic 3D telemetry."
+        );
+      } else if (scrollY < 4200) {
         setTipText(
           "Tip: Scroll through the 3 cards below to see how we stress-test assumptions."
         );
-      } else if (scrollY < 1900) {
+      } else if (scrollY < 5200) {
         setTipText(
           "We query 100+ databases in parallel—zero manual searching or polite sugarcoating."
         );
-      } else if (scrollY < 2600) {
+      } else if (scrollY < 6400) {
         setTipText(
           "Adjust the TAM and pricing sliders to test your unit economics in real time!"
-        );
-      } else if (scrollY < 3400) {
-        setTipText(
-          "Every signal is backed by real startup post-mortems and live market data."
         );
       } else {
         setTipText(

@@ -80,12 +80,13 @@ flowchart TD
   - Configured in `components.json` with `@kokonutui` namespace mapping to `https://kokonutui.com/r/{name}.json`.
   - `@kokonutui/background-paths`: Kinetic vector contour animation mounted in `src/components/reactive-background.tsx` under ambient spotlights.
   - `@kokonutui/pull-cord`: Tactile SVG hanging pull-cord lamp integrated into `src/components/top-corner-lamp.tsx`, anchored `fixed top-0 right-[-10px] sm:right-2 md:right-4 lg:right-8` with responsive scale factor `0.42`–`0.56`. Controls global `next-themes` state with zero navbar interference.
+  - `@kokonutui/dot-field`: Interactive canvas-based halftone membrane in `src/components/kokonutui/dot-field.tsx` integrated into the hero section background (`HeroSection`), featuring spring physics, swipe wakes, and click shockwave dissipation with automatic sleep on settle and dark/light mode color sampling.
 - **Animation & Motion Orchestration:**
-  - `gsap`: `^3.12.5`
-  - `@gsap/react`: `^2.1.1` (`useGSAP` hook for scoped cleanup and React lifecycle safety).
-  - `ScrollTrigger`: Scroll-linked pinning and path interpolation for Yashi.
-  - `framer-motion`: `^12.0.0` (UI micro-interactions, spring physics, modal dialog enter/exit).
-  - Workspace Skill: `scroll-world` (`.agents/skills/scroll-world/SKILL.md`) for advanced scroll choreography and viewport pacing.
+  - `gsap`: `^3.15.1`
+  - `@gsap/react`: `^2.1.2` (`useGSAP` hook for scoped cleanup, lifecycle safety, and `ctx.revert()` cleanup on unmount).
+  - `ScrollTrigger`: Scroll-linked frame scrubbing, pinning, and timeline interpolation.
+  - `framer-motion`: `^14.14.0` (UI micro-interactions, spring physics, modal dialog enter/exit, and section corner edge-peeks).
+  - Workspace Skill: `scroll-world` (`.agents/skills/scroll-world/SKILL.md`) for 41-frame sequence scrubbing, seek-smoothing via `requestAnimationFrame`, progressive asset caching, and viewport pacing.
 
 ---
 
@@ -188,18 +189,50 @@ export function retargetMixamoAnimation(
 }
 ```
 
-#### Performance Watchdog & 2.5D Production Implementation
-- **Current Production Presentation (`src/components/yashi-hero-card.tsx`):**
-  - High-performance 2.5D mouse-parallax card utilizing `public/brand/yashi-hero.png`.
-  - Spring-damped cursor tracking (`useSpring` with damping: 25, stiffness: 200, mass: 0.5) driving 3D rotation (`rotateX`, `rotateY`) and dynamic backlight shadows.
-  - **Speech Bubble Elimination:** The floating speech bubble overlay was cleanly removed from DOM and code to eliminate visual overlap with the ceiling corner lamp (`TopCornerLamp`) and maintain visual breathing room.
-- **Device Pixel Ratio (DPR) Clamping:** Max `dpr` capped strictly at `1.5` (prevents high-DPI 4K mobile GPUs from overheating).
-- **Frame Rate Watchdog (3D WebGL Pipeline):**
-  An active sliding window monitors rolling frame rate over 120 consecutive frames. If average FPS drops below 20 FPS, or if WebGL context creation fails:
-  1. The WebGL canvas is smoothly dismantled.
-  2. The UI swaps in the optimized 2.5D high-resolution sprite card of Yashi.
-  3. All functional UI and status badge interactions continue uninterrupted.
-- **Accessibility:** `prefers-reduced-motion` suppresses walking entrance translations and runs stationary idle.
+#### Yashi Scroll Canvas (`src/components/yashi-scroll-canvas.tsx`) & Shared 16:9 Coordinate-Locked Portal
+- **Alpha-Transparent Image-Sequence Scrubbing Engine:**
+  - Implements the high-performance `scroll-world` pattern scrubbing 41 true alpha-transparent PNG frames (`public/brand/yashi-frames/1.png`..`41.png`, 1920x1080 resolution).
+  - Renders directly onto an HTML5 `<canvas>` via 2D rendering context with native alpha channel (`ctx.clearRect(0, 0, width, height)` followed by `ctx.drawImage`).
+  - **Zero Blend-Mode Hacks:** Zero `mix-blend-multiply` and zero `rembg` processing. The frames are natively transparent and blend seamlessly into any Light or Dark background.
+  - **Zero Card Box, Border, or Badges:** All card borders, bounding boxes, background overlays, `"Yashi • Active Partner"` pills, and `"Scroll to scrub"` captions are completely omitted. Yashi stands directly in the viewport canvas.
+  - Frame `1.png` is preloaded eagerly on mount for **0ms LCP delay** at scroll `0`. Frames `2.png`..`41.png` are cached progressively in background batches without blocking the main thread.
+- **Shared 16:9 Coordinate-Locked Container Architecture:**
+  - `<canvas>` (`w-full h-full object-contain`) and the In-Laptop Preview overlay live inside the **exact same `16:9` (`aspect-video`) container**, eliminating coordinate drift and magic pixel offsets across all viewport resolutions and aspect ratios.
+  - **Measured Laptop Screen Bounds (Frames 32, 36, 41):**
+    - Frame 32 (Approaching): `left = 19.11%`, `top = 12.59%`, `width = 61.63%`, `height = 69.63%`, center = `(49.92%, 47.41%)`.
+    - Frame 36 (Facing Camera): Screen display area `left = 12.52%`, `top = 4.81%`, `width = 75.39%`, `height = 85.00%`. Safe inset preview box: `left: 15.0%`, `top: 7.0%`, `width: 70.0%`, `height: 80.0%` with `rounded-xl overflow-hidden`.
+    - Frame 41 (Full Screen): Screen display area `left = 7.15%`, `top = 2.69%`, `width = 85.77%`, `height = 92.50%`, center = `(50.04%, 49.03%)`.
+    - **Screen Geometric Center (`transform-origin`):** `50.0% 47.0%` inside the 16:9 frame.
+- **Tight `100vh` Framing & Full-Bleed Top Edge Presentation (`scroll = 0`):**
+  - Compact top padding below the floating Navbar so the entire Hero (H1 + subtext + 3 feature pills + Waitlist form + trust line) fits cleanly within `100vh` without vertical clipping.
+  - **Full-Bleed Yashi Touching Top Edge (`scroll = 0`):** Anchored directly to `top-0` (positioned behind `z-50` floating Navbar) with `offsetY = 0` so top hair contour touches the top of the viewport seamlessly with zero floating gap. On desktop, initial position sits on the right (`xPercent: 22`), transitioning to center (`xPercent: 0`) as left copy fades.
+  - **Zero Fast-Scroll Bleed & Explicit Stacking:** Pinned Hero outer container features an explicit opaque background (`bg-[#FAFAFA] dark:bg-[#09090B]`) and `z-20` stacking with `pinSpacing: true` so the `Startup Kundali` section below can never bleed or overlap behind Yashi even during fast reverse scrolling.
+  - Managed by a single unified `gsap.context()` + `ScrollTrigger` timeline on the `100vh` Hero section (`pin: true`, `pinSpacing: true`, `anticipatePin: 1`, `scrub: 0.35`, `end: "+=2200"`), eliminating competing scroll libraries and scroll jitter.
+  - Below-the-fold sections (`Startup Kundali`, `Sticky Cards`) remain completely hidden below the pin spacer until unpinning — zero text overlap.
+- **In-Laptop Preview Portal Choreography:**
+  - **0% → 55% scroll (Pinned Scrubbing & Copy Fade):**
+    - The Hero stays strictly pinned in place while the page does NOT scroll down.
+    - Left Hero copy fades out smoothly (`opacity: 1 → 0`, `y: 0 → -24px` starting at progress 0.15).
+    - `YashiScrollCanvas` scrubs transparent frames `1.png`..`28.png` while container glides to horizontal center.
+  - **50% → 60% scroll (In-Laptop Preview Fade-In):**
+    - The In-Laptop Preview fades in (`opacity: 0 → 1`) showing the **Startup Kundali Audit** mockup (matching the actual section below for seamless continuity).
+    - Positioned strictly inside the black laptop bezel at `left: 15.0%`, `top: 7.0%`, `width: 70.0%`, `height: 80.0%`.
+  - **60% → 100% scroll (True Screen-Center Zoom to `100vw × 100vh`):**
+    - The 16:9 container scales up smoothly from its exact screen center (`transform-origin: 50.0% 47.0%`) until the laptop screen fills `100vw × 100vh`.
+    - **Clean Unpin & Seamless Startup Kundali Handoff:** At `100%`, unpins cleanly directly into the interactive `Startup Kundali` section with zero pop, jump, or fast-scroll flash. Reverse scrolling smoothly zooms back out to Frame 1.
+- **Performance, Z-Index, Sidekick Timing & Lifecycle Safety:**
+  - `YashiSidekickPill` stays strictly hidden (`opacity-0 pointer-events-none`) throughout the entire Hero pin (`scrollY <= 2200px`) and only appears AFTER the Hero unpins into the lower sections.
+  - Navbar (`z-50`) and `TopCornerLamp` (`z-50`) remain clickable at all times.
+  - Navbar anchor links (`#how-it-works`, `#sources`, `#preview`, `#faq`) scroll smoothly past the GSAP pin spacer.
+  - Complete GSAP context wrapping with `ctx.revert()` cleanup on component unmount.
+  - `devicePixelRatio` clamped at `Math.min(window.devicePixelRatio, 2)`.
+  - On `prefers-reduced-motion: reduce`, pinning and scrubbing are disabled, presenting static frame `1.png` with standard linear scrolling.
+- **Section Mascot Choreography (Edge-Peeks & Reaction Badge):**
+  - **Sticky Stacked Cards (`01`, `02`, `03`):** Each card features a lightweight corner edge-peek (`public/brand/yashi-hero.png` cropped in a circular avatar badge with `w-12 h-12 rounded-full border border-border/80 bg-surface/90 shadow-md`) that animates into view via Framer Motion when that card enters focus.
+  - **Interactive Validation Sandbox:** A reactive Yashi status badge positioned beside the viability score dynamically shifts expression and caption across 3 thresholds:
+    - Score `>= 75`: Confident / Green (`border-accent-success/40 bg-accent-success/10 text-accent-success`).
+    - Score `50–74`: Analytical / Amber (`border-accent-warning/40 bg-accent-warning/10 text-accent-warning`).
+    - Score `< 50`: Roast / Coral (`border-accent-danger/40 bg-accent-danger/10 text-accent-danger`).
 
 ---
 

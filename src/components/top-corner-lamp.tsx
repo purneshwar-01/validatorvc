@@ -28,7 +28,7 @@ export function TopCornerLamp() {
   return (
     <div
       aria-hidden="false"
-      className="fixed top-0 right-[-10px] sm:right-2 md:right-4 lg:right-8 z-40 pointer-events-none flex flex-col items-center select-none"
+      className="fixed top-0 right-[-10px] sm:right-2 md:right-4 lg:right-8 z-50 pointer-events-none flex flex-col items-center select-none"
     >
       {/* Ambient Radial Illumination when lamp is ON */}
       <div

@@ -119,7 +119,9 @@ All visual and 3D implementations MUST reference these exact verified workspace 
 | :--- | :--- | :--- | :--- |
 | **Static Brand Logo** | `public/brand/logo-static.jpg` | JPG (1.25 MB, 1024x1024) | Navbar emblem, footer branding, favicon generation source |
 | **Logo Intro Video** | `public/brand/logo-intro.mp4` | MP4 (886 KB, 2.9s) | Initial preloader animation during cold load asset streaming |
-| **3D Avatar Model** | `public/models/character.vrm` | VRM 0.0/1.0 (17.4 MB) | "Yashi" 3D interactive venture partner rig |
+| **Yashi Scrub Frames** | `public/brand/yashi-frames/1.png`..`41.png` | 41 PNGs (true alpha-transparent, 1920x1080) | Card-less Pinned Hero scroll-scrubbing sequence & 3-Stage Laptop Portal Zoom-In |
+| **Yashi High-Res Sprite** | `public/brand/yashi-hero.png` | PNG (2.4 MB) | Section edge-peeks, sandbox reaction badges, sidekick pill avatar |
+| **3D Avatar Model** | `public/models/character.vrm` | VRM 0.0/1.0 (17.4 MB) | "Yashi" 3D interactive venture partner rig (optional WebGL mode) |
 | **Walking Animation** | `public/animations/Walking.fbx` | FBX (4.04 MB) | Mixamo retargeted sequence: Hero entrance walk-in |
 | **Waving Animation** | `public/animations/Waving.fbx` | FBX (3.77 MB) | Mixamo retargeted sequence: Friendly greeting gesture |
 
@@ -135,10 +137,39 @@ All visual and 3D implementations MUST reference these exact verified workspace 
 </button>
 ```
 
-### 5.2 Yashi Hero Card & Visual Hierarchy Standard
-- **Component:** `src/components/yashi-hero-card.tsx`
-- **Presentation:** 2.5D dynamic cursor-parallax card rendering `public/brand/yashi-hero.png` with smooth spring tracking (`damping: 25`, `stiffness: 200`), multi-layer backlight glow, and status pill badge ("Yashi • Active Partner").
-- **Speech Bubble Removal:** The floating speech bubble overlay above Yashi has been intentionally removed from production code. This eliminates visual clutter, prevents component collisions, and guarantees clean clearance for the ceiling pull-cord lamp.
+### 5.2 Yashi Scroll Canvas (`src/components/yashi-scroll-canvas.tsx`) & Shared 16:9 Coordinate-Locked Portal
+- **Component:** `src/components/yashi-scroll-canvas.tsx`
+- **Tight `100vh` Framing & Zero-Box Presentation (`scroll = 0`):**
+  - Hero container locks strictly to `100vh` with compact top padding (`pt-16 sm:pt-20 pb-4`) so H1 headline, subtext, badges, and CTA form fit cleanly without vertical clipping.
+  - Zero card borders, zero artificial containers, zero box shadows, zero background tints, zero `"Yashi • Active Partner"` pills, and zero `"Scroll to scrub"` captions.
+  - Full-Bleed Yashi touching `top-0` on the right half (`~52–55%` width, from top edge to the bottom of `100vh`) sitting cleanly behind `z-50` Navbar.
+  - Below-the-fold sections remain strictly below the pin spacer — zero text bleed or overlap.
+- **Shared 16:9 Coordinate-Locked Architecture:**
+  - `<canvas>` (`w-full h-full object-contain`) and In-Laptop Preview overlay share the exact same `16:9` (`aspect-video`) container, guaranteeing that preview coordinates are locked to screen pixels across all devices.
+  - **Measured Screen Coordinates (16:9):**
+    - Safe Inset Box: `left: 15.0%`, `top: 7.0%`, `width: 70.0%`, `height: 80.0%` with `rounded-xl overflow-hidden`.
+    - Screen Center / `transform-origin`: `50.0% 47.0%`.
+- **Native Alpha-Transparent Canvas:**
+  - Canvas renders true alpha-transparent PNG sequence (`public/brand/yashi-frames/1.png`..`41.png`) with standard 2D `ctx.clearRect` + `ctx.drawImage`.
+  - Zero `mix-blend-multiply` or `rembg` blending hacks; pure natural transparency in both Light and Dark mode.
+- **Unified Single-Timeline In-Laptop Portal Choreography:**
+  - **Stage 1 (0% → 55% scroll — Pinned Hero Scrubbing & Copy Fade):**
+    - Frames `1.png → 28.png` scrub smoothly while Hero remains pinned at `100vh` (`pin: true`, `pinSpacing: true`, `scrub: 0.35`, `end: "+=2200"`).
+    - Left Hero copy fades out smoothly (`opacity: 1 → 0`, `y: 0 → -24px` starting at progress 0.15).
+    - Container translates toward the viewport center.
+  - **Stage 2 (50% → 60% scroll — In-Laptop Preview Fade-In):**
+    - Frames `28.png → 38.png` scrub as Yashi holds the dark laptop screen toward the camera.
+    - The In-Laptop Preview fades in (`opacity: 0 → 1`) showing the **Startup Kundali Audit** mockup (matching the section below).
+    - Positioned strictly inside the black laptop bezel with safe margins on all 4 sides.
+  - **Stage 3 (60% → 100% scroll — True Screen-Center Zoom & Clean Unpin):**
+    - From `60% → 100%`, the 16:9 container scales up smoothly from its exact center (`transform-origin: 50.0% 47.0%`) until the laptop screen fills `100vw × 100vh`.
+    - At `100%` progress, Hero cleanly unpins, transitioning seamlessly into the real interactive `Startup Kundali` section below with zero jump or fast-scroll flash.
+    - Reverse scrolling smoothly shrinks back out of the laptop to Frame 1 without layout shift.
+- **Z-Index & Navigation Standards:**
+  - Navbar (`z-50`) and `TopCornerLamp` (`z-50`) remain clickable throughout the sequence.
+  - Navbar anchor links (`#how-it-works`, `#sources`, `#preview`, `#faq`) scroll smoothly past the GSAP pin spacer.
+  - `devicePixelRatio` clamped at `Math.min(window.devicePixelRatio, 2)`.
+  - When `prefers-reduced-motion` is detected, pinning and scroll-scrubbing are bypassed, presenting static frame `1.png`.
 
 ### 5.3 Kokonut UI Integrations & Top-Corner Lamp
 - **Ceiling Pull Cord Lamp (`top-corner-lamp.tsx`):**
@@ -150,11 +181,27 @@ All visual and 3D implementations MUST reference these exact verified workspace 
 - **Background Paths (`reactive-background.tsx`):**
   - Component: `@kokonutui/background-paths` rendered in background behind content.
   - Renders kinetic floating curved paths with gentle oscillation that harmonizes with architectural grid and spotlights.
+- **Dot Field Halftone Membrane (`dot-field.tsx`):**
+  - Component: `@kokonutui/dot-field` integrated into the hero section background behind text and portal canvas (`pointer-events-auto z-0`).
+  - Spring-coupled dot physics: Disturbance propagates as tactile waves and click shockwaves across a 2D halftone grid.
+  - Adaptive theme color: Automatically queries text color via `getComputedStyle(canvas).color` to contrast against light (`#FAFAFA`) and dark (`#09090B`) canvases.
+  - Performance & Battery: Fixed-step ODE physics (1/120s step), sleeps when motion settles (`REST_SPEED` < 2, `REST_OFFSET` < 0.15), and pauses when scrolled offscreen via `IntersectionObserver`. Reduced motion freezes physics to single quiet render.
 
 ### 5.4 100+ Sites Kinetic Scraping Marquee
 - **Container:** `overflow-hidden w-full mask-gradient-x` (linear fade on left and right edges so content smoothly fades into viewport).
 - **Rows:** 5 parallel tracks running at alternating speeds (`duration: 35s` to `duration: 65s`), paused on user hover for accessibility.
 - **Data Chip Item:** `inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-mono text-foreground`.
+
+### 5.5 Mascot Edge-Peeks & Reaction Badge Tokens
+- **Sticky Stacked Cards Mascot Corner Edge-Peek (`stacked-cards.tsx`):**
+  - Circular avatar container (`w-11 h-11 sm:w-13 sm:h-13 rounded-full border border-border/80 bg-surface/90 shadow-md overflow-hidden`) positioned on the top-right card boundary.
+  - Displays Yashi avatar cropped from `public/brand/yashi-hero.png`.
+  - Slides in gently on card scroll activation (`y: 12 -> 0, opacity: 0 -> 1`), reinforcing attentive AI partnership.
+- **Validation Sandbox Dynamic Reaction Badge (`validation-sandbox.tsx`):**
+  - Responsive badge cluster next to the numerical Viability Score (`0–100`).
+  - **High Score (`>= 75`):** Green border `border-accent-success/40 bg-accent-success/10 text-accent-success`, micro-pill "Yashi • Impressed", caption: "High Defensibility thesis. Clear pricing leverage."
+  - **Medium Score (`50–74`):** Amber border `border-accent-warning/40 bg-accent-warning/10 text-accent-warning`, micro-pill "Yashi • Scrutinizing", caption: "Unit economics fragile. Validate acquisition channel."
+  - **Low Score (`< 50`):** Coral border `border-accent-danger/40 bg-accent-danger/10 text-accent-danger`, micro-pill "Yashi • Roasting", caption: "Fatal commoditization trap. Incumbents will crush this."
 
 ---
 

@@ -29,7 +29,7 @@ export function Navbar() {
   };
 
   return (
-    <div className="sticky top-5 z-40 w-full px-4 flex justify-center pointer-events-none">
+    <div className="sticky top-5 z-50 w-full px-4 flex justify-center pointer-events-none">
       <header className="pointer-events-auto max-w-fit rounded-full border border-border/80 bg-surface/85 backdrop-blur-md px-3.5 py-1.5 shadow-sm transition-all duration-200 hover:border-border flex items-center gap-3 sm:gap-6">
         {/* Brand Logo & Title */}
         <Link

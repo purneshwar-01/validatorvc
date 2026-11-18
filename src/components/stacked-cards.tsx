@@ -1,8 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Flame, Database, Award, CheckCircle2, AlertTriangle, ArrowRight, ShieldCheck, Zap } from "lucide-react";
+import { getAssetUrl } from "@/lib/utils";
 
 const CARDS_DATA = [
   {
@@ -124,6 +126,32 @@ export function StackedCards() {
               <div className="absolute right-4 bottom-2 text-7xl sm:text-9xl font-mono font-black text-foreground/[0.03] select-none pointer-events-none">
                 {card.step}
               </div>
+
+              {/* Yashi Mascot Corner Edge-Peek */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.85, y: -6 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.4 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                className="absolute top-4 right-4 sm:top-6 sm:right-8 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/80 bg-surface/90 backdrop-blur-md shadow-xs select-none"
+              >
+                <div className="relative w-6 h-6 rounded-full overflow-hidden border border-primary/30 bg-primary/10 shrink-0">
+                  <Image
+                    src={getAssetUrl("/brand/yashi-hero.png")}
+                    alt="Yashi Mascot Peek"
+                    fill
+                    sizes="24px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <span className="text-[11px] font-mono font-medium text-foreground">
+                  {card.step === "01"
+                    ? "Yashi • Roasting Assumptions"
+                    : card.step === "02"
+                    ? "Yashi • Scraping 100+ Sites"
+                    : "Yashi • Viability Verdict"}
+                </span>
+              </motion.div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
                 {/* Left: Content */}

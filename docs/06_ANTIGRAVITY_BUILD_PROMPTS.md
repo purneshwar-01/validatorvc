@@ -35,6 +35,7 @@ You are building Step 1 of Phase 1 for ValidatorVc (validatorvc.com) following @
      - Compact responsive scaling: `scale-[0.42]` (mobile) to `scale-[0.56]` (desktop).
      - Integrated with `next-themes` to toggle Light/Dark mode with animated amber ambient glow when ON.
    - Install `@kokonutui/background-paths` in `src/components/reactive-background.tsx` for ambient contour paths.
+   - Install `@kokonutui/dot-field` in `src/components/kokonutui/dot-field.tsx` and integrate as the interactive halftone background membrane of `HeroSection`.
 5. Implement a ThemeProvider (`next-themes`) supporting system preference and 1-click Light/Dark toggling with zero flash of unstyled content (FOUC).
 6. Build the sticky `Navbar` component:
    - Left: Logo from `public/brand/logo-static.jpg` wrapped in a polished protective badge (`border border-border/40 bg-surface/80 rounded-lg p-1 w-9 h-9 flex items-center justify-center overflow-hidden`) to eliminate harsh white rectangular contrast against Dark Mode (`#09090B`), paired with monospace text `ValidatorVc` and `v1.0-beta` pill.
@@ -82,42 +83,41 @@ You are building Step 2 of Phase 1 for ValidatorVc following @docs/01_PRD_PRODUC
 
 ---
 
-## Prompt 3: Yashi 3D VRM Rig, Mixamo Retargeting & Scroll Docking
+## Prompt 3: Tight 100vh Hero, Single Unified GSAP ScrollTrigger & In-Laptop Portal
 
 ```markdown
-/threejs-skills /gsap-scrolltrigger /ui-ux-pro-max /verification-before-completion
+/scroll-world /gsap-scrolltrigger /ui-ux-pro-max /verification-before-completion
 
 You are building Step 3 of Phase 1 for ValidatorVc following @docs/01_PRD_PRODUCT_REQUIREMENTS.md, @docs/02_TRD_TECH_ARCHITECTURE.md, and @docs/03_DESIGN_SYSTEM.md.
 
 ### Task Objectives:
-1. Setup Three.js and React Three Fiber scene in `YashiCanvas.tsx`:
-   - Dependencies: `three`, `@react-three/fiber`, `@pixiv/three-vrm`, `three-stdlib`.
-   - Studio lighting: Ambient light (0.6 intensity), directional key light (1.2 intensity), cool rim light for edge definition without bleaching MToon colors.
-   - Cap `devicePixelRatio` strictly at `1.5`.
-2. Implement Decoupled VRM & Animation Retargeting in `useYashiRig.ts`:
-   - Load `public/models/character.vrm` using `GLTFLoader` with `VRMLoaderPlugin`.
-   - Load `public/animations/Walking.fbx` and `public/animations/Waving.fbx` via `FBXLoader`.
-   - Retarget Mixamo bones (`mixamorigHips`, `mixamorigSpine`, etc.) onto VRM humanoid standard bones following the exact mapping in @docs/02_TRD_TECH_ARCHITECTURE.md.
-   - Sequence:
-     - Play `Walking.fbx` as Yashi steps into view (~1.8s).
-     - Crossfade over 400ms to `Waving.fbx`.
-     - Crossfade to procedural idle breathing with cursor-following eye tracking.
-3. Build Yashi 2.5D Presentation Card (`src/components/yashi-hero-card.tsx`):
-   - Fast, zero-lag 2.5D cursor parallax card using verified asset `public/brand/yashi-hero.png`.
-   - Spring-damped `rotateX`, `rotateY`, and directional backlight tracking cursor movement in real time.
-   - Interactive click feedback with status badge ("Yashi • Active Partner").
-   - **Speech Bubble Elimination:** The floating speech bubble overlay above Yashi's card is completely removed to eliminate visual clutter and prevent any overlap with the corner pull-cord lamp.
-4. Implement GSAP ScrollTrigger Choreography & Scroll-World Skill:
-   - Guided by `.agents/skills/scroll-world/SKILL.md` for kinetic pacing and smooth performance budgeting.
-   - Floating Yashi sidekick pill (`yashi-sidekick-pill.tsx`) docks smoothly as the user scrolls past the hero section.
-   - Smoothly reverses to hero state on scroll up without layout jank.
-5. Implement 20 FPS Watchdog & Accessibility:
-   - If `prefers-reduced-motion` is true, eliminate translation walk-in and start in stationary idle.
+1. Lock Tight `100vh` Hero Framing (`scroll = 0`):
+   - Engineered compact top padding below the floating Navbar (`pt-16 sm:pt-20 pb-4`) so entire Hero (H1 + subtext + 3 feature pills + Waitlist form + trust line) fits cleanly within `100vh` without vertical clipping.
+   - Yashi fills the full right half (`~52–55%` width, full height from below Navbar to bottom of `100vh`), centered and bottom-aligned with generous top headroom so head/hair is never cropped.
+   - Strictly remove all rectangular borders, outer cards, box-shadows, `"Yashi • Active Partner"` badge, and `"Scroll to scrub"` captions.
+   - Below-the-fold sections (`Startup Kundali`, `Sticky Cards`) remain completely hidden below the pin spacer until unpinning — zero text overlap.
+2. Render Native Alpha-Transparent `<canvas>` (`YashiScrollCanvas`):
+   - Sequence assets: `public/brand/yashi-frames/1.png`..`41.png` (41 true alpha-transparent PNGs, 1920x1080).
+   - Use standard 2D canvas `ctx.clearRect` on every frame draw with `devicePixelRatio` clamped at `Math.min(window.devicePixelRatio, 2)`.
+   - Zero `mix-blend-multiply` or `rembg` hacks — render natively transparent pixels across both Light and Dark mode.
+   - Zero-Latency Initial Paint: Frame `1.png` paints eagerly on mount for 0ms LCP delay.
+   - Progressive Background Preload: Frames `2.png`..`41.png` preload asynchronously in background batches without locking the main thread.
+3. Single Unified GSAP ScrollTrigger Timeline (`pin: true`, `pinSpacing: true`, `anticipatePin: 1`, `scrub: 0.35`, `end: "+=2200"`):
+   - **0% → 55% scroll (Pinned Scrubbing & Copy Fade):** Frames `1.png → 25.png` scrub smoothly while Hero remains pinned at `100vh`. Left copy fades out (`opacity: 1 → 0`, `y: 0 → -24px` starting at progress 0.15 to stop initial wobble) and canvas translates toward horizontal center.
+   - **55% → 100% scroll (In-Laptop Preview & Non-Clipping Portal Zoom):** Frames `26.png → 41.png` scrub as Yashi holds the dark laptop screen toward camera. The `Autonomous B2B Workflow Agent` preview card is locked dead-center strictly inside the black laptop screen (`scale: ~0.28–0.33, xPercent: 22, yPercent: 4, borderRadius: 12px, overflow: hidden`) during mid-zoom (55%–80%), then smoothly expands to **exact `scale: 1.0`** (NEVER > 1.0) centered in the viewport at 95%–100% progress.
+   - **Clean Unpin & Smooth Handoff:** Unpins cleanly at 100% into the full interactive page (`Startup Kundali` → `Sticky Cards` → `Validation Sandbox` → ...), reversing smoothly back to Frame 1 on scroll up with zero abrupt jump.
+   - Wrap all GSAP animations in `gsap.context()` with mandatory `ctx.revert()` cleanup on unmount.
+4. Navigation & Z-Index Guarantees:
+   - Ensure Navbar (`z-50`) and `TopCornerLamp` (`z-50`) remain clickable at all times.
+   - Ensure Navbar anchor links (`#how-it-works`, `#sources`, `#preview`, `#faq`) scroll accurately past the GSAP pin spacer.
+5. Accessibility & Mobile Standards:
+   - On `prefers-reduced-motion: reduce`, disable scroll scrubbing/pinning and display stationary frame `1.png`.
 
 ### Verification & Security Gate (Tier 1):
-- Character walks in, waves, and blinks with natural humanoid physics.
-- Scroll transition is 60fps smooth without layout jitter.
-- Model path is fully decoupled via `NEXT_PUBLIC_VRM_URL`.
+- `1.png` renders immediately on cold load with zero card outline or white box.
+- Hero pins at `100vh` during scroll; in-laptop preview appears inside screen and scales to fill `100vw × 100vh` before unpinning.
+- Below-the-fold content has zero bleed or text overlap during the pin sequence.
+- Clean `ctx.revert()` on unmount with 0 console errors.
 - Run `/cc-skill-security-review`, `/find-bugs`, and `/ponytail-review`; resolve all findings before proceeding.
 ```
 

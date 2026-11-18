@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Sparkles, 
@@ -14,6 +15,48 @@ import {
   ArrowRight,
   ShieldAlert
 } from "lucide-react";
+import { getAssetUrl } from "@/lib/utils";
+
+function YashiScoreReaction({ score }: { score: number }) {
+  const isConfident = score >= 75;
+  const isAnalytical = score >= 50 && score < 75;
+
+  const mood = isConfident
+    ? {
+        label: "Yashi • Impressed",
+        caption: "High Defensibility thesis",
+        border: "border-accent-success/40 bg-accent-success/10 text-accent-success",
+      }
+    : isAnalytical
+    ? {
+        label: "Yashi • Scrutinizing",
+        caption: "Unit economics fragile",
+        border: "border-accent-warning/40 bg-accent-warning/10 text-accent-warning",
+      }
+    : {
+        label: "Yashi • Roasting",
+        caption: "Fatal commoditization trap",
+        border: "border-accent-danger/40 bg-accent-danger/10 text-accent-danger",
+      };
+
+  return (
+    <div
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-mono transition-all duration-200 ${mood.border}`}
+    >
+      <div className="relative w-4 h-4 rounded-full overflow-hidden border border-current shrink-0">
+        <Image
+          src={getAssetUrl("/brand/yashi-hero.png")}
+          alt="Yashi avatar reaction"
+          fill
+          sizes="16px"
+          className="object-cover object-top"
+        />
+      </div>
+      <span className="font-semibold">{mood.label}</span>
+      <span className="opacity-75 hidden sm:inline">| {mood.caption}</span>
+    </div>
+  );
+}
 
 interface PresetIdea {
   id: string;
@@ -272,21 +315,24 @@ export function ValidationSandbox() {
                         </h3>
                       </div>
 
-                      {/* Score Badge */}
-                      <div className="shrink-0 flex items-center sm:flex-col sm:items-end gap-3 sm:gap-0">
-                        <span className="text-xs font-mono text-muted-foreground">Viability Score</span>
-                        <div className="flex items-baseline gap-1">
-                          <span className={`text-4xl font-extrabold font-mono tracking-tight ${
-                            selectedPreset.score >= 80 
-                              ? "text-accent-success"
-                              : selectedPreset.score >= 60
-                              ? "text-accent-warning"
-                              : "text-accent-danger"
-                          }`}>
-                            {selectedPreset.score}
-                          </span>
-                          <span className="text-sm font-mono text-muted-foreground">/100</span>
+                      {/* Score Badge + Dynamic Yashi Reaction */}
+                      <div className="shrink-0 flex items-start sm:items-end flex-col gap-2">
+                        <div className="flex items-center sm:flex-col sm:items-end gap-3 sm:gap-0">
+                          <span className="text-xs font-mono text-muted-foreground">Viability Score</span>
+                          <div className="flex items-baseline gap-1">
+                            <span className={`text-4xl font-extrabold font-mono tracking-tight ${
+                              selectedPreset.score >= 75 
+                                ? "text-accent-success"
+                                : selectedPreset.score >= 50
+                                ? "text-accent-warning"
+                                : "text-accent-danger"
+                            }`}>
+                              {selectedPreset.score}
+                            </span>
+                            <span className="text-sm font-mono text-muted-foreground">/100</span>
+                          </div>
                         </div>
+                        <YashiScoreReaction score={selectedPreset.score} />
                       </div>
                     </div>
 
@@ -430,17 +476,20 @@ export function ValidationSandbox() {
                     <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                       Live Viability Projection
                     </span>
-                    <div className="flex items-baseline gap-2">
-                      <span className={`text-5xl font-black font-mono tracking-tight ${
-                        calculatedScore >= 75
-                          ? "text-accent-success"
-                          : calculatedScore >= 50
-                          ? "text-accent-warning"
-                          : "text-accent-danger"
-                      }`}>
-                        {calculatedScore}
-                      </span>
-                      <span className="text-sm font-mono text-muted-foreground">/100</span>
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <div className="flex items-baseline gap-2">
+                        <span className={`text-5xl font-black font-mono tracking-tight ${
+                          calculatedScore >= 75
+                            ? "text-accent-success"
+                            : calculatedScore >= 50
+                            ? "text-accent-warning"
+                            : "text-accent-danger"
+                        }`}>
+                          {calculatedScore}
+                        </span>
+                        <span className="text-sm font-mono text-muted-foreground">/100</span>
+                      </div>
+                      <YashiScoreReaction score={calculatedScore} />
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed">
                       {calculatedScore >= 75

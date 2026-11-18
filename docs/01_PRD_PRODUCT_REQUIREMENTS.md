@@ -80,45 +80,48 @@ journey
     - Primary Button: `Join Waitlist ->` (`variant="default"`, cobalt background `#2563EB`).
     - *Theme Control Decoupling:* The theme toggle is decoupled from the navbar pill and rendered independently at the top-right corner of the website via the Kokonut UI Ceiling Pull Cord (`TopCornerLamp` using `@kokonutui/pull-cord`, scaled `0.42`–`0.56`), keeping the navbar compact and uncluttered.
 
-### Section 2: Hero Section & Yashi Presentation
-- **Layout:** Asymmetric 2-column desktop split (60% copy/actions, 40% interactive presentation card). On mobile (<768px), stacked vertically with the presentation card positioned above the fold.
-- **Headline (H1):** "Stop Building In The Dark. Validate Your Startup In 60 Seconds Across 100+ Live Databases."
-- **Subheadline:** "Stop wasting 6 months writing code for an idea that has 20 funded competitors or zero paying customers. Get cold, empirical market truth before you ship."
-- **Atmospheric Background Canvas:**
-  - Layered architectural grid and ambient spotlight cones.
-  - Interactive/ambient contour paths powered by **Kokonut UI Background Paths** (`@kokonutui/background-paths` in `reactive-background.tsx`), providing subtle, animated vector currents behind the hero without CPU/GPU lag.
-- **Yashi Hero Card (`yashi-hero-card.tsx`):**
-  - High-craft 2.5D mouse-parallax card utilizing verified asset `public/brand/yashi-hero.png`.
-  - Spring-damped `rotateX`, `rotateY`, and directional lighting shadows tracking cursor position in real time (`springConfig: { damping: 25, stiffness: 200 }`).
-  - Tactile micro-interactions: Smooth click compression with status pill badge ("Yashi • Active Partner").
-  - **Speech Bubble Removal:** The floating speech bubble overlay previously positioned above Yashi's card has been intentionally removed from the DOM and layout. This eliminates visual clutter, frees up vertical breathing room, and guarantees zero overlap with the corner pull-cord lamp across all viewports.
-- **Hero CTA Cluster:**
-  - Primary CTA: `Get Early Access — Free` (opens Waitlist Modal).
-  - Secondary CTA: `Watch 60s Demo` (opens lightweight video modal or scrolls to Mercury tilt preview).
-  - Social Proof Micro-copy: "★ Trusted by 300+ founders in closed beta · No credit card required".
+### Section 2: Tight `100vh` Hero Framing & Transparent Yashi Presentation (`scroll = 0`)
+- **Tight `100vh` Hero Framing & Full-Bleed Top Anchoring (`scroll = 0`):**
+  - Compact top padding below the floating Navbar (`pt-16 sm:pt-20 pb-4`) engineered so the complete Hero hierarchy (H1 headline, subheadline, 3 value-prop badges, Waitlist input form, and trust micro-copy) fits comfortably within `100vh` across all desktop and mobile viewports with zero vertical clipping or wasted dead space.
+  - **Larger Full-Bleed Yashi Touching Top Edge (`scroll = 0`):** On `scroll = 0` (frames `1..22`), Yashi is scaled ~15–20% larger in the right column, anchored right up to the top edge of the viewport (`top-0`, positioned behind the `z-50` floating Navbar) so her top hair edge touches the top of the screen seamlessly with zero floating gap or visible flat cut-off. As frames advance past frame 22 into frames `23..36`, the framing smoothly interpolates into full-laptop framing.
+  - **Zero Fast-Scroll Bleed & Explicit Stacking:** Pinned Hero outer container features an explicit opaque background (`bg-[#FAFAFA] dark:bg-[#09090B]`) and `z-20` stacking with `pinSpacing: true` so the `Startup Kundali` section below can never bleed or overlap behind Yashi even during fast reverse scrolling.
+  - **Atmospheric Background & Dot Field Halftone Membrane:**
+    - Background layer features **Kokonut UI Dot Field** (`@kokonutui/dot-field` in `src/components/kokonutui/dot-field.tsx`), rendered behind the hero content and canvas stage (`absolute inset-0 w-full h-full pointer-events-auto z-0`).
+    - Halftone membrane responds dynamically to cursor movements and clicks (spring damping, ripple waves, and shockwaves), with subtle opacity and radial masking (`maskImage`) ensuring zero distraction or contrast degradation for text readability.
+    - Zero card borders, zero bounding boxes, zero box shadows, zero background tints, zero `"Yashi • Active Partner"` badge, and zero `"Scroll to scrub"` caption.
+  - Below-the-fold sections (`Startup Kundali`, `Sticky Cards`) remain completely hidden below the pin spacer until the Laptop Portal zoom completes — zero text bleed or overlap.
+- **Copy Structure:**
+  - Headline (H1): "Stop Building In The Dark. Validate Your Startup In 60 Seconds Across 100+ Live Databases."
+  - Subheadline: "Stop wasting 6 months writing code for an idea that has 20 funded competitors or zero paying customers. Get cold, empirical market truth before you ship."
+  - Value Prop Badges: SEC & Crunchbase Feeds, Unfiltered Roast Mode, Zero Hallucinations.
+  - Hero CTA Cluster: Monospace email input, high-contrast Waitlist button, and trusted founder metrics.
+- **True Alpha-Transparent Canvas:**
+  - Uses true alpha-transparent PNG sequence (`public/brand/yashi-frames/1.png`..`41.png`).
+  - Standard transparent HTML5 `<canvas>` rendering (`ctx.clearRect` on every frame draw, `devicePixelRatio` clamped at `Math.min(window.devicePixelRatio, 2)`).
+  - Absolutely zero `mix-blend-multiply`, `rembg`, or blending hacks.
 
-### Section 3: Yashi Scroll-Linked Choreography
-- **Exact State Machine:**
-
-```mermaid
-stateDiagram-v2
-    [*] --> PRELOADER: Initial Page Load (logo-intro.mp4)
-    PRELOADER --> HERO_WALK_IN: Video Ends / Fade Out
-    HERO_WALK_IN --> HERO_WAVE: Walking.fbx Complete
-    HERO_WAVE --> HERO_IDLE: Waving.fbx Complete (Eye tracking active)
-    HERO_IDLE --> DOCKING_TRANSITION: User Scrolls Down Past Hero
-    DOCKING_TRANSITION --> STANDING_SIDEKICK: Scroll > Hero Height
-    STANDING_SIDEKICK --> HERO_IDLE: User Scrolls Back to Top
-    STANDING_SIDEKICK --> FALLBACK_2D: FPS Drops Below 20 / Low-Power Mode
-```
-
-- **Scroll Interpolation Parameters:**
-  - Managed via GSAP `ScrollTrigger` bound to page scroll progress.
-  - Canvas container moves from absolute hero placement to `fixed` position:
-    - Target: `bottom: 24px, right: 24px`.
-    - Scale: Drops smoothly from 1.0 (Hero) to 0.45 (Corner Sidekick).
-    - Z-Index: Stays pinned above content (`z-index: 40`), non-blocking to text interaction (`pointer-events: none` on canvas, clickable badge for chat).
-  - Reverse Motion: Scrolling upward linearly maps back to full Hero presentation with zero frame drops.
+### Section 3: Single Unified GSAP ScrollTrigger Portal Choreography & In-Laptop Preview
+- **Single Unified GSAP Timeline (`pin: true`, `pinSpacing: true`, `anticipatePin: 1`, `scrub: 0.35`, `end: "+=2200"`):**
+  - Managed by a single, non-competing GSAP ScrollTrigger timeline on the `100vh` Hero section (`overflow-hidden`, `bg-[#FAFAFA] dark:bg-[#09090B]`, `z-20`).
+  - Zero vertical translation or padding shifts on the Hero wrapper itself throughout the pin, ensuring the Hero stays 100% frozen vertically without initial-scroll wobble (`hichik-hichik`).
+  - **Stage 1 (0% → 55% scroll — Pinned Scrubbing & Copy Fade):**
+    - The Hero stays strictly pinned in place while the page does NOT scroll down.
+    - Left Hero copy fades out smoothly (`opacity: 1 → 0`, `y: 0 → -28px`).
+    - `YashiScrollCanvas` scrubs transparent frames `1.png`..`22.png` and smoothly translates toward the horizontal center while interpolating framing.
+  - **Stage 2 (45% → 100% scroll — Centered In-Laptop Preview & Non-Clipping Portal Zoom):**
+    - The portal preview container is rendered at full normal layout size (`w-full max-w-5xl mx-auto`).
+    - **Dead-Center In-Laptop Locking (frames `30..41` / mid-zoom 55%–80%):** The `Autonomous B2B Workflow Agent` preview card's position and scale (`scale: ~0.28–0.33`, `borderRadius: 12px`, `overflow: hidden`) are locked dead-center strictly inside the black laptop screen rectangle (never overhanging the bezel edges or keyboard), then smoothly expands to **exact `scale: 1.0`** (NEVER > 1.0) centered in the viewport at 95%–100% progress.
+    - Every heading, metric (`92%`, `78%`, `Low`, `84/100`), and card edge fits 100% crisply inside the viewport with zero horizontal overflow or edge clipping.
+    - **Opaque Surface & Ghosting Elimination:** The in-laptop preview card is 100% opaque (`bg-white dark:bg-[#111114]`, zero transparency). The underlying laptop canvas fades out (`opacity: 1 → 0`) in the final 15% of the zoom (progress 0.85 → 1.0) so Yashi's face never ghosts behind the preview text.
+  - **Stage 3 (Clean Smooth Unpin & Bidirectional Reversibility):**
+    - The final 10% of the Hero pin transitions smoothly into the `Startup Kundali` section with zero abrupt jump.
+    - Reverse scrolling smoothly shrinks back out of the laptop screen and restores Frame 1 with zero layout jitter.
+- **Sidekick Timing & Navigation Guarantees:**
+  - `YashiSidekickPill` stays strictly hidden (`opacity-0 pointer-events-none`) throughout the entire Hero pin (`scrollY <= 2200px`) and only appears AFTER the Hero unpins into the lower sections.
+  - Navbar (`z-50`) and `TopCornerLamp` (`z-50`) remain clickable at all times.
+  - Navbar anchor links (`#how-it-works`, `#sources`, `#preview`, `#faq`) scroll smoothly past the GSAP pin spacer.
+  - Full lifecycle cleanup with `ctx.revert()` on component unmount.
+  - When `prefers-reduced-motion: reduce` is active, pinning and zooming are bypassed, presenting static frame `1.png` with standard linear scrolling.
 
 ### Section 4: Mercury-Style 3D Tilt-to-Flat Product Preview
 - **Concept:** Visual demonstration of the comprehensive ValidatorVc report.
@@ -132,24 +135,30 @@ stateDiagram-v2
   - Customer Pain Point Analysis: Top 3 user complaints from Reddit and G2.
   - Recommended Pricing Tier: `$29/month self-serve B2B`.
 
-### Section 5: Attio / Clay Style Bento Grid
-- **Grid Layout:** 4 asymmetric Bento cards with subtle border highlight and interactive hover glow.
-  - **Card 1 (Large - 2 cols): Live 100+ Source Competitor Extraction**
-    - Visual: Animated live data scraper chips displaying verified data pulled from YC, Crunchbase, Product Hunt.
-  - **Card 2 (Single col): Unit Economics & TAM Reality Check**
-    - Visual: Interactive slider showing CAC vs LTV curve with green/red viability thresholds.
-  - **Card 3 (Single col): Customer Zero Complaint Miner**
-    - Visual: Verbatim Reddit quote cards with highlighted purchase intent keywords ("I would pay $100/mo for a tool that fixes this").
-  - **Card 4 (Large - 2 cols): The 10-Point Venture Viability Scorecard**
-    - Visual: Gauge chart breakdown evaluating Defensibility, Moat, Market Timing, Regulatory Risk, and Founder-Market Fit.
+### Section 5: BookifyReach Sticky Stacked Cards (Steps 01, 02, 03) & Mascot Edge-Peeks
+- **Interactive Stacking Behavior:** 3 progressive stacked cards that pin and stack with dynamic sticky top offsets (`calc(5rem + idx * 1.5rem)`).
+  - **Step 01: Brutal Roast Mode** (Unfiltered stress-testing of unit economics, CAC/LTV, and post-mortems of 10,000+ failures).
+  - **Step 02: Live Database Scrapers** (100+ live databases in parallel—Crunchbase, SEC EDGAR, Reddit, GitHub, G2).
+  - **Step 03: VC-Ready Verdict Scorecard** (Empirical 0–100 composite Venture Viability Score and risk radar).
+- **Yashi Mascot Corner Edge-Peeks (`public/brand/yashi-hero.png`):**
+  - Subtle Framer Motion / CSS `clip-path` edge-peek positioned at the top-right corner of each card.
+  - Crops `public/brand/yashi-hero.png` as a circular avatar badge (`w-11 h-11 sm:w-13 sm:h-13 rounded-full border border-border/80 bg-surface/90 shadow-md overflow-hidden`).
+  - Animates gently into view (`initial: { y: 12, opacity: 0 }`, `animate: { y: 0, opacity: 1 }`) as each card scrolls into active viewport focus, creating an attentive, personality-driven companion experience without obstructing card telemetry.
 
-### Section 6: Raycast-Style 1-Line Idea Mini-Sandbox
+### Section 6: Raycast-Style 1-Line Idea Mini-Sandbox & Yashi Reaction Badge
 - **Input Field:** Keyboard-friendly monospace input with blinking prompt cursor: `validatorvc > |`
 - **Pre-populated Example Pills:**
   - "Stripe for drone deliveries"
   - "AI legal assistant for California tenant law"
   - "Figma for sound engineers"
+  - "Automated SOC2 for Supabase"
 - **Interactive Execution:** Typing or clicking an example pill renders an instant client-side simulated audit preview card with simulated telemetry in 0.3s, proving value before requesting email.
+- **Dynamic Yashi Reaction Badge / Peek:**
+  - Positioned beside the live Viability Score readout in both Curated Theses and Parametric Sliders views.
+  - Features a crisp circular Yashi mascot pill with real-time reactive mood indicators:
+    - **Score >= 75 (Confident / Green):** Badge border `border-accent-success/40 bg-accent-success/10 text-accent-success`, micro-badge "Yashi • Impressed", caption "High Defensibility thesis. Clear pricing leverage."
+    - **Score 50–74 (Analytical / Amber):** Badge border `border-accent-warning/40 bg-accent-warning/10 text-accent-warning`, micro-badge "Yashi • Scrutinizing", caption "Unit economics fragile. Validate acquisition channel."
+    - **Score < 50 (Roast / Coral):** Badge border `border-accent-danger/40 bg-accent-danger/10 text-accent-danger`, micro-badge "Yashi • Roasting", caption "Fatal commoditization trap. Incumbents will crush this."
 
 ### Section 7: 100+ Websites 5-Lane Scraping Kinetic Showcase
 - **Animation:** Continuous infinite-scroll kinetic marquee with 5 parallel horizontal tracks moving at alternating speeds and directions (CSS `translate3d` GPU-accelerated).
@@ -239,6 +248,7 @@ sequenceDiagram
   - Installed primitives:
     - `@kokonutui/background-paths`: Ambient kinetic contour paths in `src/components/reactive-background.tsx`.
     - `@kokonutui/pull-cord`: Tactile SVG hanging pull-cord lamp in `src/components/top-corner-lamp.tsx` managing global theme state.
+    - `@kokonutui/dot-field`: Interactive halftone membrane with shockwave physics in `src/components/kokonutui/dot-field.tsx` layered into the Hero background.
 - **Specialized Workspace Skills:**
   - `scroll-world` (`.agents/skills/scroll-world/SKILL.md`): Advanced scroll-driven spatial choreographies, depth pacing, and section reveal mechanics.
   - UI & security audit skill suites adhering to `AGENTS.md` verification gates.
