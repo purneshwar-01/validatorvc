@@ -42,7 +42,7 @@ const DATA_INTELLIGENCE: LogoItem[] = [
 
 export function LogoMarquee() {
   return (
-    <section id="sources" className="w-full py-24 border-t border-border/80 overflow-hidden relative">
+    <section id="sources" className="w-full py-24 border-t border-border/80 overflow-hidden relative scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-mono text-muted-foreground shadow-xs">
           <Database className="w-3.5 h-3.5 text-primary" />

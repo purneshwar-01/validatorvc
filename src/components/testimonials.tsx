@@ -62,7 +62,7 @@ export function Testimonials() {
         {TESTIMONIALS.map((item, idx) => (
           <div
             key={idx}
-            className="p-8 rounded-3xl border border-border/80 bg-surface/70 backdrop-blur-md shadow-lg hover:border-primary/40 transition-all duration-300 flex flex-col justify-between space-y-6"
+            className="p-8 rounded-3xl border border-border/80 bg-surface/70 backdrop-blur-md shadow-lg hover:border-primary/40 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between space-y-6"
           >
             <div className="space-y-4">
               {/* Highlight Metric Badge */}

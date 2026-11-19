@@ -1034,16 +1034,18 @@
       "computedHash": "3cc9445e2347c20cd5c71f1118634a1dfd2aa7bd9e053bcd063a2bd944d8100b"
     },
     "animate": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/animate/SKILL.md",
-      "computedHash": "50b0e480f3b4ca87d3c67ae7b0337c4ff045bce32700aaecb6f67c25bc3a5e8b"
+      "computedHash": "c622e29fa956aea703dc4e2b8726d9a017d438beb284a60bc3fdb2540c602102"
     },
     "animate-expo": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/animate-expo/SKILL.md",
-      "computedHash": "df8ff751af9fefa4ffe2e639c23d12eefe1ef1981a39132d13cdd6ee7986b5fe"
+      "computedHash": "f221c9cfe03d9255ac3e2383bfb8b1481036142fe2fe9567403eb071d21092bb"
     },
     "animated-github-profile": {
       "source": "sickn33/agentic-awesome-skills",
@@ -1052,10 +1054,11 @@
       "computedHash": "69afbfc78166f12f8ce9461fa94039fbeb91e34d2ecb600c16689ed58306369b"
     },
     "animation-performance": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/animation-performance/SKILL.md",
-      "computedHash": "245233c7f95faa7b30b62c7c9f37a24384b3dc8e0a78eb03d2c17c946de5773e"
+      "computedHash": "1ff92f577fc2b7781ed622fd4eb5e514c252cf5cb95c3661743cd127ee01290a"
     },
     "animation-systems": {
       "source": "omer-metin/skills-for-antigravity",
@@ -1064,10 +1067,11 @@
       "computedHash": "96bde18e3d68a3e649932a9da8e21ab6b84dde917fd7baa5e687a3baf4fbca8e"
     },
     "animation-vocabulary": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/animation-vocabulary/SKILL.md",
-      "computedHash": "c8ffe472b1081cebd62c465a9ab79db184ecd6598638c07fa2352cf4a9026a8b"
+      "computedHash": "e1d19134dc63dfb09379f7b42557b63b6123becdd36d15bae991d0b6ca5b2110"
     },
     "animejs-animation": {
       "source": "sickn33/agentic-awesome-skills",
@@ -1460,10 +1464,11 @@
       "computedHash": "b9cd2867581f84df074d69dfd2d5a31d4bb1d8044c9b96ea3a4d163d43765c16"
     },
     "apple-design": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/apple-design/SKILL.md",
-      "computedHash": "cf56eb6325d725b0763ecccff6f61eacf033801fcaff5c7379822191efbeafc1"
+      "computedHash": "163ba8b42c7d9d5ccb08674266d4727c9ec610b9d876c906b1f29ce5e0d933da"
     },
     "apple-notes-search": {
       "source": "sickn33/agentic-awesome-skills",
@@ -1573,6 +1578,13 @@
       "skillPath": "skills/ask-copilot/SKILL.md",
       "computedHash": "32edb4d302b46f1a42df1eeb949afa41295fa5681f57c7030f149b7f26506674"
     },
+    "ask-emil": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/ask-emil/SKILL.md",
+      "computedHash": "e7a92fe034a4151a27fbe2fad8813ffd18a9c98d6db8689930a1fdb3a7d536f5"
+    },
     "ask-human-expert": {
       "source": "sickn33/agentic-awesome-skills",
       "sourceType": "github",
@@ -1592,10 +1604,11 @@
       "computedHash": "f852d5e51f2cca835575f53515265f981b52b7f7f87bef72256163061e42cc1f"
     },
     "ask-sonner": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/ask-sonner/SKILL.md",
-      "computedHash": "414b259b93616b5b0c5d2a46f87532d4ab51d362c8331aaab2edc2de08660429"
+      "computedHash": "9e82788679f5f71c9e0686b66200565c3f4e47037a06b9d1e94567ed42361bbc"
     },
     "assay": {
       "source": "sickn33/agentic-awesome-skills",
@@ -3200,10 +3213,11 @@
       "computedHash": "2d8908baa7bfb84e03eabfb3da6f7a6386b00dcab1f66ffd5486f03998adf88d"
     },
     "break-ui": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/break-ui/SKILL.md",
-      "computedHash": "8b6e25f3378dfadd5b3631a522a17da18eac11968e95daa25c8c03fb2b81bb91"
+      "computedHash": "f089f3663e197fb4e106249df70e815a96e3236520a2e1c0919d1694816baca8"
     },
     "brendangregg-use-tsa": {
       "source": "sickn33/agentic-awesome-skills",
@@ -3744,6 +3758,13 @@
       "sourceType": "github",
       "skillPath": "skills/chord-onchain-trading/SKILL.md",
       "computedHash": "fbbeccba575d6026d130871bec4b0527931b8f5a674f09472276ac1ae1e248ba"
+    },
+    "choreograph": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/choreograph/SKILL.md",
+      "computedHash": "a33a7cf57eacff502f833778eed62244fb5a890bb25124dacde73bcf8716218c"
     },
     "chrome-extension-developer": {
       "source": "sickn33/agentic-awesome-skills",
@@ -6615,10 +6636,11 @@
       "computedHash": "dd9a69e949c69adff59253781718a41a02e9aa30a20c01d4b47e2331a8f41eb1"
     },
     "emil-design-eng": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/emil-design-eng/SKILL.md",
-      "computedHash": "b66b2731fd01911bd1b13959678a96241cb5b34b55e8d2a1d3ed62ab3a7047f0"
+      "computedHash": "e1b377ccde1d32743d1d3f7d8626629deb8055c9114d180c184697928cc66cc6"
     },
     "emil-ui-prototype": {
       "source": "sickn33/agentic-awesome-skills",
@@ -7257,10 +7279,11 @@
       "computedHash": "c0de10d260ab8b1a68ddd6ceb92ba646eb66b203db77ec678e6b378567043241"
     },
     "find-animation-opportunities": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/find-animation-opportunities/SKILL.md",
-      "computedHash": "ef552ccae07d533d7c4f5097bc07a611525ca834fbb63fc2c3bce3b120f0e9ec"
+      "computedHash": "9ec1c8c622b2c3caf9bda1712440e25dd4f9bc6da1207db4fa80b784aa319186"
     },
     "find-bugs": {
       "source": "sickn33/agentic-awesome-skills",
@@ -8047,6 +8070,13 @@
       "sourceType": "github",
       "skillPath": "skills/geoffrey-hinton/SKILL.md",
       "computedHash": "aed865253f6a7707447f743c16f44f7f944717e9e93de80464e73c293c0e814c"
+    },
+    "gestures": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/gestures/SKILL.md",
+      "computedHash": "f17aa90d244bed37d09a608f9b8f58cd7a8dd6b9ff1a06fe2217f6f242c624f7"
     },
     "get-seen-in-replies": {
       "source": "sickn33/agentic-awesome-skills",
@@ -9549,10 +9579,11 @@
       "computedHash": "64ed89b31ad146af0e35aecee54b4c76594c858e924c00b6a5e1e1a67bdc5572"
     },
     "improve-animations": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/improve-animations/SKILL.md",
-      "computedHash": "d12ed80e2a3225a3e17494de904d14453c36b22e367ed73d0d30bfdf85cc6d53"
+      "computedHash": "5c33add82a79754bec0d7ee3376525e24e77b34575d5ae29d0c204f730356eab"
     },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
@@ -10339,6 +10370,13 @@
       "sourceType": "github",
       "skillPath": "skills/learn/SKILL.md",
       "computedHash": "7e3762385989e82b7cacf21f40fba359b29d62d57eb5a026628643b94bb6b8e5"
+    },
+    "learn-taste": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/learn-taste/SKILL.md",
+      "computedHash": "edaec540d02abdad48727b7d769574d0ee42e79304826c899a7aba90ef0197c1"
     },
     "learning-career-development": {
       "source": "sickn33/agentic-awesome-skills",
@@ -11751,10 +11789,11 @@
       "computedHash": "7351d5be70f07156e704d55d80cd171c0433d868d6e0abb5278a2f47d2316a48"
     },
     "mobile-native": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/mobile-native/SKILL.md",
-      "computedHash": "2b45b23b7c55049fb05fd114b8c209f14e3b3d4a9ffd4b3967d72d65e80a6a77"
+      "computedHash": "2f55a258f185314d585cb6a3514a66c15e9cfc8cd45c936284c4fb7374603d7e"
     },
     "mobile-reverse": {
       "source": "sickn33/agentic-awesome-skills",
@@ -13377,10 +13416,11 @@
       "computedHash": "41d8fac9700c329ec7fb40e91a607deb7382be6c1a5e3913b65385f0afe1adfe"
     },
     "pick-ui-library": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/pick-ui-library/SKILL.md",
-      "computedHash": "fd91fb95850910015cbf009f56885b9edbbfd20b6a5e08d931f2395bf887fd95"
+      "computedHash": "3bc44e7faccb949583f4af6c8a15b5a50acc04a5e656f5168a96e5aa43e9f3cd"
     },
     "pilot-protocol": {
       "source": "sickn33/agentic-awesome-skills",
@@ -14145,10 +14185,11 @@
       "computedHash": "bc2e489c2d683492825bbd90309e6dab637a3f7234d5266f0af6018a09577253"
     },
     "prototype": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/prototype/SKILL.md",
-      "computedHash": "1e64b9130706dc94a447880eca2a2adf4092d083c37d4d629b4d6d260d9b33ee"
+      "computedHash": "00fb13a91dbb746e2be91ae4dd67c4cc1f9907351f2d404a0cc6c849be1ebd95"
     },
     "public-relations": {
       "source": "sickn33/agentic-awesome-skills",
@@ -14763,10 +14804,11 @@
       "computedHash": "4659a51e8a18a372a1240a33e05854121f225e4f03ca6b7f6ee3b360b480e511"
     },
     "remove-animations": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/remove-animations/SKILL.md",
-      "computedHash": "69c8b6f550078fa06e926c017c0dd03156dee1034a10f14aaa216b4344852595"
+      "computedHash": "22491898575c9eed57fc1add66a072bfb5ed2cc946289c54f41c3d10b6be4204"
     },
     "render-automation": {
       "source": "sickn33/agentic-awesome-skills",
@@ -14913,10 +14955,11 @@
       "computedHash": "e7f4cfdd30cf1771650e684da93f2f5db5221be28c7f5e3d19411f3463d8d922"
     },
     "review-animations": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/review-animations/SKILL.md",
-      "computedHash": "198be31fe17e3fc200a8729bb7f240b469248587b6f6e8b02f8a1451fa611f89"
+      "computedHash": "50f1de2394b88bb3433eca1e30da6866a4e310963d872a66af20ca77fd77f07d"
     },
     "review-multi-agent-orchestration": {
       "source": "sickn33/agentic-awesome-skills",
@@ -19252,10 +19295,11 @@
       "computedHash": "ed9ef20096ca230c5336426568d22a3659f140f5d880af3b931635aa231b410d"
     },
     "write-swift": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
       "sourceType": "github",
       "skillPath": "skills/write-swift/SKILL.md",
-      "computedHash": "4c6359e4af58077187caf61510fb45887184935b44efe1d5aebbb3273838bf2d"
+      "computedHash": "8e4baab8638930f60e44545f9cc2ec61b0ee18b1b9b18aafe29ebc0bdd6972b8"
     },
     "writer": {
       "source": "sickn33/agentic-awesome-skills",

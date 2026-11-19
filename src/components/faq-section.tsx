@@ -51,7 +51,7 @@ const FAQS: FaqItem[] = [
 
 export function FaqSection() {
   return (
-    <section id="faq" className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-border/80">
+    <section id="faq" className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-border/80 scroll-mt-24">
       <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-mono text-muted-foreground shadow-xs">
           <HelpCircle className="w-3.5 h-3.5 text-primary" />
@@ -78,7 +78,7 @@ export function FaqSection() {
             className="rounded-2xl border border-border/80 bg-surface/80 backdrop-blur-md overflow-hidden shadow-xs data-[state=open]:border-primary/40 transition-colors"
           >
             <Accordion.Header className="flex">
-              <Accordion.Trigger className="flex flex-1 items-center justify-between p-6 text-left text-base sm:text-lg font-semibold text-foreground hover:text-primary transition-all cursor-pointer group">
+              <Accordion.Trigger className="flex flex-1 items-center justify-between p-6 text-left text-base sm:text-lg font-semibold text-foreground hover:text-primary transition-colors duration-150 cursor-pointer group">
                 <span>{faq.question}</span>
                 <ChevronDown className="w-4 h-4 text-muted-foreground shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180 group-hover:text-primary" />
               </Accordion.Trigger>

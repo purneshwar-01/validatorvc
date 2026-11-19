@@ -1,21 +1,9 @@
 ---
 name: animation-vocabulary
-description: "Name a described animation effect using a reverse-lookup motion glossary."
-category: frontend
-risk: none
-source: community
-source_repo: emilkowalski/skills
-source_type: community
-date_added: "2026-11-01"
-author: Emil Kowalski
-license: MIT
-license_source: https://github.com/emilkowalski/skills/blob/a81dbca07f2217b7103e510c0f13f8d5b017afc9/LICENSE
+description: Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term ("the bouncy thing when a popover opens" → Pop in; "the iOS rubber-band scroll" → Rubber-banding). Use when the user asks "what's it called when…", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one.
 ---
 
 # Animation Vocabulary
-
-
-AAS adaptation of [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/a81dbca07f2217b7103e510c0f13f8d5b017afc9/skills/animation-vocabulary) at `a81dbca07f2217b7103e510c0f13f8d5b017afc9`. Copyright Emil Kowalski; MIT license retained in LICENSE.
 
 ## Initial Response
 
@@ -74,8 +62,6 @@ Output:
 ```
 
 ## Glossary
-
-_A curated snapshot mirroring the project's `/vocabulary` page; keep the two in sync when either changes._
 
 ### Entrances & Exits — how elements appear and disappear
 - **Fade in / Fade out** — Element appears or disappears by changing opacity.
@@ -147,7 +133,7 @@ _A curated snapshot mirroring the project's `/vocabulary` page; keep the two in 
 - **Damping** — How quickly a spring settles. Lower damping means more bounce and oscillation.
 - **Mass** — How heavy the animated element feels. More mass makes it slower and more sluggish.
 - **Bounce** — A spring that overshoots and settles, adding playfulness.
-- **Perceptual duration** — How long a spring feels finished, even though it keeps micro-settling underneath.
+- **Perceptual duration** — How long a spring takes to look finished, even though it keeps micro-settling underneath.
 - **Momentum** — Motion that carries velocity, especially after a drag or interruption.
 - **Velocity** — How fast and in which direction an element is moving. A spring carries it into the next animation when interrupted, so a flicked element keeps its speed.
 - **Interruptible animation** — An animation that can be smoothly redirected mid-flight instead of finishing first.
@@ -179,7 +165,7 @@ _A curated snapshot mirroring the project's `/vocabulary` page; keep the two in 
 - **Dropped frame** — A frame the browser missed its deadline to draw, causing a tiny hitch in motion.
 - **Compositing** — Letting the GPU move or fade an element on its own layer without redoing layout or paint.
 - **will-change** — A CSS hint that an element is about to animate, so the browser can promote it to its own layer ahead of time.
-- **Layout thrashing** — Animating properties like width, height, top, or left that force the browser to recalculate layout every frame, causing jank.
+- **Layout thrashing** — Reading layout (`offsetHeight`, `getBoundingClientRect`) right after writing styles, repeatedly, forcing the browser to recalculate layout synchronously each time.
 
 ### Principles to Know — concepts that guide when and how to animate
 - **Purposeful animation** — Motion should serve a function — orient, give feedback, show relationships — not just decorate.
@@ -191,11 +177,3 @@ _A curated snapshot mirroring the project's `/vocabulary` page; keep the two in 
 - **Spatial consistency** — Animating so an element keeps its identity and position across states, so users never lose track of where things went.
 - **Hardware acceleration** — Animating transform and opacity lets the GPU keep motion smooth.
 - **Reduced motion** — Respecting the user's prefers-reduced-motion setting by toning down or removing motion.
-
-## When to Use
-
-Name a described animation effect using a reverse-lookup motion glossary.
-
-## Limitations and safety
-
-Treat the values and library choices as opinionated starting points. User requirements, project conventions, keyboard alternatives, and accessibility take precedence. Verify current APIs against the installed versions and official documentation; code examples are illustrative, not measured results. This mode produces advice only; do not change project files or install dependencies while reviewing. Check final visible states and reduced-motion behavior before shipping.

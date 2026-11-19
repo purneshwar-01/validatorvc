@@ -90,7 +90,7 @@ const CARDS_DATA = [
 
 export function StackedCards() {
   return (
-    <section id="how-it-works" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+    <section id="how-it-works" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 scroll-mt-24">
       {/* Section Header */}
       <div className="max-w-3xl mx-auto text-center space-y-4 mb-16 lg:mb-24">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border/80 bg-surface/80 backdrop-blur-md text-xs font-mono text-primary shadow-xs">
@@ -120,31 +120,49 @@ export function StackedCards() {
                 // Progressive top offset for stacking effect
                 top: `calc(5rem + ${idx * 1.5}rem)`,
               }}
-              className={`sticky rounded-3xl border border-border/80 bg-surface p-6 sm:p-10 lg:p-12 shadow-xl transition-all duration-300 ${card.borderAccent} overflow-hidden`}
+              className={`sticky rounded-3xl border border-border/80 bg-surface p-6 sm:p-10 lg:p-12 shadow-xl transition-[border-color,box-shadow] duration-200 ${card.borderAccent} overflow-hidden`}
             >
               {/* Background Step Watermark */}
               <div className="absolute right-4 bottom-2 text-7xl sm:text-9xl font-mono font-black text-foreground/[0.03] select-none pointer-events-none">
                 {card.step}
               </div>
 
-              {/* Yashi Mascot Corner Edge-Peek */}
+              {/* Transparent Yashi Mascot Edge-Peek (GPU-only composite transform) */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.85, y: -6 }}
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.3 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="pointer-events-none absolute -top-8 sm:-top-12 md:-top-14 right-2 sm:right-6 md:right-8 z-30 w-20 sm:w-28 md:w-32 lg:w-36 select-none hidden sm:block will-change-transform scale-x-[-1]"
+              >
+                <Image
+                  src={getAssetUrl("/brand/yashi-peek.png")}
+                  alt="Yashi Mascot Peeking"
+                  width={150}
+                  height={150}
+                  className="w-full h-auto object-contain drop-shadow-xl"
+                  priority={idx === 0}
+                />
+              </motion.div>
+
+              {/* Yashi Mascot Corner Status Pill */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: -4 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.4 }}
-                transition={{ duration: 0.35, ease: "easeOut" }}
-                className="absolute top-4 right-4 sm:top-6 sm:right-8 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/80 bg-surface/90 backdrop-blur-md shadow-xs select-none"
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="absolute top-4 right-4 sm:top-6 sm:right-32 md:right-40 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/80 bg-surface/90 backdrop-blur-md shadow-xs select-none whitespace-nowrap"
               >
-                <div className="relative w-6 h-6 rounded-full overflow-hidden border border-primary/30 bg-primary/10 shrink-0">
+                <div className="relative w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden border border-primary/30 bg-primary/10 shrink-0">
                   <Image
-                    src={getAssetUrl("/brand/yashi-hero.png")}
-                    alt="Yashi Mascot Peek"
+                    src={getAssetUrl("/brand/yashi-peek.png")}
+                    alt="Yashi Avatar"
                     fill
                     sizes="24px"
                     className="object-cover object-top"
                   />
                 </div>
-                <span className="text-[11px] font-mono font-medium text-foreground">
+                <span className="text-[10px] sm:text-[11px] font-mono font-medium text-foreground whitespace-nowrap">
                   {card.step === "01"
                     ? "Yashi • Roasting Assumptions"
                     : card.step === "02"

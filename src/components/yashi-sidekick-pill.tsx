@@ -61,10 +61,10 @@ export function YashiSidekickPill() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.9 }}
+          initial={{ opacity: 0, y: 20, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.9 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
+          exit={{ opacity: 0, y: 20, scale: 0.95 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
           className="fixed bottom-6 right-6 z-40 flex flex-col items-end pointer-events-none select-none max-w-xs"
         >
           {/* Context-aware Speech Bubble */}
@@ -74,6 +74,7 @@ export function YashiSidekickPill() {
                 initial={{ opacity: 0, y: 10, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                 className="pointer-events-auto relative mb-2 p-3 rounded-2xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-xl text-left"
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
@@ -111,7 +112,7 @@ export function YashiSidekickPill() {
               if (!bubbleOpen) setBubbleOpen(true);
               else scrollToWaitlist();
             }}
-            className="pointer-events-auto flex items-center gap-2.5 p-1.5 pr-3 rounded-full border border-border/90 bg-surface/90 backdrop-blur-md shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 hover:border-primary/50 cursor-pointer group"
+            className="pointer-events-auto flex items-center gap-2.5 p-1.5 pr-3 rounded-full border border-border/90 bg-surface/90 backdrop-blur-md shadow-lg transition-[transform,border-color,background-color,box-shadow] duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[1.03] active:scale-[0.97] hover:border-primary/50 cursor-pointer group"
             aria-label="Yashi Assistant - Click to view tips or join waitlist"
           >
             {/* Circular Mascot Thumbnail */}

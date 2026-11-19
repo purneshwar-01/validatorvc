@@ -135,21 +135,26 @@ Implement the 5 interactive showcase sections:
 1. **Mercury-Style 3D Tilt-to-Flat Product Preview (`ProductPreview.tsx`):**
    - 3D container displaying a sample 10-point venture validation report (Score: `84/100`, Competitor Radar, Customer Complaints, Pricing Matrix).
    - Dynamic 3D tilt reacting to mouse position; smoothly flattens to 2D on hover/click for full readability.
-2. **Attio / Clay Bento Grid (`BentoFeatures.tsx`):**
-   - 4 asymmetric cards:
-     - Card A: Live Competitor Extraction (100+ sources).
-     - Card B: Unit Economics Reality Check (CAC vs LTV curve).
-     - Card C: Customer Zero Pain Point Miner (Reddit/X complaints).
-     - Card D: 10-Point Venture Viability Scorecard.
-3. **Raycast-Style 1-Line Idea Mini-Sandbox (`IdeaSandbox.tsx`):**
-   - Monospace input bar `validatorvc > |` with 3–4 curated preset idea pills ("Stripe for drones", "AI legal tenant assistant", "Figma for audio", "Substack for micro-podcasts").
-   - Clicking an idea renders an instant simulated preview card in 0.3s with radar metrics, incurring **₹0 / $0 in LLM or scraping API costs**.
+2. **Sticky Stacked Cards (`StackedCards.tsx`):**
+   - 3 progressive sticky stacking cards (`01: Brutal Roast Mode`, `02: Live Scrapers`, `03: VC-Ready Scorecard`).
+   - Integrated transparent edge-peek mascot (`public/brand/yashi-peek.png`) animating via Framer Motion GPU `transform: translateX` and `opacity` when cards enter view.
+   - Step 02 mini badge enforced with `whitespace-nowrap px-3 py-1`.
+3. **Raycast-Style 1-Line Idea Mini-Sandbox (`ValidationSandbox.tsx`):**
+   - Monospace input bar `validatorvc > |` with curated preset idea pills and parametric sliders.
+   - Score-reactive Yashi portrait powered by `AnimatePresence mode="wait"`:
+     - `>= 75`: `public/brand/yashi-impressed.png` (High Viability).
+     - `50–74`: `public/brand/yashi-hero.png` (Analytical / Medium).
+     - `< 50`: `public/brand/yashi-roast.png` (Brutal Roast Mode).
+   - Instant simulated preview card in 0.3s incurring **₹0 / $0 in LLM or scraping API costs**.
 4. **100+ Websites 5-Lane Scraping Kinetic Marquee (`ScrapingLanes.tsx`):**
    - 5 parallel horizontal tracks moving at alternating speeds (Product Hunt, Crunchbase, Reddit, SEC EDGAR, G2).
    - Smooth pause on hover; GPU-accelerated CSS marquee with left/right linear fade mask.
 5. **Beta Testimonials & FAQ Accordion (`TestimonialsAndFAQ.tsx`):**
    - 3 grounded founder testimonials with verified avatars and burn-rate savings metrics.
-   - 6 accessible collapsible FAQ items.
+   - 6 accessible collapsible FAQ items with pure CSS Radix accordion keyframe animations.
+6. **Navigation Offsets & Motion Craft (`emilkowalski/skills`):**
+   - Global `scroll-mt-24` on all section targets (`#how-it-works`, `#sources`, `#preview`, `#faq`, `#waitlist`).
+   - Hardened `2.9s` non-blocking preloader with session tracking.
 
 ### Verification & Security Gate (Tier 1):
 - All animations maintain 60 FPS.

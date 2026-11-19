@@ -1,21 +1,9 @@
 ---
 name: animation-performance
-description: "Diagnose dropped animation frames and choose properties, rendering paths, and profiling checks for smooth web motion."
-category: frontend
-risk: critical
-source: community
-source_repo: emilkowalski/skills
-source_type: community
-date_added: "2026-11-01"
-author: Emil Kowalski
-license: MIT
-license_source: https://github.com/emilkowalski/skills/blob/a81dbca07f2217b7103e510c0f13f8d5b017afc9/LICENSE
+description: Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when deciding between CSS and JS animation on performance grounds; or when reaching for `will-change` or GPU layers. For choosing easing, duration, or whether to animate at all use animate; for reviewing motion as a whole use review-animations.
 ---
 
 # Animation Performance
-
-
-AAS adaptation of [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/a81dbca07f2217b7103e510c0f13f8d5b017afc9/skills/animation-performance) at `a81dbca07f2217b7103e510c0f13f8d5b017afc9`. Copyright Emil Kowalski; MIT license retained in LICENSE.
 
 ## Initial Response
 
@@ -55,9 +43,9 @@ Start here. Match what the user is seeing, then read the matching section.
 | Problem | Solution |
 | --- | --- |
 | Animation stutters | Animate `transform`/`opacity`, not `width`/`height`/`top`/`margin` |
-| Shadow animation is choppy | `filter: drop-shadow()` |
+| Shadow animation is choppy | `filter: drop-shadow()` (composited in Chrome; measure elsewhere) |
 | Jank only during navigation or loading | Move the animation to CSS or WAAPI so it runs off the main thread |
-| Framer Motion `x`/`y` drops frames | Animate the full `transform` string |
+| Motion `x`/`y` drops frames | Upgrade to `motion` 14.2+, or animate the full `transform` string |
 | Hand-rolled animation drops frames in React | Write to `ref.current.style`, not state |
 | Drag gets laggier as the list grows | Stop animating an inherited CSS variable; set `transform` directly |
 | Blur transition lags (especially Safari) | Keep animated `blur()` under 20px |
@@ -87,11 +75,11 @@ Every property enters this pipeline at one of three points, and the cost differs
 
 | Tier | Properties | Cost |
 | --- | --- | --- |
-| Potential compositor path | `transform`, `opacity`; `filter`, `clip-path`, and `background-color` depend on browser and conditions | Usually cheapest when actually composited; confirm with profiling. |
+| Composite only | `transform`, `opacity` | Cheapest. Browsers promote these to their own layer. |
 | Paint + composite | `box-shadow`, `border-radius`, `color` | No re-measuring, but a redraw every frame. |
 | Layout + paint + composite | `width`, `height`, `padding`, `margin`, `top`, `left`, `border-width` | Most expensive. One growing element can move everything around it. |
 
-`transform` and `opacity` change how an element looks, not where it sits in the document flow, so nothing needs re-measuring. Anything else in the composite tier needs testing across browsers and devices; support is uneven.
+`transform` and `opacity` change how an element looks, not where it sits in the document flow, so nothing needs re-measuring.
 
 **Swapping down a tier:**
 
@@ -99,40 +87,40 @@ Every property enters this pipeline at one of three points, and the cost differs
 | --- | --- |
 | `width` / `height` / `padding` to grow or shrink | `scale()` |
 | `top` / `left` / `margin` to move | `translate()` (percentages are relative to the element's own size) |
-| `display` / `visibility` swaps | `opacity` |
-| `box-shadow` | `filter: drop-shadow(…)` |
+| `display` / `visibility` swaps | `opacity`, then `visibility: hidden` once it ends so it stops taking clicks |
+| `box-shadow` | `filter: drop-shadow(…)` (Chrome composites `filter`; other engines may repaint, so measure) |
 
 The last one is the one people miss. An animated shadow looks harmless but repaints the element every frame.
 
 Two things follow:
 
-- **Layout animations don't always drop frames.** An absolutely positioned element, or one with few children, may animate `padding` without visible cost. A `padding` animation and a `scale()` animation are not interchangeable: scale also transforms text and hit targets and does not reserve layout space. Prefer the cheaper path only when it preserves the intended geometry and behavior.
+- **Layout animations don't always drop frames.** An absolutely positioned element, or one with few children, may animate `padding` without visible cost. But when `scale()` gives the look you want (it scales children too and keeps the layout space), only it can't regress on a slower device. Pick it.
 - **Layout properties also move the wrong things.** Animating a sidebar's `margin-left` pushes the content beside it on every frame; `translateX` doesn't. For a dashboard next to an opening sidebar, that's the whole page re-laid-out 60 times a second.
 
 ## Where It Runs
 
-**JavaScript driving DOM updates runs on the main thread.** An animation driven by `requestAnimationFrame` competes with everything else the browser is doing. When the main thread is busy, the animation's code can't run and the frame is late.
+**JavaScript always runs on the main thread.** An animation driven by `requestAnimationFrame` competes with everything else the browser is doing. When the main thread is busy, the animation's code can't run and the frame is late.
 
 | Driver | Thread |
 | --- | --- |
-| JS + `requestAnimationFrame` driving DOM updates | Main thread; libraries may also offer WAAPI/compositor drivers |
-| Web Animations API (`element.animate()`, Motion's `animate()`) | Can be hardware-accelerated |
+| JS + `requestAnimationFrame` (GSAP, Motion layout animations) | Main thread, always |
+| Web Animations API (`element.animate()`, Motion's `animate()` and `motion/react` components) | Can be hardware-accelerated |
 | CSS transitions and keyframes | Can be hardware-accelerated |
 
-Compositor-driven animation can continue while the main thread is busy, but GPU load, memory pressure and browser decisions can still cause dropped frames. "JS" and "main thread" aren't synonyms: a JS library that hands off to WAAPI can be accelerated, a rAF loop can't.
+Hardware acceleration means the animation runs off the main thread, so it stays smooth no matter what JavaScript is doing. "JS" and "main thread" aren't synonyms: a JS library that hands off to WAAPI can be accelerated, a rAF loop can't.
 
 Reliably accelerated: `transform` and `opacity`. Gaining support: `filter`, `clip-path`, `background-color`.
 
 **The pattern to watch for is motion that runs while the page is doing heavy work**: page transitions, tab indicators during navigation, anything that fires alongside data fetching or hydration. Vercel's dashboard animated its active tab indicator with a Framer Motion shared layout animation. The browser was loading the next page at exactly that moment, so it dropped frames. Moving it to a CSS animation fixed it.
 
-The transform-string form can enable a compositor path in supported Motion versions and configurations; verify it rather than treating either form as a performance guarantee:
+Motion hands `opacity`, `transform`, `clip-path` and `filter` to WAAPI, so they can be accelerated. The `x`, `y`, `scale`, `rotate` shorthands depend on the version:
 
 ```jsx
-<motion.div animate={{ x: 100 }} />                          // profile the installed driver
-<motion.div animate={{ transform: "translateX(100px)" }} />  // compositor eligibility depends on driver/browser
+<motion.div animate={{ x: 100 }} />                          // motion 14.2+: hardware-accelerated. Before: main thread, can jank
+<motion.div animate={{ transform: "translateX(100px)" }} />  // hardware-accelerated in every version
 ```
 
-Transform shorthand implementation and acceleration depend on the installed Motion version and selected driver. Keep readable shorthands by default; compare profiles under the actual load before changing them to a transform string. Do not infer a main-thread bottleneck from the property name alone.
+From `motion` 14.2, the shorthands on an HTML element are combined into one accelerated `transform` animation, so keep them. On older versions, switch to the string form when the animation has to survive a busy main thread. In every version, these stay on the main thread: layout animations (`layout`, `layoutId`), `onUpdate`, `transformTemplate`, inertia, and values driven every frame by a motion value (drag, `useTransform`).
 
 **Acceleration is progressive enhancement.** Browsers silently decline it under conditions that change between versions; Chrome, for example, historically didn't accelerate percentage-based transforms. That's not a reason to stop using `translateY(100%)`. Percentages are the right call for elements of unknown size (it's how Sonner and Vaul position toasts and drawers), and correctness beats a best-effort optimization.
 
@@ -165,7 +153,7 @@ const style = { "--swipe-amount": `${draggedDistance}px` };
 const style = { transform: `translateY(${draggedDistance}px)` };
 ```
 
-CSS variables inherit, so changing one on a parent triggers style recalculation for every child. The more content, the slower each frame. Suspect this whenever a `transform` animation degrades as content grows. It's the same reason Framer Motion's shorthands aren't accelerated.
+CSS variables inherit, so changing one on a parent triggers style recalculation for every child. The more content, the slower each frame. Suspect this whenever a `transform` animation degrades as content grows.
 
 **Blur.** `filter: blur()` gets expensive fast, especially in Safari. Keep animated blur under 20px; 2–5px is enough to soften a crossfade.
 
@@ -213,7 +201,7 @@ Work down this list. It's ordered by how often each one is the cause:
 2. **Does the jank coincide with the page being busy?** Navigation, fetching, hydration, a long task. Move the animation to CSS or WAAPI.
 3. **Is React re-rendering per frame?** State updates in rAF, pointer, or scroll handlers.
 4. **Does it get worse as content grows?** An inherited CSS variable, or too many nodes animating at once.
-5. **Is a CSS variable animated at all?** Directly, or through Motion's `x`/`y`/`scale`.
+5. **Is a CSS variable animated at all?** Or Motion's `x`/`y`/`scale` on a version before 14.2?
 6. **Any animated `blur()` above 20px?**
 7. **Still shifting or stuttering?** Now add `will-change: transform` to the animating element.
 
@@ -232,13 +220,3 @@ Verified: from code / needs a device recording
 ```
 
 Order findings by cost: layout before paint, busy-main-thread before idle. Then stop. Apply fixes when asked.
-
-## When to Use
-
-Diagnose dropped animation frames and choose properties, rendering paths, and profiling checks for smooth web motion.
-
-## Limitations and safety
-
-Treat the values and library choices as opinionated starting points. User requirements, project conventions, keyboard alternatives, and accessibility take precedence. Verify current APIs against the installed versions and official documentation; code examples are illustrative, not measured results. Limit edits and dependency installation to the authorized task; use development-only fixtures for experiments. Check final visible states and reduced-motion behavior before shipping.
-
-Performance references: [Motion performance](https://motion.dev/docs/performance). Confirm the driver and browser path for the installed version; transform shortcuts are not universally main-thread-only.

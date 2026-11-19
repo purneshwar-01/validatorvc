@@ -227,12 +227,18 @@ export function retargetMixamoAnimation(
   - Complete GSAP context wrapping with `ctx.revert()` cleanup on component unmount.
   - `devicePixelRatio` clamped at `Math.min(window.devicePixelRatio, 2)`.
   - On `prefers-reduced-motion: reduce`, pinning and scrubbing are disabled, presenting static frame `1.png` with standard linear scrolling.
-- **Section Mascot Choreography (Edge-Peeks & Reaction Badge):**
-  - **Sticky Stacked Cards (`01`, `02`, `03`):** Each card features a lightweight corner edge-peek (`public/brand/yashi-hero.png` cropped in a circular avatar badge with `w-12 h-12 rounded-full border border-border/80 bg-surface/90 shadow-md`) that animates into view via Framer Motion when that card enters focus.
-  - **Interactive Validation Sandbox:** A reactive Yashi status badge positioned beside the viability score dynamically shifts expression and caption across 3 thresholds:
-    - Score `>= 75`: Confident / Green (`border-accent-success/40 bg-accent-success/10 text-accent-success`).
-    - Score `50–74`: Analytical / Amber (`border-accent-warning/40 bg-accent-warning/10 text-accent-warning`).
-    - Score `< 50`: Roast / Coral (`border-accent-danger/40 bg-accent-danger/10 text-accent-danger`).
+- **Section Mascot Choreography (Edge-Peeks & Score-Reactive Portraits):**
+  - **Sticky Stacked Cards (`01`, `02`, `03`):** Each card features a high-fidelity transparent mascot edge-peek (`public/brand/yashi-peek.png`) peeking smoothly from the top-right / side boundary. Uses composite-only GPU transforms (`translateX`, `opacity`) via Framer Motion, adhering to `emilkowalski/skills` motion performance principles (never animating layout properties like `margin` or `width`). Non-blocking (`pointer-events-none`) and scaled gracefully (`w-24 sm:w-32 lg:w-36`) so it never obscures card telemetry on mobile.
+  - **Step 02 Mini-Pill Overflow Fix:** Mini badge `"Yashi • Scraping 100+ sites"` enforces `whitespace-nowrap px-3 py-1` to prevent text truncation across narrow devices.
+  - **Interactive Validation Sandbox:** Real-time score-reactive character expression using `AnimatePresence mode="wait"` with spring cross-fading:
+    - Score `>= 75` (High Viability): `public/brand/yashi-impressed.png` (`text-accent-success bg-accent-success/10`).
+    - Score `50–74` (Analytical / Medium): `public/brand/yashi-hero.png` (`text-accent-warning bg-accent-warning/10`).
+    - Score `< 50` (Brutal Roast Mode): `public/brand/yashi-roast.png` (`text-accent-danger bg-accent-danger/10`).
+- **Motion Craft & Frame Budget Enforcement (`emilkowalski/skills`):**
+  - Hardened `2.9s` non-blocking preloader with session tracking (`sessionStorage.getItem('validatorvc_intro_seen')`).
+  - Radix Accordion transitions powered by pure CSS `@keyframes accordion-down` and `@keyframes accordion-up` in `src/app/globals.css`.
+  - Global `scroll-mt-24` on `#how-it-works`, `#sources`, `#preview`, `#faq`, and `#waitlist` preventing header overlap.
+  - Zero `transition: all`; all transitions explicitly list composite properties.
 
 ---
 

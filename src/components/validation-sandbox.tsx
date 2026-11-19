@@ -26,34 +26,60 @@ function YashiScoreReaction({ score }: { score: number }) {
         label: "Yashi • Impressed",
         caption: "High Defensibility thesis",
         border: "border-accent-success/40 bg-accent-success/10 text-accent-success",
+        img: getAssetUrl("/brand/yashi-impressed.png"),
+        alt: "Yashi Impressed",
+        key: "impressed",
       }
     : isAnalytical
     ? {
         label: "Yashi • Scrutinizing",
         caption: "Unit economics fragile",
         border: "border-accent-warning/40 bg-accent-warning/10 text-accent-warning",
+        img: getAssetUrl("/brand/yashi-hero.png"),
+        alt: "Yashi Scrutinizing",
+        key: "analytical",
       }
     : {
         label: "Yashi • Roasting",
         caption: "Fatal commoditization trap",
         border: "border-accent-danger/40 bg-accent-danger/10 text-accent-danger",
+        img: getAssetUrl("/brand/yashi-roast.png"),
+        alt: "Yashi Roasting",
+        key: "roast",
       };
 
   return (
-    <div
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-mono transition-all duration-200 ${mood.border}`}
-    >
-      <div className="relative w-4 h-4 rounded-full overflow-hidden border border-current shrink-0">
-        <Image
-          src={getAssetUrl("/brand/yashi-hero.png")}
-          alt="Yashi avatar reaction"
-          fill
-          sizes="16px"
-          className="object-cover object-top"
-        />
+    <div className="flex items-center gap-2.5 sm:gap-3">
+      {/* Reactive Transparent Portrait */}
+      <div className="relative w-10 h-10 sm:w-14 sm:h-14 shrink-0 aspect-square select-none pointer-events-none">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={mood.key}
+            initial={{ opacity: 0, scale: 0.9, y: 3 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -3 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="relative w-full h-full"
+          >
+            <Image
+              src={mood.img}
+              alt={mood.alt}
+              fill
+              sizes="(max-width: 640px) 40px, 56px"
+              className="object-contain drop-shadow-md"
+              priority
+            />
+          </motion.div>
+        </AnimatePresence>
       </div>
-      <span className="font-semibold">{mood.label}</span>
-      <span className="opacity-75 hidden sm:inline">| {mood.caption}</span>
+
+      {/* Mood Pill Badge */}
+      <div
+        className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full border text-[11px] font-mono transition-colors duration-200 ${mood.border}`}
+      >
+        <span className="font-semibold">{mood.label}</span>
+        <span className="opacity-75 hidden md:inline">| {mood.caption}</span>
+      </div>
     </div>
   );
 }
@@ -238,7 +264,7 @@ export function ValidationSandbox() {
             >
               {/* Raycast-Style 1-Line Input Bar */}
               <form onSubmit={handleCustomSubmit} className="relative w-full max-w-3xl mx-auto">
-                <div className="relative flex items-center rounded-2xl border-2 border-border/80 bg-surface/90 shadow-lg focus-within:border-primary/80 transition-all overflow-hidden p-2">
+                <div className="relative flex items-center rounded-2xl border-2 border-border/80 bg-surface/90 shadow-lg focus-within:border-primary/80 transition-colors duration-150 overflow-hidden p-2">
                   <div className="pl-3 pr-2 text-muted-foreground">
                     <Search className="w-5 h-5" />
                   </div>
@@ -251,7 +277,7 @@ export function ValidationSandbox() {
                   />
                   <button
                     type="submit"
-                    className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-medium text-xs sm:text-sm hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+                    className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-medium text-xs sm:text-sm hover:opacity-90 active:scale-95 transition-[opacity,transform,background-color] duration-150 cursor-pointer"
                   >
                     <span>Simulate</span>
                     <ArrowRight className="w-4 h-4" />
@@ -269,7 +295,7 @@ export function ValidationSandbox() {
                       key={p.id}
                       type="button"
                       onClick={() => handleSelectPreset(p)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition-[background-color,border-color,color,box-shadow] duration-150 cursor-pointer border ${
                         isSelected
                           ? "border-primary bg-primary/10 text-primary font-semibold shadow-xs"
                           : "border-border/70 bg-surface/80 text-muted-foreground hover:border-foreground/30 hover:text-foreground"
@@ -282,16 +308,31 @@ export function ValidationSandbox() {
               </div>
 
               {/* Simulation Output Card */}
-              <div className="rounded-3xl border border-border/80 bg-surface/70 backdrop-blur-md p-6 sm:p-8 shadow-xl relative overflow-hidden transition-all">
-                {isSimulating ? (
-                  <div className="py-16 flex flex-col items-center justify-center space-y-4">
-                    <div className="w-10 h-10 border-3 border-primary/20 border-t-primary rounded-full animate-spin" />
-                    <p className="text-sm font-mono text-muted-foreground animate-pulse">
-                      Interrogating SEC EDGAR, Reddit r/SaaS, and Product Hunt databases...
-                    </p>
-                  </div>
-                ) : (
-                  <div className="space-y-6">
+              <div className="rounded-3xl border border-border/80 bg-surface/70 backdrop-blur-md p-6 sm:p-8 shadow-xl relative overflow-hidden transition-[border-color,box-shadow] duration-200">
+                <AnimatePresence mode="wait">
+                  {isSimulating ? (
+                    <motion.div
+                      key="loading"
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                      className="py-16 flex flex-col items-center justify-center space-y-4"
+                    >
+                      <div className="w-10 h-10 border-3 border-primary/20 border-t-primary rounded-full animate-spin" />
+                      <p className="text-sm font-mono text-muted-foreground animate-pulse">
+                        Interrogating SEC EDGAR, Reddit r/SaaS, and Product Hunt databases...
+                      </p>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="results"
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                      className="space-y-6"
+                    >
                     {/* Header Row */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-6">
                       <div className="space-y-1">
@@ -381,9 +422,10 @@ export function ValidationSandbox() {
                         &ldquo;{selectedPreset.yashiRoast}&rdquo;
                       </p>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </AnimatePresence>
+            </div>
             </motion.div>
           ) : (
             <motion.div
@@ -503,7 +545,7 @@ export function ValidationSandbox() {
                   <div className="pt-4 border-t border-border/60">
                     <a
                       href="#preorder"
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-foreground text-background font-semibold text-xs hover:opacity-90 transition-all cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-foreground text-background font-semibold text-xs hover:opacity-90 active:scale-[0.98] transition-[opacity,transform,background-color] duration-150 cursor-pointer"
                     >
                       <span>Audit Full Business Model</span>
                       <ArrowRight className="w-3.5 h-3.5" />

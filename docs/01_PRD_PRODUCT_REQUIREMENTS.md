@@ -75,10 +75,10 @@ journey
 - **Styling:** Glassmorphism (`backdrop-blur-md bg-background/80 border-b border-border`).
 - **Components:**
   - **Left:** Logo image from `public/brand/logo-static.jpg` wrapped in a protective dark-mode badge (`border border-border/40 bg-surface/80 rounded-lg p-1 w-9 h-9 flex items-center justify-center overflow-hidden`) to eliminate harsh white rectangular contrast, paired with brand text `ValidatorVc` and subtle `v1.0-beta` pill.
-  - **Center:** Desktop navigation anchor links: `How it Works`, `100+ Sources`, `Audit Preview`, `FAQ`. Smooth scroll behavior with active section highlight.
+  - **Center:** Desktop navigation anchor links: `How it Works`, `100+ Sources`, `Audit Preview`, `FAQ`. All section targets (`#how-it-works`, `#sources`, `#preview`, `#faq`, `#waitlist`) implement `scroll-mt-24` to guarantee headings never land clipped underneath the floating 64px Navbar pill.
   - **Right:**
     - Primary Button: `Join Waitlist ->` (`variant="default"`, cobalt background `#2563EB`).
-    - *Theme Control Decoupling:* The theme toggle is decoupled from the navbar pill and rendered independently at the top-right corner of the website via the Kokonut UI Ceiling Pull Cord (`TopCornerLamp` using `@kokonutui/pull-cord`, scaled `0.42`–`0.56`), keeping the navbar compact and uncluttered.
+    - *Theme Control Decoupling:* The theme toggle is decoupled from the navbar pill and rendered independently at the top-right corner of the website via the Kokonut UI Ceiling Pull Cord (`TopCornerLamp` using `@kokonutui/pull-cord`, scaled `0.42`–`0.56`), keeping the navbar compact and uncluttered. Pinned at `z-50` with clearance (`right-2 sm:right-4 md:right-6 lg:right-8`) above the Hero right-side canvas.
 
 ### Section 2: Tight `100vh` Hero Framing & Transparent Yashi Presentation (`scroll = 0`)
 - **Tight `100vh` Hero Framing & Full-Bleed Top Anchoring (`scroll = 0`):**
@@ -135,17 +135,17 @@ journey
   - Customer Pain Point Analysis: Top 3 user complaints from Reddit and G2.
   - Recommended Pricing Tier: `$29/month self-serve B2B`.
 
-### Section 5: BookifyReach Sticky Stacked Cards (Steps 01, 02, 03) & Mascot Edge-Peeks
+### Section 5: BookifyReach Sticky Stacked Cards (Steps 01, 02, 03) & Transparent Mascot Edge-Peeks
 - **Interactive Stacking Behavior:** 3 progressive stacked cards that pin and stack with dynamic sticky top offsets (`calc(5rem + idx * 1.5rem)`).
   - **Step 01: Brutal Roast Mode** (Unfiltered stress-testing of unit economics, CAC/LTV, and post-mortems of 10,000+ failures).
-  - **Step 02: Live Database Scrapers** (100+ live databases in parallel—Crunchbase, SEC EDGAR, Reddit, GitHub, G2).
+  - **Step 02: Live Database Scrapers** (100+ live databases in parallel—Crunchbase, SEC EDGAR, Reddit, GitHub, G2). Mini badge styled with `whitespace-nowrap px-3 py-1` ensuring zero text clipping across mobile screens.
   - **Step 03: VC-Ready Verdict Scorecard** (Empirical 0–100 composite Venture Viability Score and risk radar).
-- **Yashi Mascot Corner Edge-Peeks (`public/brand/yashi-hero.png`):**
-  - Subtle Framer Motion / CSS `clip-path` edge-peek positioned at the top-right corner of each card.
-  - Crops `public/brand/yashi-hero.png` as a circular avatar badge (`w-11 h-11 sm:w-13 sm:h-13 rounded-full border border-border/80 bg-surface/90 shadow-md overflow-hidden`).
-  - Animates gently into view (`initial: { y: 12, opacity: 0 }`, `animate: { y: 0, opacity: 1 }`) as each card scrolls into active viewport focus, creating an attentive, personality-driven companion experience without obstructing card telemetry.
+- **Yashi Mascot Edge-Peeks (`public/brand/yashi-peek.png`):**
+  - High-craft transparent mascot illustration `public/brand/yashi-peek.png` peeking dynamically from the top-right / side boundary of the active card.
+  - Managed with Framer Motion GPU-only transitions (`transform: translateX`, `opacity`), keeping animation off the main thread (Emil Kowalski craft standard).
+  - Non-blocking (`pointer-events-none`), scaled responsively (`w-24 sm:w-32 lg:w-36`), positioned cleanly so it complements card data without obstructing text or metrics on smaller viewports.
 
-### Section 6: Raycast-Style 1-Line Idea Mini-Sandbox & Yashi Reaction Badge
+### Section 6: Raycast-Style 1-Line Idea Mini-Sandbox & Reactive Yashi Faces
 - **Input Field:** Keyboard-friendly monospace input with blinking prompt cursor: `validatorvc > |`
 - **Pre-populated Example Pills:**
   - "Stripe for drone deliveries"
@@ -153,11 +153,13 @@ journey
   - "Figma for sound engineers"
   - "Automated SOC2 for Supabase"
 - **Interactive Execution:** Typing or clicking an example pill renders an instant client-side simulated audit preview card with simulated telemetry in 0.3s, proving value before requesting email.
-- **Dynamic Yashi Reaction Badge / Peek:**
+- **Score-Reactive Yashi Expressions (`AnimatePresence mode="wait"`):**
   - Positioned beside the live Viability Score readout in both Curated Theses and Parametric Sliders views.
-  - Features a crisp circular Yashi mascot pill with real-time reactive mood indicators:
-    - **Score >= 75 (Confident / Green):** Badge border `border-accent-success/40 bg-accent-success/10 text-accent-success`, micro-badge "Yashi • Impressed", caption "High Defensibility thesis. Clear pricing leverage."
-    - **Score 50–74 (Analytical / Amber):** Badge border `border-accent-warning/40 bg-accent-warning/10 text-accent-warning`, micro-badge "Yashi • Scrutinizing", caption "Unit economics fragile. Validate acquisition channel."
+  - Renders true transparent character portraits matching empirical scorecard thresholds:
+    - **Score >= 75 (High Viability):** Displays `public/brand/yashi-impressed.png` with green accent badge `"Yashi • Impressed"`, caption: "High Defensibility thesis. Clear pricing leverage."
+    - **Score 50–74 (Analytical / Medium):** Displays `public/brand/yashi-hero.png` with amber accent badge `"Yashi • Scrutinizing"`, caption: "Unit economics fragile. Validate acquisition channel."
+    - **Score < 50 (Brutal Roast Mode):** Displays `public/brand/yashi-roast.png` with coral/danger badge `"Yashi • Roasting"`, caption: "Fatal commoditization trap. Incumbents will crush this."
+  - Smooth spring cross-fade (`duration: 0.2s`, `scale: [0.95, 1]`) ensuring zero layout jitter.
     - **Score < 50 (Roast / Coral):** Badge border `border-accent-danger/40 bg-accent-danger/10 text-accent-danger`, micro-badge "Yashi • Roasting", caption "Fatal commoditization trap. Incumbents will crush this."
 
 ### Section 7: 100+ Websites 5-Lane Scraping Kinetic Showcase

@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { getAssetUrl } from "@/lib/utils";
 import { ArrowRight, Menu, X } from "lucide-react";
 
@@ -30,7 +31,7 @@ export function Navbar() {
 
   return (
     <div className="sticky top-5 z-50 w-full px-4 flex justify-center pointer-events-none">
-      <header className="pointer-events-auto max-w-fit rounded-full border border-border/80 bg-surface/85 backdrop-blur-md px-3.5 py-1.5 shadow-sm transition-all duration-200 hover:border-border flex items-center gap-3 sm:gap-6">
+      <header className="pointer-events-auto max-w-fit rounded-full border border-border/80 bg-surface/85 backdrop-blur-md px-3.5 py-1.5 shadow-sm transition-[border-color,background-color,box-shadow] duration-150 hover:border-border flex items-center gap-3 sm:gap-6">
         {/* Brand Logo & Title */}
         <Link
           href="/"
@@ -39,7 +40,7 @@ export function Navbar() {
           aria-label="ValidatorVc Home"
         >
           {/* Dark Mode Shielded Logo Container */}
-          <div className="w-7 h-7 rounded-full border border-border/60 bg-surface/90 p-0.5 flex items-center justify-center overflow-hidden transition-transform duration-200 group-hover:scale-105">
+          <div className="w-7 h-7 rounded-full border border-border/60 bg-surface/90 p-0.5 flex items-center justify-center overflow-hidden transition-transform duration-150 [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-105">
             <Image
               src={logoUrl}
               alt="ValidatorVc Logo"
@@ -94,7 +95,7 @@ export function Navbar() {
           <a
             href="#waitlist"
             onClick={(e) => scrollToSection(e, "waitlist")}
-            className="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-white text-xs font-medium px-3.5 py-1.5 rounded-full transition-all duration-150 shadow-xs hover:shadow-primary/25 cursor-pointer"
+            className="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-hover text-white text-xs font-medium px-3.5 py-1.5 rounded-full transition-[background-color,box-shadow,transform] duration-150 shadow-xs hover:shadow-primary/25 active:scale-[0.98] cursor-pointer"
           >
             <span>Join Waitlist</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -113,40 +114,48 @@ export function Navbar() {
       </header>
 
       {/* Mobile Menu Dropdown Modal / Pill Overlay */}
-      {mobileMenuOpen && (
-        <div className="pointer-events-auto fixed top-20 inset-x-4 max-w-sm mx-auto z-50 rounded-2xl border border-border bg-surface/95 backdrop-blur-xl p-4 shadow-xl space-y-3">
-          <nav className="flex flex-col gap-2 text-sm font-medium">
-            <a
-              href="#how-it-works"
-              onClick={(e) => scrollToSection(e, "how-it-works")}
-              className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
-            >
-              How it Works
-            </a>
-            <a
-              href="#sources"
-              onClick={(e) => scrollToSection(e, "sources")}
-              className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
-            >
-              100+ Sources
-            </a>
-            <a
-              href="#preview"
-              onClick={(e) => scrollToSection(e, "preview")}
-              className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
-            >
-              Audit Preview
-            </a>
-            <a
-              href="#faq"
-              onClick={(e) => scrollToSection(e, "faq")}
-              className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
-            >
-              FAQ
-            </a>
-          </nav>
-        </div>
-      )}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: -6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: -6 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-auto fixed top-20 inset-x-4 max-w-sm mx-auto z-50 rounded-2xl border border-border bg-surface/95 backdrop-blur-xl p-4 shadow-xl space-y-3 origin-top"
+          >
+            <nav className="flex flex-col gap-2 text-sm font-medium">
+              <a
+                href="#how-it-works"
+                onClick={(e) => scrollToSection(e, "how-it-works")}
+                className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
+              >
+                How it Works
+              </a>
+              <a
+                href="#sources"
+                onClick={(e) => scrollToSection(e, "sources")}
+                className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
+              >
+                100+ Sources
+              </a>
+              <a
+                href="#preview"
+                onClick={(e) => scrollToSection(e, "preview")}
+                className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
+              >
+                Audit Preview
+              </a>
+              <a
+                href="#faq"
+                onClick={(e) => scrollToSection(e, "faq")}
+                className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
+              >
+                FAQ
+              </a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

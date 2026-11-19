@@ -36,6 +36,9 @@
   --border-focus: #2563EB;
   --muted: #F4F4F5;
   --muted-foreground: #52525B;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --primary: #2563EB;
   --primary-hover: #1D4ED8;
   --primary-foreground: #FFFFFF;
@@ -204,6 +207,37 @@ body {
 
 .dark .bg-ambient-horizon {
   background: radial-gradient(ellipse at top, rgba(255, 255, 255, 0.04), transparent 70%);
+}
+
+/* Radix Accordion kinetic expand & collapse */
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 180ms cubic-bezier(0.7, 0, 0.84, 0) forwards;
 }
 
 /* Respect user motion preference */

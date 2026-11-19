@@ -187,7 +187,7 @@ export function HeroSection() {
           {/* In-Laptop Preview: Startup Kundali Audit Mockup locked to measured screen % */}
           <div
             ref={inLaptopPreviewRef}
-            className="absolute rounded-xl overflow-hidden pointer-events-none opacity-0 shadow-2xl bg-white dark:bg-[#111114] border border-border/80 p-3 sm:p-5 lg:p-6 flex flex-col justify-between select-none"
+            className="absolute rounded-xl overflow-hidden pointer-events-none opacity-0 shadow-2xl bg-white dark:bg-[#111114] border-2 border-zinc-300 dark:border-zinc-700/80 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-3 sm:p-5 lg:p-6 flex flex-col justify-between select-none"
             style={{
               left: "15.0%",
               top: "7.0%",
@@ -287,11 +287,11 @@ export function HeroSection() {
       {/* Hero Left Column & Form (z-20 for full interactivity) */}
       <div className="relative w-full max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center pt-16 lg:pt-20 pb-4 z-20 pointer-events-auto">
         {/* Main Hero Split Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center h-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center h-full">
           {/* Left Column: Editorial Copy & Conversion Engine */}
           <div
             ref={leftCopyRef}
-            className="lg:col-span-6 flex flex-col items-start text-left space-y-5 z-20"
+            className="lg:col-span-6 flex flex-col items-start text-left space-y-6 z-20 max-w-2xl lg:max-w-xl"
           >
             {/* H1 Headline */}
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.12]">
@@ -321,7 +321,7 @@ export function HeroSection() {
             </div>
 
             {/* Waitlist CTA Cluster */}
-            <div id="waitlist" className="w-full max-w-md pt-2 space-y-3">
+            <div id="waitlist" className="w-full max-w-md pt-2 space-y-3 scroll-mt-24">
               {submitted ? (
                 <div className="flex items-center gap-2 p-3.5 rounded-xl border border-accent-success/30 bg-accent-success/10 text-accent-success text-sm font-medium">
                   <Check className="w-4 h-4 shrink-0" />
@@ -338,12 +338,12 @@ export function HeroSection() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter founder email..."
                     required
-                    className="w-full bg-transparent px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-hidden"
+                    className="w-full bg-transparent px-4 py-2 text-sm text-foreground placeholder:text-zinc-500 dark:placeholder:text-zinc-400 outline-hidden"
                     aria-label="Founder email address for waitlist"
                   />
                   <button
                     type="submit"
-                    className="w-full sm:w-auto shrink-0 bg-primary hover:bg-primary-hover text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-all duration-150 shadow-xs hover:shadow-primary/25 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto shrink-0 bg-primary hover:bg-primary-hover text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98] shadow-xs hover:shadow-primary/25 cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>Join Waitlist</span>
                     <ArrowRight className="w-4 h-4" />
