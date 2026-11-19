@@ -127,36 +127,18 @@ export function StackedCards() {
                 {card.step}
               </div>
 
-              {/* Transparent Yashi Mascot Edge-Peek (GPU-only composite transform) */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: false, amount: 0.3 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-none absolute -top-8 sm:-top-12 md:-top-14 right-2 sm:right-6 md:right-8 z-30 w-20 sm:w-28 md:w-32 lg:w-36 select-none hidden sm:block will-change-transform scale-x-[-1]"
-              >
-                <Image
-                  src={getAssetUrl("/brand/yashi-peek.png")}
-                  alt="Yashi Mascot Peeking"
-                  width={150}
-                  height={150}
-                  className="w-full h-auto object-contain drop-shadow-xl"
-                  priority={idx === 0}
-                />
-              </motion.div>
-
               {/* Yashi Mascot Corner Status Pill */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9, y: -4 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.4 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
-                className="absolute top-4 right-4 sm:top-6 sm:right-32 md:right-40 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/80 bg-surface/90 backdrop-blur-md shadow-xs select-none whitespace-nowrap"
+                className="absolute top-4 right-4 sm:top-6 sm:right-8 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/80 bg-surface/90 backdrop-blur-md shadow-xs select-none whitespace-nowrap"
               >
                 <div className="relative w-5 h-5 sm:w-6 sm:h-6 rounded-full overflow-hidden border border-primary/30 bg-primary/10 shrink-0">
                   <Image
-                    src={getAssetUrl("/brand/yashi-peek.png")}
-                    alt="Yashi Avatar"
+                    src={getAssetUrl("/brand/yashi-hero.png")}
+                    alt="Yashi Mascot"
                     fill
                     sizes="24px"
                     className="object-cover object-top"

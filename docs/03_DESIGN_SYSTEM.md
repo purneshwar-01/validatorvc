@@ -121,9 +121,6 @@ All visual and 3D implementations MUST reference these exact verified workspace 
 | **Logo Intro Video** | `public/brand/logo-intro.mp4` | MP4 (886 KB, 2.9s) | Initial preloader animation during cold load asset streaming |
 | **Yashi Scrub Frames** | `public/brand/yashi-frames/1.png`..`41.png` | 41 PNGs (true alpha-transparent, 1920x1080) | Card-less Pinned Hero scroll-scrubbing sequence & 3-Stage Laptop Portal Zoom-In |
 | **Yashi Neutral / Hero** | `public/brand/yashi-hero.png` | PNG (5.93 MB, alpha-transparent) | Default 50–74 neutral analytical state, sidekick pill avatar |
-| **Yashi Edge-Peek** | `public/brand/yashi-peek.png` | PNG (199 KB, alpha-transparent) | Sticky Stacked Cards (`01`, `02`, `03`) responsive slide-in edge-peek |
-| **Yashi Impressed** | `public/brand/yashi-impressed.png` | PNG (187 KB, alpha-transparent) | Validation Sandbox score `>= 75` high viability partner expression |
-| **Yashi Roast** | `public/brand/yashi-roast.png` | PNG (206 KB, alpha-transparent) | Validation Sandbox score `< 50` brutal roast partner expression |
 | **3D Avatar Model** | `public/models/character.vrm` | VRM 0.0/1.0 (17.4 MB) | "Yashi" 3D interactive venture partner rig (optional WebGL mode) |
 | **Walking Animation** | `public/animations/Walking.fbx` | FBX (4.04 MB) | Mixamo retargeted sequence: Hero entrance walk-in |
 | **Waving Animation** | `public/animations/Waving.fbx` | FBX (3.77 MB) | Mixamo retargeted sequence: Friendly greeting gesture |
@@ -195,17 +192,11 @@ All visual and 3D implementations MUST reference these exact verified workspace 
 - **Rows:** 5 parallel tracks running at alternating speeds (`duration: 35s` to `duration: 65s`), paused on user hover for accessibility.
 - **Data Chip Item:** `inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-mono text-foreground`.
 
-### 5.5 Mascot Edge-Peeks & Reactive Expression Tokens
-- **Sticky Stacked Cards Edge-Peek (`stacked-cards.tsx`):**
-  - High-craft transparent illustration `public/brand/yashi-peek.png` positioned at the top-right / side boundary of active cards (`01`, `02`, `03`).
-  - Motion Engineering (`emilkowalski/skills`): Animated strictly via GPU-only composite properties (`transform: translateX`, `opacity: 0 -> 1`), avoiding layout recalculation (`no width/margin animating`).
-  - Scaled smoothly (`w-24 sm:w-32 lg:w-36`), with `pointer-events-none` and responsive margins so it never overlaps telemetry text or badges on mobile viewports.
-  - Step 02 `"Yashi • Scraping 100+ sites"` mini pill enforced with `whitespace-nowrap px-3 py-1`.
-- **Validation Sandbox Reactive Yashi Expressions (`validation-sandbox.tsx`):**
-  - Character portrait beside the numerical Viability Score (`0–100`) wrapped in Framer Motion `AnimatePresence mode="wait"`.
-  - **High Score (`>= 75`):** Renders `public/brand/yashi-impressed.png` with green border `border-accent-success/40 bg-accent-success/10 text-accent-success`, micro-pill "Yashi • Impressed", caption: "High Defensibility thesis. Clear pricing leverage."
-  - **Medium Score (`50–74`):** Renders `public/brand/yashi-hero.png` with amber border `border-accent-warning/40 bg-accent-warning/10 text-accent-warning`, micro-pill "Yashi • Scrutinizing", caption: "Unit economics fragile. Validate acquisition channel."
-  - **Low Score (`< 50`):** Renders `public/brand/yashi-roast.png` with coral border `border-accent-danger/40 bg-accent-danger/10 text-accent-danger`, micro-pill "Yashi • Roasting", caption: "Fatal commoditization trap. Incumbents will crush this."
+### 5.5 Section Polish & Navigation Tokens
+- **Sticky Stacked Cards (`stacked-cards.tsx`):**
+  - Step 02 `"Yashi • Scraping 100+ sites"` mini pill enforced with `whitespace-nowrap px-3 py-1` to prevent text truncation across narrow devices.
+- **Validation Sandbox Reactive Verifications (`validation-sandbox.tsx`):**
+  - Live Viability Score (`0–100`) with dynamic formula calculations and responsive badges based on score thresholds.
 - **Frame Budget & Navigation Offsets (`emilkowalski/skills`):**
   - Hardened `2.9s` non-blocking preloader with session tracking (`sessionStorage.getItem('validatorvc_intro_seen')`).
   - Pure CSS Radix Accordion `@keyframes accordion-down` and `@keyframes accordion-up` in `src/app/globals.css`.

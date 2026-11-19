@@ -26,60 +26,34 @@ function YashiScoreReaction({ score }: { score: number }) {
         label: "Yashi • Impressed",
         caption: "High Defensibility thesis",
         border: "border-accent-success/40 bg-accent-success/10 text-accent-success",
-        img: getAssetUrl("/brand/yashi-impressed.png"),
-        alt: "Yashi Impressed",
-        key: "impressed",
       }
     : isAnalytical
     ? {
         label: "Yashi • Scrutinizing",
         caption: "Unit economics fragile",
         border: "border-accent-warning/40 bg-accent-warning/10 text-accent-warning",
-        img: getAssetUrl("/brand/yashi-hero.png"),
-        alt: "Yashi Scrutinizing",
-        key: "analytical",
       }
     : {
         label: "Yashi • Roasting",
         caption: "Fatal commoditization trap",
         border: "border-accent-danger/40 bg-accent-danger/10 text-accent-danger",
-        img: getAssetUrl("/brand/yashi-roast.png"),
-        alt: "Yashi Roasting",
-        key: "roast",
       };
 
   return (
-    <div className="flex items-center gap-2.5 sm:gap-3">
-      {/* Reactive Transparent Portrait */}
-      <div className="relative w-10 h-10 sm:w-14 sm:h-14 shrink-0 aspect-square select-none pointer-events-none">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={mood.key}
-            initial={{ opacity: 0, scale: 0.9, y: 3 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -3 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative w-full h-full"
-          >
-            <Image
-              src={mood.img}
-              alt={mood.alt}
-              fill
-              sizes="(max-width: 640px) 40px, 56px"
-              className="object-contain drop-shadow-md"
-              priority
-            />
-          </motion.div>
-        </AnimatePresence>
+    <div
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-mono transition-colors duration-200 ${mood.border}`}
+    >
+      <div className="relative w-4 h-4 rounded-full overflow-hidden border border-current shrink-0">
+        <Image
+          src={getAssetUrl("/brand/yashi-hero.png")}
+          alt="Yashi avatar reaction"
+          fill
+          sizes="16px"
+          className="object-cover object-top"
+        />
       </div>
-
-      {/* Mood Pill Badge */}
-      <div
-        className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full border text-[11px] font-mono transition-colors duration-200 ${mood.border}`}
-      >
-        <span className="font-semibold">{mood.label}</span>
-        <span className="opacity-75 hidden md:inline">| {mood.caption}</span>
-      </div>
+      <span className="font-semibold">{mood.label}</span>
+      <span className="opacity-75 hidden sm:inline">| {mood.caption}</span>
     </div>
   );
 }

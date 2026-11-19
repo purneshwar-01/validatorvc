@@ -227,13 +227,13 @@ export function retargetMixamoAnimation(
   - Complete GSAP context wrapping with `ctx.revert()` cleanup on component unmount.
   - `devicePixelRatio` clamped at `Math.min(window.devicePixelRatio, 2)`.
   - On `prefers-reduced-motion: reduce`, pinning and scrubbing are disabled, presenting static frame `1.png` with standard linear scrolling.
-- **Section Mascot Choreography (Edge-Peeks & Score-Reactive Portraits):**
-  - **Sticky Stacked Cards (`01`, `02`, `03`):** Each card features a high-fidelity transparent mascot edge-peek (`public/brand/yashi-peek.png`) peeking smoothly from the top-right / side boundary. Uses composite-only GPU transforms (`translateX`, `opacity`) via Framer Motion, adhering to `emilkowalski/skills` motion performance principles (never animating layout properties like `margin` or `width`). Non-blocking (`pointer-events-none`) and scaled gracefully (`w-24 sm:w-32 lg:w-36`) so it never obscures card telemetry on mobile.
+- **Section Layout Choreography:**
+  - **Sticky Stacked Cards (`01`, `02`, `03`):** Each card stacks cleanly with dynamic sticky top offsets (`calc(5rem + idx * 1.5rem)`). Uses composite-only GPU transforms via Framer Motion, adhering to `emilkowalski/skills` motion performance principles.
   - **Step 02 Mini-Pill Overflow Fix:** Mini badge `"Yashi • Scraping 100+ sites"` enforces `whitespace-nowrap px-3 py-1` to prevent text truncation across narrow devices.
-  - **Interactive Validation Sandbox:** Real-time score-reactive character expression using `AnimatePresence mode="wait"` with spring cross-fading:
-    - Score `>= 75` (High Viability): `public/brand/yashi-impressed.png` (`text-accent-success bg-accent-success/10`).
-    - Score `50–74` (Analytical / Medium): `public/brand/yashi-hero.png` (`text-accent-warning bg-accent-warning/10`).
-    - Score `< 50` (Brutal Roast Mode): `public/brand/yashi-roast.png` (`text-accent-danger bg-accent-danger/10`).
+  - **Interactive Validation Sandbox:** Real-time unit economics and score calculation with reactive badges:
+    - Score `>= 75` (High Viability): `text-accent-success bg-accent-success/10`.
+    - Score `50–74` (Analytical / Medium): `text-accent-warning bg-accent-warning/10`.
+    - Score `< 50` (Brutal Roast Mode): `text-accent-danger bg-accent-danger/10`.
 - **Motion Craft & Frame Budget Enforcement (`emilkowalski/skills`):**
   - Hardened `2.9s` non-blocking preloader with session tracking (`sessionStorage.getItem('validatorvc_intro_seen')`).
   - Radix Accordion transitions powered by pure CSS `@keyframes accordion-down` and `@keyframes accordion-up` in `src/app/globals.css`.

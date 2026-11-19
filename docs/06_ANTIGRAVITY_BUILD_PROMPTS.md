@@ -137,14 +137,10 @@ Implement the 5 interactive showcase sections:
    - Dynamic 3D tilt reacting to mouse position; smoothly flattens to 2D on hover/click for full readability.
 2. **Sticky Stacked Cards (`StackedCards.tsx`):**
    - 3 progressive sticky stacking cards (`01: Brutal Roast Mode`, `02: Live Scrapers`, `03: VC-Ready Scorecard`).
-   - Integrated transparent edge-peek mascot (`public/brand/yashi-peek.png`) animating via Framer Motion GPU `transform: translateX` and `opacity` when cards enter view.
    - Step 02 mini badge enforced with `whitespace-nowrap px-3 py-1`.
 3. **Raycast-Style 1-Line Idea Mini-Sandbox (`ValidationSandbox.tsx`):**
    - Monospace input bar `validatorvc > |` with curated preset idea pills and parametric sliders.
-   - Score-reactive Yashi portrait powered by `AnimatePresence mode="wait"`:
-     - `>= 75`: `public/brand/yashi-impressed.png` (High Viability).
-     - `50–74`: `public/brand/yashi-hero.png` (Analytical / Medium).
-     - `< 50`: `public/brand/yashi-roast.png` (Brutal Roast Mode).
+   - Dynamic real-time calculations and responsive score badges.
    - Instant simulated preview card in 0.3s incurring **₹0 / $0 in LLM or scraping API costs**.
 4. **100+ Websites 5-Lane Scraping Kinetic Marquee (`ScrapingLanes.tsx`):**
    - 5 parallel horizontal tracks moving at alternating speeds (Product Hunt, Crunchbase, Reddit, SEC EDGAR, G2).
