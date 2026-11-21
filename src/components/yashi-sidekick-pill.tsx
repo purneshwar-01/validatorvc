@@ -8,7 +8,7 @@ import { Sparkles, X, ArrowUpRight } from "lucide-react";
 
 export function YashiSidekickPill() {
   const [visible, setVisible] = React.useState(false);
-  const [bubbleOpen, setBubbleOpen] = React.useState(true);
+  const [bubbleOpen, setBubbleOpen] = React.useState(false);
   const [tipText, setTipText] = React.useState(
     "Tip: Pick a preset to inspect live SEC EDGAR, Reddit, and CAC reality checks."
   );
@@ -19,6 +19,15 @@ export function YashiSidekickPill() {
       // Stays strictly hidden throughout the entire Hero pin (2200px) and only appears after unpinning
       const shouldShow = scrollY > 2250;
       setVisible(shouldShow);
+
+      // Check if user is near Final CTA section - auto-collapse bubble to guarantee zero obstruction
+      const ctaEl = document.getElementById("waitlist");
+      if (ctaEl) {
+        const ctaRect = ctaEl.getBoundingClientRect();
+        if (ctaRect.top < window.innerHeight && ctaRect.bottom > 0) {
+          setBubbleOpen(false);
+        }
+      }
 
       // Section-aware contextual guidance for unpinned sections
       if (scrollY < 3200) {
@@ -61,24 +70,24 @@ export function YashiSidekickPill() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
+          initial={{ opacity: 0, y: 16, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.95 }}
-          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-6 right-6 z-40 flex flex-col items-end pointer-events-none select-none max-w-xs"
+          exit={{ opacity: 0, y: 16, scale: 0.95 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end pointer-events-none select-none max-w-[260px] sm:max-w-xs"
         >
           {/* Context-aware Speech Bubble */}
           <AnimatePresence>
             {bubbleOpen && (
               <motion.div
-                initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                initial={{ opacity: 0, y: 8, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                 className="pointer-events-auto relative mb-2 p-3 rounded-2xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-xl text-left"
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <div className="flex items-center gap-1.5 text-primary text-xs font-semibold">
+                  <div className="flex items-center gap-1.5 text-primary text-xs font-semibold font-sans">
                     <Sparkles className="w-3.5 h-3.5 text-accent-warning" />
                     <span>Yashi Sidekick</span>
                   </div>
@@ -91,13 +100,13 @@ export function YashiSidekickPill() {
                     <X className="w-3 h-3" />
                   </button>
                 </div>
-                <p className="text-xs text-foreground leading-relaxed">
+                <p className="text-xs text-foreground leading-relaxed font-sans">
                   {tipText}
                 </p>
                 <button
                   type="button"
                   onClick={scrollToWaitlist}
-                  className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:text-primary-hover underline underline-offset-2 transition-colors cursor-pointer"
+                  className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:text-primary-hover underline underline-offset-2 transition-colors cursor-pointer font-sans"
                 >
                   Join Waitlist <ArrowUpRight className="w-3 h-3" />
                 </button>
@@ -105,33 +114,32 @@ export function YashiSidekickPill() {
             )}
           </AnimatePresence>
 
-          {/* Avatar Capsule Pill */}
+          {/* Compact Avatar Capsule Pill */}
           <button
             type="button"
             onClick={() => {
-              if (!bubbleOpen) setBubbleOpen(true);
-              else scrollToWaitlist();
+              setBubbleOpen((prev) => !prev);
             }}
-            className="pointer-events-auto flex items-center gap-2.5 p-1.5 pr-3 rounded-full border border-border/90 bg-surface/90 backdrop-blur-md shadow-lg transition-[transform,border-color,background-color,box-shadow] duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[1.03] active:scale-[0.97] hover:border-primary/50 cursor-pointer group"
-            aria-label="Yashi Assistant - Click to view tips or join waitlist"
+            className="pointer-events-auto flex items-center gap-2 p-1 pr-2.5 rounded-full border border-border/90 bg-surface/90 backdrop-blur-md shadow-md transition-[transform,border-color,background-color,box-shadow] duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[1.03] active:scale-[0.97] hover:border-primary/50 cursor-pointer group"
+            aria-label="Yashi Assistant - Click to toggle tips"
           >
             {/* Circular Mascot Thumbnail */}
-            <div className="relative w-8 h-8 rounded-full border border-border bg-surface-elevated overflow-hidden flex items-center justify-center">
+            <div className="relative w-7 h-7 rounded-full border border-border bg-surface-elevated overflow-hidden flex items-center justify-center">
               <Image
                 src={yashiImgUrl}
                 alt="Yashi Avatar"
-                width={32}
-                height={32}
+                width={28}
+                height={28}
                 className="w-full h-full object-cover object-top"
               />
-              <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-accent-success ring-1 ring-surface" />
+              <span className="absolute bottom-0 right-0 w-1.5 h-1.5 rounded-full bg-accent-success ring-1 ring-surface" />
             </div>
 
             <div className="flex flex-col items-start text-left">
-              <span className="text-xs font-semibold text-foreground leading-none group-hover:text-primary transition-colors font-sans">
+              <span className="text-[11px] font-semibold text-foreground leading-none group-hover:text-primary transition-colors font-sans">
                 Yashi
               </span>
-              <span className="text-[10px] font-sans font-medium text-muted-foreground leading-tight">
+              <span className="text-[9px] font-sans font-medium text-muted-foreground leading-tight">
                 AI Partner
               </span>
             </div>

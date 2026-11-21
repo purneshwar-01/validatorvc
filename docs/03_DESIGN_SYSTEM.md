@@ -81,8 +81,11 @@ Adhering to `emilkowalski/skills` (`animate`, `animation-performance`, `review-a
   - Synchronized with preloader lifecycle: fires upon `preloaderComplete` event (or immediately on mount if preloader was already completed in the session).
   - Pure GPU-accelerated transforms (`transform` & `opacity`); zero layout shifts (CLS = 0.000).
 - **Section H2 Viewport Reveals:**
-  - All section H2 headlines trigger a masked slide-up reveal upon entering the viewport: `whileInView={{ y: 0, opacity: 1 }} initial={{ y: "100%", opacity: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}`.
+  - All section H2 headlines trigger a smooth GPU slide-up reveal upon entering the viewport: `whileInView={{ y: 0, opacity: 1 }} initial={{ y: 24, opacity: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}`.
+  - Eliminates zero-height clipping and preserves full semantic heading hierarchy and text visibility across all viewports.
   - Automatically bypassed when `prefers-reduced-motion: reduce` is detected.
+- **Metric Count-Up Micro-Animations:**
+  - Key proof figures (`$140,000`, `6 Months`, `100%`, `$100k+`) execute numeric count-up transitions upon card viewport arrival (`whileInView`, `once: true`).
 
 ### 2.3 Typographic Scale
 
@@ -224,6 +227,28 @@ All visual and 3D implementations MUST reference these exact verified workspace 
   - Hardened `2.9s` non-blocking preloader with session tracking (`sessionStorage.getItem('validatorvc_intro_seen')`).
   - Pure CSS Radix Accordion `@keyframes accordion-down` and `@keyframes accordion-up` in `src/app/globals.css`.
   - Global `scroll-mt-24` on `#how-it-works`, `#sources`, `#preview`, `#faq`, and `#waitlist` preventing header overlap.
+
+### 5.6 Performance-Safe Card Particle Wave (`card-particle-wave.tsx`)
+- **Zero-Dependency 2D Canvas Projection:**
+  - Emulates 21st.dev 3D perspective sine-wave dot grid using standard HTML5 2D `<canvas>`.
+  - Avoids `three` and avoids spawning 12 separate `THREE.WebGLRenderer` contexts (preventing mobile WebGL context exhaustion crashes).
+  - Dots calculated with perspective projection: `x_proj = (x - cx) * fov / (z + fov) + cx`, `y_proj = (y - cy + wave_y) * fov / (z + fov) + cy`.
+- **Resource Management & Battery Safety:**
+  - Scoped via `ResizeObserver` to exact card dimensions.
+  - Device pixel ratio clamped: `Math.min(window.devicePixelRatio || 1, 2)`.
+  - `IntersectionObserver` automatically halts `requestAnimationFrame` when the card is off-screen.
+  - `prefers-reduced-motion` renders a single static wave frame without running an animation loop.
+- **Theme & Contrast Calibration:**
+  - Dark mode: `rgba(255, 255, 255, 0.22)` particles over `#111114` card surface.
+  - Light mode: `rgba(9, 9, 11, 0.14)` particles over `#FFFFFF` card surface.
+  - Zero interference with card text legibility; WCAG AA/AAA text contrast preserved.
+  - Interactive mouse ripple: Pointer proximity gently displaces nearby wave vertices.
+- **Pure Monochrome Final CTA Surface:**
+  - Removal of the legacy blue spotlight tint (`bg-primary/10 blur-3xl`) to establish a clean, high-contrast monochrome surface.
+- **Interactive Cursor Spotlight:**
+  - Fine-pointer gated border illumination via `radial-gradient` tracking cursor coordinates.
+- **Non-Blocking Yashi Sidekick Pill:**
+  - Sized compactly (`max-w-xs`, bottom-5 right-5) with collapsible behavior ensuring it never covers the Final CTA "Get Early Access" button or Sandbox controls.
 
 ---
 

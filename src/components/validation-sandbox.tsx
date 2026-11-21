@@ -16,6 +16,8 @@ import {
   ShieldAlert
 } from "lucide-react";
 import { getAssetUrl } from "@/lib/utils";
+import { CardParticleWave } from "@/components/ui/card-particle-wave";
+import { CardSpotlight } from "@/components/ui/card-spotlight";
 
 function YashiScoreReaction({ score }: { score: number }) {
   const isConfident = score >= 75;
@@ -289,31 +291,36 @@ export function ValidationSandbox() {
               </div>
 
               {/* Simulation Output Card */}
-              <div className="rounded-3xl border border-border/80 bg-surface/70 backdrop-blur-md p-6 sm:p-8 shadow-xl relative overflow-hidden transition-[border-color,box-shadow] duration-200">
-                <AnimatePresence mode="wait">
-                  {isSimulating ? (
-                    <motion.div
-                      key="loading"
-                      initial={{ opacity: 0, scale: 0.98 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                      className="py-16 flex flex-col items-center justify-center space-y-4"
-                    >
-                      <div className="w-10 h-10 border-3 border-primary/20 border-t-primary rounded-full animate-spin" />
-                      <p className="text-sm font-sans text-muted-foreground animate-pulse">
-                        Interrogating SEC EDGAR, Reddit r/SaaS, and Product Hunt databases...
-                      </p>
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="results"
-                      initial={{ opacity: 0, scale: 0.98 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                      className="space-y-6"
-                    >
+              <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-surface/85 backdrop-blur-md p-6 sm:p-8 shadow-xl transition-[border-color,box-shadow] duration-200">
+                {/* 3D Perspective Sine Wave Grid & Cursor Spotlight */}
+                <CardParticleWave amplitude={12} speed={0.016} />
+                <CardSpotlight />
+
+                <div className="relative z-10">
+                  <AnimatePresence mode="wait">
+                    {isSimulating ? (
+                      <motion.div
+                        key="loading"
+                        initial={{ opacity: 0, scale: 0.98 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                        className="py-16 flex flex-col items-center justify-center space-y-4"
+                      >
+                        <div className="w-10 h-10 border-3 border-primary/20 border-t-primary rounded-full animate-spin" />
+                        <p className="text-sm font-sans text-muted-foreground animate-pulse">
+                          Interrogating SEC EDGAR, Reddit r/SaaS, and Product Hunt databases...
+                        </p>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="results"
+                        initial={{ opacity: 0, scale: 0.98 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.98 }}
+                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                        className="space-y-6"
+                      >
                     {/* Header Row */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-6">
                       <div className="space-y-1">
@@ -406,7 +413,8 @@ export function ValidationSandbox() {
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
+                </div>
+              </div>
             </motion.div>
           ) : (
             <motion.div
@@ -415,9 +423,13 @@ export function ValidationSandbox() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="p-6 sm:p-8 rounded-3xl border border-border/80 bg-surface/80 backdrop-blur-md shadow-xl space-y-8"
+              className="relative overflow-hidden p-6 sm:p-8 rounded-3xl border border-border/80 bg-surface/85 backdrop-blur-md shadow-xl space-y-8"
             >
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {/* 3D Perspective Sine Wave Grid & Cursor Spotlight */}
+              <CardParticleWave amplitude={12} speed={0.016} />
+              <CardSpotlight />
+
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Sliders Column */}
                 <div className="lg:col-span-2 space-y-6">
                   {/* Slider 1: TAM */}

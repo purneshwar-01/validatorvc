@@ -3,6 +3,9 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { AlertOctagon, TrendingDown, Clock, MessageSquareX, ArrowRight } from "lucide-react";
+import { CardParticleWave } from "@/components/ui/card-particle-wave";
+import { CardSpotlight } from "@/components/ui/card-spotlight";
+import { Counter } from "@/components/ui/counter";
 
 interface ProblemMetric {
   stat: string;
@@ -77,9 +80,13 @@ export function ProblemStatement() {
           return (
             <div
               key={idx}
-              className="p-8 rounded-3xl border border-border/80 bg-surface/70 backdrop-blur-md shadow-lg hover:border-accent-danger/40 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between space-y-6 group"
+              className="relative overflow-hidden p-8 rounded-3xl border border-border/80 bg-surface/85 backdrop-blur-md shadow-lg hover:border-accent-danger/40 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between space-y-6 group"
             >
-              <div className="space-y-4">
+              {/* 3D Perspective Sine Wave Grid & Cursor Spotlight */}
+              <CardParticleWave amplitude={12} speed={0.018} />
+              <CardSpotlight />
+
+              <div className="relative z-10 space-y-4">
                 {/* Metric Header */}
                 <div className="flex items-center justify-between">
                   <span className="p-2.5 rounded-xl bg-surface-elevated text-foreground border border-border group-hover:border-accent-danger/30 transition-colors">
@@ -87,7 +94,15 @@ export function ProblemStatement() {
                   </span>
                   <div className="text-right">
                     <p className="text-2xl font-black font-mono text-foreground tracking-tight tabular-nums">
-                      {problem.stat}
+                      {idx === 0 ? (
+                        <Counter prefix="$" value={100} suffix="k+" />
+                      ) : idx === 1 ? (
+                        <span>
+                          <Counter value={6} />–<Counter value={9} suffix=" Mos" />
+                        </span>
+                      ) : (
+                        problem.stat
+                      )}
                     </p>
                     <p className="text-[11px] font-sans font-medium text-muted-foreground uppercase">
                       {problem.statLabel}
@@ -109,7 +124,7 @@ export function ProblemStatement() {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-border/50">
+              <div className="relative z-10 pt-4 border-t border-border/50">
                 <a
                   href="#solution"
                   className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-primary hover:underline underline-offset-4"

@@ -3,6 +3,9 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { Quote, CheckCircle2, TrendingUp, ShieldCheck } from "lucide-react";
+import { CardParticleWave } from "@/components/ui/card-particle-wave";
+import { CardSpotlight } from "@/components/ui/card-spotlight";
+import { Counter } from "@/components/ui/counter";
 
 interface Testimonial {
   quote: string;
@@ -70,9 +73,13 @@ export function Testimonials() {
         {TESTIMONIALS.map((item, idx) => (
           <div
             key={idx}
-            className="p-8 rounded-3xl border border-border/80 bg-surface/70 backdrop-blur-md shadow-lg hover:border-primary/40 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between space-y-6"
+            className="relative overflow-hidden p-8 rounded-3xl border border-border/80 bg-surface/85 backdrop-blur-md shadow-lg hover:border-primary/40 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between space-y-6"
           >
-            <div className="space-y-4">
+            {/* 3D Perspective Sine Wave Grid & Cursor Spotlight */}
+            <CardParticleWave />
+            <CardSpotlight />
+
+            <div className="relative z-10 space-y-4">
               {/* Highlight Metric Badge */}
               <div className="flex items-center justify-between">
                 <span className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
@@ -80,7 +87,13 @@ export function Testimonials() {
                 </span>
                 <div className="text-right">
                   <p className="text-2xl font-black font-mono text-foreground tracking-tight tabular-nums">
-                    {item.highlightMetric}
+                    {idx === 0 ? (
+                      <Counter prefix="$" value={140000} />
+                    ) : idx === 1 ? (
+                      <Counter value={6} suffix=" Months" />
+                    ) : (
+                      <Counter value={100} suffix="%" />
+                    )}
                   </p>
                   <p className="text-[11px] font-sans font-medium text-muted-foreground uppercase">
                     {item.metricLabel}
@@ -95,13 +108,13 @@ export function Testimonials() {
             </div>
 
             {/* Author Footer */}
-            <div className="pt-4 border-t border-border/60 flex items-center justify-between">
+            <div className="relative z-10 pt-4 border-t border-border/60 flex items-center justify-between">
               <div>
-                <h4 className="text-sm font-bold text-foreground flex items-center gap-1.5">
+                <h4 className="text-sm font-bold text-foreground flex items-center gap-1.5 font-sans">
                   <span>{item.author}</span>
                   <CheckCircle2 className="w-3.5 h-3.5 text-accent-success" />
                 </h4>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-muted-foreground font-sans">
                   {item.role} · {item.company}
                 </p>
               </div>
