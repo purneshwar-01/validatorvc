@@ -69,11 +69,15 @@ flowchart TD
 ### 2.1 Frontend & Build Stack
 - **Framework:** Next.js (App Router, Server & Client Components separation).
   - Compatible with `@cloudflare/next-on-pages` edge runtime or static generation mode (`output: 'export'`).
-- **Core Dependencies:**
+- **Core Dependencies & Typography:**
   - `react`: `^19.0.0`
   - `react-dom`: `^19.0.0`
   - `typescript`: `^5.6.0` (Strict mode enabled, `noImplicitAny: true`, `strictNullChecks: true`).
   - `tailwindcss`: `^4.0.0` (CSS-first `@theme` syntax, eliminating legacy JS config).
+  - `next/font/google`:
+    - `Bricolage_Grotesque` (variable: `--font-bricolage`, display & headlines, bold 700/800, tight tracking).
+    - `Plus_Jakarta_Sans` (variable: `--font-jakarta`, body copy, 400/500/600, optimal legibility).
+    - `JetBrains_Mono` (variable: `--font-mono`, telemetry, scores, code, tabular numerals `font-variant-numeric: tabular-nums`).
   - `@radix-ui/*`: Accessible unstyled primitives for Dialog, Accordion, Dropdown, Tooltip.
   - `lucide-react`: Lightweight SVG icons.
 - **Component Registry & Kokonut UI:**
@@ -223,21 +227,26 @@ export function retargetMixamoAnimation(
 - **Performance, Z-Index, Sidekick Timing & Lifecycle Safety:**
   - `YashiSidekickPill` stays strictly hidden (`opacity-0 pointer-events-none`) throughout the entire Hero pin (`scrollY <= 2200px`) and only appears AFTER the Hero unpins into the lower sections.
   - Navbar (`z-50`) and `TopCornerLamp` (`z-50`) remain clickable at all times.
-  - Navbar anchor links (`#how-it-works`, `#sources`, `#preview`, `#faq`) scroll smoothly past the GSAP pin spacer.
+  - Navbar anchor links (`#social-proof`, `#problem`, `#solution`, `#how-it-works`, `#faq`, `#waitlist`) scroll smoothly past the GSAP pin spacer.
   - Complete GSAP context wrapping with `ctx.revert()` cleanup on component unmount.
   - `devicePixelRatio` clamped at `Math.min(window.devicePixelRatio, 2)`.
   - On `prefers-reduced-motion: reduce`, pinning and scrubbing are disabled, presenting static frame `1.png` with standard linear scrolling.
-- **Section Layout Choreography:**
-  - **Sticky Stacked Cards (`01`, `02`, `03`):** Each card stacks cleanly with dynamic sticky top offsets (`calc(5rem + idx * 1.5rem)`). Uses composite-only GPU transforms via Framer Motion, adhering to `emilkowalski/skills` motion performance principles.
-  - **Step 02 Mini-Pill Overflow Fix:** Mini badge `"Yashi • Scraping 100+ sites"` enforces `whitespace-nowrap px-3 py-1` to prevent text truncation across narrow devices.
-  - **Interactive Validation Sandbox:** Real-time unit economics and score calculation with reactive badges:
-    - Score `>= 75` (High Viability): `text-accent-success bg-accent-success/10`.
-    - Score `50–74` (Analytical / Medium): `text-accent-warning bg-accent-warning/10`.
-    - Score `< 50` (Brutal Roast Mode): `text-accent-danger bg-accent-danger/10`.
+- **7-Step High-Converting Page Architecture:**
+  - **Step 1: Hero (100vh Pinned Laptop Portal):** Single unified GSAP ScrollTrigger timeline pins the 100vh hero while scrubbing frames 1..41, centering the laptop and expanding the in-laptop report card.
+  - **Step 2: Social Proof (#social-proof):** Immediate post-hero trust anchor featuring founder proof cards ($140,000 saved, 6 months runway saved, 100% IP confidentiality) and dual-track 100+ live database marquee.
+  - **Step 3: Problem Statement (#problem):** The brutal financial and runway cost of building in the dark ($100k+ burned, 6-9 months lost).
+  - **Step 4: Solution / Value (#solution):** 15-Page Startup Kundali 3D tilt report preview + Interactive Validation Sandbox with parametric sliders and instant telemetry.
+  - **Step 5: How It Works (#how-it-works):** Sticky Stacked Cards `01: Thesis Stress-Test`, `02: 100+ Live Scrapers`, `03: VC-Ready Scorecard` with dynamic sticky top offsets (`calc(5rem + idx * 1.5rem)`).
+  - **Step 6: FAQs (#faq):** Accessible Radix Accordion resolving core founder objections.
+  - **Step 7: Final Benefit-Driven CTA & Footer (#waitlist):** Waitlist conversion form with Turnstile protection and clean footer.
+- **Dynamic Viability Scoring Telemetry:**
+  - Score `>= 75` (High Viability): `text-accent-success bg-accent-success/10`.
+  - Score `50–74` (Analytical / Medium): `text-accent-warning bg-accent-warning/10`.
+  - Score `< 50` (Critical Risk Mode): `text-accent-danger bg-accent-danger/10`.
 - **Motion Craft & Frame Budget Enforcement (`emilkowalski/skills`):**
   - Hardened `2.9s` non-blocking preloader with session tracking (`sessionStorage.getItem('validatorvc_intro_seen')`).
   - Radix Accordion transitions powered by pure CSS `@keyframes accordion-down` and `@keyframes accordion-up` in `src/app/globals.css`.
-  - Global `scroll-mt-24` on `#how-it-works`, `#sources`, `#preview`, `#faq`, and `#waitlist` preventing header overlap.
+  - Global `scroll-mt-24` on `#social-proof`, `#problem`, `#solution`, `#how-it-works`, `#faq`, and `#waitlist` preventing header overlap.
   - Zero `transition: all`; all transitions explicitly list composite properties.
 
 ---

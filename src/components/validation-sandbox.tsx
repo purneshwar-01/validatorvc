@@ -34,7 +34,7 @@ function YashiScoreReaction({ score }: { score: number }) {
         border: "border-accent-warning/40 bg-accent-warning/10 text-accent-warning",
       }
     : {
-        label: "Yashi • Roasting",
+        label: "Yashi • Stress-Testing",
         caption: "Fatal commoditization trap",
         border: "border-accent-danger/40 bg-accent-danger/10 text-accent-danger",
       };
@@ -68,7 +68,7 @@ interface PresetIdea {
   tam: string;
   cacRisk: string;
   incumbents: string[];
-  yashiRoast: string;
+  yashiAnalysis: string;
 }
 
 const PRESETS: PresetIdea[] = [
@@ -82,7 +82,7 @@ const PRESETS: PresetIdea[] = [
     tam: "$4.2B",
     cacRisk: "Extremely High (Zoom & Teams native AI free)",
     incumbents: ["Otter.ai", "Fireflies.ai", "Zoom AI Companion", "Microsoft Copilot"],
-    yashiRoast: "You're building an Chrome extension against Microsoft and Zoom who give this away for free. Unless you have exclusive offline court-reporter contracts, this is dead on arrival.",
+    yashiAnalysis: "You're building a Chrome extension against Microsoft and Zoom who give this away for free. Without exclusive offline court-reporter contracts, this is dead on arrival.",
   },
   {
     id: "b2b-leads",
@@ -94,7 +94,7 @@ const PRESETS: PresetIdea[] = [
     tam: "$1.8B",
     cacRisk: "Moderate (DevTools communities convert with good CLI)",
     incumbents: ["Apollo.io", "Clay", "GitHub GraphQL scrapers"],
-    yashiRoast: "Engineers despise cold outreach. But developer-activity recruiting intelligence has high willing-to-pay if your false-positive email bounce rate is strictly below 2%.",
+    yashiAnalysis: "Engineers avoid cold outreach. Developer-activity recruiting intelligence has high willingness-to-pay if your false-positive bounce rate is strictly below 2%.",
   },
   {
     id: "supabase-soc2",
@@ -106,7 +106,7 @@ const PRESETS: PresetIdea[] = [
     tam: "$6.5B",
     cacRisk: "Low (Self-serve PLG via Supabase Marketplace)",
     incumbents: ["Vanta (Enterprise only)", "Drata ($15k/yr floor)"],
-    yashiRoast: "Massive pricing vacuum. Vanta refuses to talk to anyone under $10k ACV. If you automate evidence capture directly from row-level security policies, YC will fund this in 5 minutes.",
+    yashiAnalysis: "Clear pricing vacuum. Vanta focuses above $10k ACV. Automating evidence capture directly from row-level security policies provides immediate pre-seed viability.",
   },
   {
     id: "jet-broker",
@@ -118,7 +118,7 @@ const PRESETS: PresetIdea[] = [
     tam: "$900M",
     cacRisk: "Prohibitive ($1,800+ CAC per paying flier)",
     incumbents: ["Wheels Up", "XOJet", "FlyKite (Failed)"],
-    yashiRoast: "Every first-time founder from Stanford tries this. Part 135 broker liability, unpredictable operator repositioning, and customer churn make the unit economics a bottomless incinerator.",
+    yashiAnalysis: "Classic first-time founder trap. Part 135 broker liability, unpredictable repositioning costs, and churn make unit economics deeply negative.",
   },
 ];
 
@@ -174,7 +174,7 @@ export function ValidationSandbox() {
       tam: "$3.4B",
       cacRisk: "Estimated CAC: $240 | LTV: $720 (3.0x ratio)",
       incumbents: ["Search in progress on 100+ databases", "2 stealth GitHub repos detected"],
-      yashiRoast: "Interesting thesis, but what stops incumbents from copying your core feature in a 2-week sprint? You need proprietary workflow lock-in or proprietary data.",
+      yashiAnalysis: "Plausible thesis, but verify defensive moats against rapid incumbent copycats. Focus on proprietary workflow lock-in or proprietary data.",
     };
     setSelectedPreset(matched);
     setTimeout(() => {
@@ -189,7 +189,7 @@ export function ValidationSandbox() {
           <Sparkles className="w-3.5 h-3.5 text-accent-warning" />
           <span>Interactive Validation Sandbox</span>
         </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground font-heading">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground font-display">
           Simulate Your Venture Thesis
         </h2>
         <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
@@ -384,16 +384,16 @@ export function ValidationSandbox() {
                       </div>
                     </div>
 
-                    {/* Yashi's Editorial Roast */}
+                    {/* Yashi's Venture Audit */}
                     <div className="p-4 sm:p-5 rounded-2xl border border-primary/20 bg-primary/5 space-y-2">
                       <div className="flex items-center gap-2">
                         <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                         <span className="text-xs font-semibold text-primary font-mono tracking-wide uppercase">
-                          Yashi&apos;s Partner Roast
+                          Yashi&apos;s Venture Audit
                         </span>
                       </div>
                       <p className="text-sm text-foreground/90 leading-relaxed italic">
-                        &ldquo;{selectedPreset.yashiRoast}&rdquo;
+                        &ldquo;{selectedPreset.yashiAnalysis}&rdquo;
                       </p>
                     </div>
                   </motion.div>

@@ -1,37 +1,41 @@
 import * as React from "react";
 import { HeroSection, StartupKundaliSection } from "@/components/hero-section";
-import { StackedCards } from "@/components/stacked-cards";
-import { ValidationSandbox } from "@/components/validation-sandbox";
-import { LogoMarquee } from "@/components/logo-marquee";
 import { Testimonials } from "@/components/testimonials";
+import { LogoMarquee } from "@/components/logo-marquee";
+import { ProblemStatement } from "@/components/problem-statement";
+import { ValidationSandbox } from "@/components/validation-sandbox";
+import { StackedCards } from "@/components/stacked-cards";
 import { FaqSection } from "@/components/faq-section";
+import { CtaSection } from "@/components/cta-section";
 import { YashiSidekickPill } from "@/components/yashi-sidekick-pill";
 
 export default function HomePage() {
   return (
     <div className="flex-1 flex flex-col items-center justify-start w-full relative">
-      {/* 1. Full-Viewport Pinned Hero (100vh, pin: true) & 3-Stage Laptop Portal */}
+      {/* 1. Hero (100vh Pinned Laptop Portal & 41-Frame Alpha Scrubbing) */}
       <HeroSection />
 
-      {/* 2. Startup Kundali 3D Tilt Report Preview (Inside Laptop Portal Landing) */}
-      <StartupKundaliSection />
-
-      {/* 3. BookifyReach Sticky Stacked Cards (Steps 01, 02, 03) */}
-      <StackedCards />
-
-      {/* 3. Interactive Validation Sandbox (Parametric Sliders + Raycast 1-Line Theses) */}
-      <ValidationSandbox />
-
-      {/* 4. Dual-Track 100+ Live Database & VC Marquee */}
+      {/* 2. Social Proof (Founder Proof Cards & 100+ Live Data Sources Marquee) */}
+      <Testimonials />
       <LogoMarquee />
 
-      {/* 5. High-Contrast Editorial Testimonials & Founder Evidence */}
-      <Testimonials />
+      {/* 3. Problem Statement (The Real Cost of Building in the Dark) */}
+      <ProblemStatement />
 
-      {/* 6. Accessible Radix Accordion FAQ */}
+      {/* 4. Solution / Value (15-Page Startup Kundali 3D Tilt Preview & Interactive Validation Sandbox) */}
+      <StartupKundaliSection />
+      <ValidationSandbox />
+
+      {/* 5. How It Works (3 Steps: Sticky Stacked Cards 01, 02, 03) */}
+      <StackedCards />
+
+      {/* 6. FAQs (Interactive Radix Accordion answering founder objections) */}
       <FaqSection />
 
-      {/* 7. Persistent Floating Bottom-Right Yashi Avatar Pill on Scroll */}
+      {/* 7. Final Benefit-Driven CTA */}
+      <CtaSection />
+
+      {/* Persistent Floating Bottom-Right Yashi Avatar Pill on Scroll */}
       <YashiSidekickPill />
     </div>
   );

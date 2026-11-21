@@ -1,141 +1,38 @@
 ---
 name: unslop
-description: "Post-process AI-generated text through the unslop CLI to strip AI writing patterns before publishing"
-category: writing
-risk: safe
-source: community
-source_repo: MohamedAbdallah-14/unslop
-source_type: community
-date_added: "2026-04-25"
-author: MohamedAbdallah-14
-tags: [writing, content-quality, ai-writing, text-processing, cli, publishing]
-tools: [claude-code, cursor, gemini-cli, codex-cli, antigravity]
-license: "MIT"
-license_source: "https://github.com/MohamedAbdallah-14/unslop/blob/main/LICENSE"
+description: Edit or audit prose for AI writing patterns. Use when someone wants to humanize a draft, remove slop, flag robotic phrasing, or learn and write in an author's voice.
+license: MIT
+user-invocable: true
+argument-hint: "[teach · cleanup · rewrite · mimic] [input]"
+metadata:
+  author: claytonkim
+  version: "2.3.0"
 ---
 
-# unslop — Strip AI Writing Patterns via CLI
+# Unslop
 
-## Overview
+Open the matching command before acting. Input can be pasted text, a file, or stdin.
+For audits and rewrites, [the core contract](references/core-contract.md) governs what to edit and preserve.
 
-unslop is a CLI tool that post-processes text to remove AI writing patterns programmatically. Unlike skills that ask the agent to avoid AI-isms, unslop runs as a deterministic pipeline step: pipe text in, get clean text out. Use it as a final pass before committing docs, publishing posts, or sending any AI-generated content to production.
+## Routing by phrase
 
-The `--deterministic` flag makes output reproducible — same input always produces same output. The `--stdin` flag reads from stdin, enabling shell pipeline composition.
+| Request | Command |
+|---------|---------|
+| `rewrite`, humanize a draft, or bare `/unslop <text>` | [references/commands/rewrite.md](references/commands/rewrite.md) |
+| `cleanup`, propose edits I can accept or reject | [references/commands/cleanup.md](references/commands/cleanup.md) |
+| audit, review before publication, flag only, or `--report` | [references/commands/cleanup.md](references/commands/cleanup.md#report-only) |
+| `teach`, build a voice profile | [references/commands/teach.md](references/commands/teach.md) |
+| harvest writing samples, what writing of mine do you have? | [references/commands/teach.md](references/commands/teach.md#1-gather-samples-harvest) |
+| calibrate my voice profile, quiz me on paired samples | [references/commands/teach.md](references/commands/teach.md#calibrate) |
+| `mimic` or draft in my voice | [references/commands/mimic.md](references/commands/mimic.md) |
+| refine until it sounds like me | [references/commands/mimic.md](references/commands/mimic.md#refine) |
+| voice check, does this sound like me? | [references/commands/mimic.md](references/commands/mimic.md#voice-check) |
+| add a newly observed AI tell to the library | [references/commands/contribute.md](references/commands/contribute.md) |
 
-## When to Use This Skill
+## Output Format
 
-- When you have AI-generated text ready to publish and want a final cleanup pass
-- When working in a shell pipeline where text quality needs to be enforced automatically
-- When writing commit hooks or CI steps that validate content before it ships
-- When you need reproducible text normalization across multiple runs
+Before writing, read the selected voice preset in `presets/`. The default is `crisp`; `--preset` also accepts `warm`, `expert`, and `story`.
 
-## Setup
+Return the cleaned text for a rewrite. For a report, give **Issues Found** (span, category, severity, contextual reason) and **Assessment** (confirmed defects and judgment calls). Preserve the original text in report mode.
 
-Install once:
-
-```bash
-pipx install unslop
-# or
-uv tool install unslop
-```
-
-Verify:
-
-```bash
-unslop --version
-```
-
-## How It Works
-
-### Step 1: Pipe Text Through unslop
-
-Standard cleanup (may vary slightly between runs):
-
-```bash
-echo "This leverages cutting-edge AI to deliver robust solutions." | unslop --stdin
-```
-
-Deterministic cleanup (same input → same output every run):
-
-```bash
-echo "This leverages cutting-edge AI to deliver robust solutions." | unslop --stdin --deterministic
-```
-
-### Step 2: Use in Shell Pipelines
-
-Pipe the output of any command through unslop:
-
-```bash
-cat draft.md | unslop --stdin --deterministic > clean.md
-```
-
-Or chain with other tools:
-
-```bash
-cat draft.md | unslop --stdin --deterministic | pbcopy   # macOS: copy clean text to clipboard
-```
-
-Never redirect output into the input path: shell redirection truncates it before the tool reads it. Keep separate output and check the CLI exit status before comparing or replacing files. Pin the CLI version/configuration for reproducibility.
-
-### Step 3: Integrate into Commit Hooks or CI
-
-Add to a pre-commit hook or CI step to enforce quality gates on any generated content before it ships:
-
-```bash
-# In .git/hooks/pre-commit or a CI script
-CONTENT=$(cat docs/changelog.md)
-CLEANED=$(printf '%s\n' "$CONTENT" | unslop --stdin --deterministic) || exit 1
-if [ "$CONTENT" != "$CLEANED" ]; then
-  echo "Review cleanup separately: unslop --stdin --deterministic < docs/changelog.md > docs/changelog.clean.md"
-  exit 1
-fi
-```
-
-## Examples
-
-### Example 1: Clean a Draft Document
-
-```bash
-cat blog-post-draft.md | unslop --stdin --deterministic > blog-post-final.md
-```
-
-### Example 2: Inline Cleanup During Writing
-
-```bash
-# Write content, pipe through unslop, write result back
-unslop --stdin --deterministic < README.md > README.clean.md
-# Review the diff before explicitly replacing README.md; preserve the original.
-```
-
-### Example 3: Validate Before Submitting a PR
-
-```bash
-# Check if any generated docs need cleanup
-for f in docs/*.md; do
-  ORIGINAL=$(cat "$f")
-  CLEANED=$(printf '%s\n' "$ORIGINAL" | unslop --stdin --deterministic) || exit 1
-  [ "$ORIGINAL" != "$CLEANED" ] && echo "Needs cleanup: $f"
-done
-```
-
-## Best Practices
-
-- ✅ Use `--deterministic` in CI and automation to ensure reproducible output
-- ✅ Run on the final draft, not intermediate iterations
-- ✅ Combine with the `avoid-ai-writing` skill for both generation-time guidance and post-processing
-- ❌ Don't run on code files — unslop targets prose, not source code
-- ❌ Don't skip review after unslop: automated cleanup can occasionally change meaning; read the output
-
-## Limitations
-
-- Processes prose only — not code, JSON, or structured data
-- Does not catch factual errors or substantive writing issues
-- Some replacements may not fit every context; review the output before publishing
-- Requires Python tooling such as `pipx` or `uv` for standalone CLI installation
-
-## Security & Safety Notes
-
-- unslop reads from stdin and writes to stdout — no file system side effects by default
-- `--deterministic` mode is local and does not make LLM API calls
-- Default LLM mode may use `ANTHROPIC_API_KEY` or the Claude CLI; use `--deterministic` for sensitive local files and CI gates
-- Safe to run in CI pipelines and commit hooks when pinned to deterministic mode
+For strict or requested analysis, return **Transformed Text** and **Validation**. Report constraints preserved, before/after pattern counts, structure, readability grade, sentence variance, percentage changed, and rubric score. With `--strict`, scores below 32/40 fail. See [the rubric](references/rubric.md).

@@ -14,7 +14,7 @@ flowchart LR
     subgraph BrandColors ["Brand & Semantic Core"]
         Cobalt["Primary Cobalt\n#2563EB"]
         Green["Validation Green\n#10B981"]
-        Coral["Brutal Roast Coral\n#F43F5E"]
+        Coral["Risk Alert Coral\n#F43F5E"]
         Amber["Score Amber\n#F59E0B"]
     end
 
@@ -49,30 +49,31 @@ flowchart LR
 | `--primary` | `#2563EB` (`221 83% 53%`) | `#3B82F6` (`217 91% 60%`) | **4.6:1 (AA Pass)** | Primary CTA buttons, active tabs, brand focus |
 | `--primary-hover` | `#1D4ED8` (`224 76% 48%`) | `#2563EB` (`221 83% 53%`) | > 5.2:1 | Button hover & pressed states |
 | `--accent-success` | `#10B981` (`160 84% 39%`) | `#34D399` (`158 64% 52%`) | **4.8:1 (AA Pass)** | High Viability score (75–100), verified indicators |
-| `--accent-danger` | `#F43F5E` (`349 89% 60%`) | `#FB7185` (`351 95% 71%`) | **4.5:1 (AA Pass)** | Brutal Roast Mode, critical market risks |
+| `--accent-danger` | `#F43F5E` (`349 89% 60%`) | `#FB7185` (`351 95% 71%`) | **4.5:1 (AA Pass)** | Critical risk audit, high market risk indicators |
 | `--accent-warning` | `#F59E0B` (`38 92% 50%`) | `#FBBF24` (`45 93% 56%`) | **4.7:1 (AA Pass)** | Medium Viability score (50–74), warnings |
 
 ---
 
 ## 2. Typography Pairing & Hierarchy
 
-ValidatorVc pairs a modern, geometric sans-serif for headlines with a clean neo-grotesque for long-form readability, complemented by a developer-grade monospace for telemetry and data chips.
+ValidatorVc pairs **Bricolage Grotesque** (expressive, bold geometric grotesk display headlines with tight tracking) with **Plus Jakarta Sans** (clean, open neo-grotesque for long-form readability) and **JetBrains Mono** (`tabular-nums` for developer-grade telemetry and quantitative scores), adhering to `better-typography` and `hallmark` standards.
 
 ### 2.1 Font Stack
-- **Primary Sans (Display & Body):** `Inter`, `-apple-system`, `BlinkMacSystemFont`, `Segoe UI`, `Roboto`, `sans-serif`.
-- **Monospace (Telemetry, Prompts, Terminal):** `JetBrains Mono`, `Geist Mono`, `ui-monospace`, `SFMono-Regular`, `Menlo`, `monospace`.
+- **Display & Headlines (`--font-display`):** `Bricolage Grotesque`, system-ui, sans-serif.
+- **Body & Interface (`--font-sans`):** `Plus Jakarta Sans`, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif.
+- **Monospace & Telemetry (`--font-mono`):** `JetBrains Mono`, ui-monospace, SFMono-Regular, Menlo, monospace (`font-variant-numeric: tabular-nums`).
 
 ### 2.2 Typographic Scale
 
 | Level | Size (Desktop / Mobile) | Weight | Line Height | Tracking | Usage |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Hero Display (H1)** | `56px` / `36px` | Bold (`700`) | `1.1` | `-0.03em` | Primary hero claim |
-| **Section Header (H2)** | `36px` / `28px` | SemiBold (`600`) | `1.2` | `-0.02em` | Major section titles |
-| **Subheader (H3)** | `22px` / `18px` | Medium (`500`) | `1.3` | `-0.01em` | Bento card titles, feature heads |
-| **Body Large** | `18px` / `16px` | Regular (`400`) | `1.6` | `0` | Hero intro paragraph, lead text |
+| **Hero Display (H1)** | `64px` / `38px` | Bold (`800`) | `1.08` | `-0.03em` | Primary hero claim, bold and punchy |
+| **Section Header (H2)** | `40px` / `30px` | Bold (`700`) | `1.15` | `-0.025em` | Major section titles |
+| **Subheader (H3)** | `24px` / `20px` | SemiBold (`600`) | `1.25` | `-0.015em` | Bento card titles, feature heads |
+| **Body Large** | `18px` / `16px` | Medium (`500`) | `1.55` | `0` | Hero intro paragraph, lead text |
 | **Body Default** | `15px` / `14px` | Regular (`400`) | `1.5` | `0` | General content, descriptions |
-| **Monospace Chip** | `13px` / `12px` | Medium (`500`) | `1.4` | `+0.01em` | Idea sandbox, scraping lanes, code tags |
-| **Micro Caption** | `12px` / `11px` | Regular (`400`) | `1.4` | `+0.02em` | Footnotes, legal text, timestamp |
+| **Monospace Chip** | `13px` / `12px` | Medium (`500`) | `1.4` | `0` | Idea sandbox, scraping lanes, code tags (`tabular-nums`) |
+| **Micro Caption** | `12px` / `11px` | Regular (`400`) | `1.4` | `0` | Footnotes, legal text, timestamp |
 
 ---
 

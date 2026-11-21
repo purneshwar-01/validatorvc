@@ -265,6 +265,13 @@
       "skillPath": "skills/aegisops-ai/SKILL.md",
       "computedHash": "1b71162ca61396d3b6c646b06005ed9088a540aa62b6ebe2212dbae3c8e117c1"
     },
+    "afk": {
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourceType": "github",
+      "skillPath": "skills/afk/SKILL.md",
+      "computedHash": "36877a032a45a6659b596031d530706c71bd062f294b8c106ad7b8b4570f542d"
+    },
     "agent-based-modeling": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
@@ -2931,46 +2938,60 @@
       "computedHash": "c39e0f5dd91a3a846b1bba6dcb93997dd6280ff223b03f4966f57fa285a997fc"
     },
     "better-accessibility": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/better-accessibility/SKILL.md",
-      "computedHash": "2ac09787f40a31c6aefde2b4a3198d56b6e52c75a6465918c05784b810bbb01f"
+      "computedHash": "1da0d428695e5bc317101ee09624fea07d56a72db6ca9eee9fe166b57de6c52d"
     },
     "better-colors": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/better-colors/SKILL.md",
-      "computedHash": "974f3d5cc1720143f89992e89cd1da6b08e395fbb030704d8a1a179a2a0852b2"
+      "computedHash": "6bd97cb922230031c416da89e3e30f31856e7c397d4595c951cced9350a2e0c6"
     },
     "better-interface": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/better-interface/SKILL.md",
-      "computedHash": "950b764513ad208746d3f90d7adc50b5f7df4c257288bb53ce606a61acf20d0b"
+      "computedHash": "42c3d2c444d69a03e6dda656da59e52c6cfafebbf322037b01dd56046e6adf24"
     },
     "better-layout": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/better-layout/SKILL.md",
-      "computedHash": "d52b13cc1def080ed23bbb6f4f0315c3241abf48a243909bc36b469b8846c4a9"
+      "computedHash": "1c413249d35f92934698279de5de3759ed1a5ec9b8c02f96a972fb0ecb83a95f"
+    },
+    "better-motion": {
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourceType": "github",
+      "skillPath": "skills/better-motion/SKILL.md",
+      "computedHash": "de38d38bc135d7b8a7a6ad3e146152e140a58954e7a1f50a39af63a95a382ce2"
     },
     "better-typography": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/better-typography/SKILL.md",
-      "computedHash": "37cc2eab79792bc0e773a1af6818ff610a3a0f0cdc60daaac2b767588a943701"
+      "computedHash": "4a1b00bc0f9c3c7a83f9cb94dfa67359bdd12e160afc3cd69a01c0c1f6d240ff"
     },
     "better-ui": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/better-ui/SKILL.md",
-      "computedHash": "b5a80822d0199cd439081b33eadf38ce3f3a8514b7ddae56f89ac92aa6b9f628"
+      "computedHash": "e9e9bedb426428a6f9d86927b77f14b6acc3d348a7ec9552c071bc2bfb39ca65"
     },
     "better-writing": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/better-writing/SKILL.md",
-      "computedHash": "0bf2528312b7b2bf83086f472a863cdbd745ff68eecab46fef1c419957298a56"
+      "computedHash": "2a1272ec964d55720f0aa7b95bf198aa488099950f52f4dbd975906438b955af"
     },
     "bevy-ecs-expert": {
       "source": "sickn33/agentic-awesome-skills",
@@ -3201,10 +3222,11 @@
       "computedHash": "1510e26a96ac07ee5b0adba797823de137ff80d038e24d5f1696c3d977cd0e78"
     },
     "break": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/break/SKILL.md",
-      "computedHash": "1816f360df76182e994d9bdf420ae29e13aa6e61d24e02349102d73c8e4f2004"
+      "computedHash": "041fe26ec8552f3e9114fd21a006a91cc82f30fb7561694ab12601c0a8b42cc9"
     },
     "break-ai-fix-loops": {
       "source": "sickn33/agentic-awesome-skills",
@@ -3382,10 +3404,11 @@
       "computedHash": "1b03069a5e1f310cbb4c4087f5f02968d7a3e0f51430734240b5118d6c493ff7"
     },
     "build-design": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/build-design/SKILL.md",
-      "computedHash": "db14a69abef813347a8938bc210885427ae81518321a1e5f67798e4a177d32b8"
+      "computedHash": "78b640694e568d796dd9044256889d8b28853d98f3349dd08305ae9aeea4aaac"
     },
     "build-ui": {
       "source": "sickn33/agentic-awesome-skills",
@@ -6913,10 +6936,11 @@
       "computedHash": "1fdcc3565421b54771a96021d14e8684c55063c60fd4c58ad963a2465205edba"
     },
     "explain-interface": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/explain-interface/SKILL.md",
-      "computedHash": "de4247bd490d78d66fcd03b604cdd7b1d464d5c462592a552cbfe579cca6510d"
+      "computedHash": "21ac62910306392f1ba935a1fd1d80dfd87e4ba0d83fefcfc3206043fd8d2c2e"
     },
     "explain-like-socrates": {
       "source": "sickn33/agentic-awesome-skills",
@@ -8588,6 +8612,13 @@
       "skillPath": "skills/guest-posting-opportunity-finder/SKILL.md",
       "computedHash": "4a3a0176e29c2830035da04284e0dc66a67ce57e07115e053e13ad6fbd097522"
     },
+    "hallmark": {
+      "source": "Nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "sourceType": "github",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "computedHash": "e5d4ee5cf0af2dcc81a23ef49b587fbfd71236ff9f9df9da12d3bf347e26e572"
+    },
     "hand-gesture-recognition": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
@@ -9724,10 +9755,11 @@
       "computedHash": "35c7ff9df71028e89acc63aa2125eb7b9d91ba3a81c5bb8ca15ebf07a4ef803b"
     },
     "interface-review": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/interface-review/SKILL.md",
-      "computedHash": "e5a193f218145068d0fb7ccb8865790c3988ffdc8f8f3aa6f1aefa2c64b74473"
+      "computedHash": "77008a18d758ea6f18f72f650b3dde6f71522bedfa349d25d548ed5f0b9c3e5a"
     },
     "intern-program": {
       "source": "sickn33/agentic-awesome-skills",
@@ -16691,10 +16723,11 @@
       "computedHash": "68f91f11453be80bfddc1074338bd562bfb638b9d1d94abdf24655fbef043b11"
     },
     "state-machine": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/state-machine/SKILL.md",
-      "computedHash": "e4a4f3c8acc822c51f05633b5e17ccce42a11799b484c8768c4c31b1c8e61f79"
+      "computedHash": "36cc762e0b394918deb6785ece94a416996194f1c51df785ccea978fd6321625"
     },
     "state-management": {
       "source": "omer-metin/skills-for-antigravity",
@@ -18173,10 +18206,11 @@
       "computedHash": "6c7dc6ab034bbae3a81e68a768662dfe68e51c3aeea0dc87f3ae754b9dee0d0c"
     },
     "unslop": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "theclaymethod/unslop",
+      "commit": "0f4a07f5ca8bb400b4d4450b00d67c6e4a30b85a",
       "sourceType": "github",
-      "skillPath": "skills/unslop/SKILL.md",
-      "computedHash": "4290b390f6ff0f3a7409e586ffd09693e32d75e9e5a778d80934bad2b2cad308"
+      "skillPath": "SKILL.md",
+      "computedHash": "f1d4ca019fae9b2ff9ebe53a7a5c576525bf1810ae829d3d8b22146359b76aef"
     },
     "unslop-commit": {
       "source": "sickn33/agentic-awesome-skills",
@@ -18231,6 +18265,13 @@
       "sourceType": "github",
       "skillPath": "skills/upgrading-expo/SKILL.md",
       "computedHash": "8285dbf033c2c568e41ed97ca1b5420d9860a776d1e2e72da0bb100de102df36"
+    },
+    "upskill": {
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "sourceType": "github",
+      "skillPath": "skills/upskill/SKILL.md",
+      "computedHash": "4fbebf3823e52e1515645f560cad8ed16e3ad63fd8c741d771f1c5851f497cf7"
     },
     "upstash-qstash": {
       "source": "omer-metin/skills-for-antigravity",
@@ -18407,10 +18448,11 @@
       "computedHash": "b66ae280a099d37c8a392aeafa99390b5e259b544ca9b8519840d91a36e9a9f1"
     },
     "variant": {
-      "source": "sickn33/agentic-awesome-skills",
+      "source": "jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "sourceType": "github",
       "skillPath": "skills/variant/SKILL.md",
-      "computedHash": "110a5ea3ce532c2df23fe69b362242439924b5e14a88a384e9a048f1ef028087"
+      "computedHash": "9e37b7199cbb585cf6019cd66ee4dfa4abcf5ce27948fe0ccdcc98ca3705fa38"
     },
     "variant-analysis": {
       "source": "sickn33/agentic-awesome-skills",

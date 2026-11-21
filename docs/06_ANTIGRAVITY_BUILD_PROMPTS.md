@@ -39,7 +39,7 @@ You are building Step 1 of Phase 1 for ValidatorVc (validatorvc.com) following @
 5. Implement a ThemeProvider (`next-themes`) supporting system preference and 1-click Light/Dark toggling with zero flash of unstyled content (FOUC).
 6. Build the sticky `Navbar` component:
    - Left: Logo from `public/brand/logo-static.jpg` wrapped in a polished protective badge (`border border-border/40 bg-surface/80 rounded-lg p-1 w-9 h-9 flex items-center justify-center overflow-hidden`) to eliminate harsh white rectangular contrast against Dark Mode (`#09090B`), paired with monospace text `ValidatorVc` and `v1.0-beta` pill.
-   - Center: Smooth-scroll anchor links (`How it Works`, `100+ Sources`, `Audit Preview`, `FAQ`).
+   - Center: Smooth-scroll anchor links (`Social Proof`, `Problem`, `Solution`, `How It Works`, `FAQ`). All section targets (`#social-proof`, `#problem`, `#solution`, `#how-it-works`, `#faq`, `#waitlist`) implement `scroll-mt-24`.
    - Right: "Join Waitlist ->" primary button (theme toggle handled independently by corner pull-cord lamp).
 7. Build the minimalist `Footer` component with status indicator (`● All Systems Operational`), links, and copyright.
 
@@ -131,25 +131,27 @@ You are building Step 3 of Phase 1 for ValidatorVc following @docs/01_PRD_PRODUC
 You are building Step 4 of Phase 1 for ValidatorVc following @docs/01_PRD_PRODUCT_REQUIREMENTS.md and @docs/03_DESIGN_SYSTEM.md.
 
 ### Task Objectives:
-Implement the 5 interactive showcase sections:
-1. **Mercury-Style 3D Tilt-to-Flat Product Preview (`ProductPreview.tsx`):**
-   - 3D container displaying a sample 10-point venture validation report (Score: `84/100`, Competitor Radar, Customer Complaints, Pricing Matrix).
-   - Dynamic 3D tilt reacting to mouse position; smoothly flattens to 2D on hover/click for full readability.
-2. **Sticky Stacked Cards (`StackedCards.tsx`):**
-   - 3 progressive sticky stacking cards (`01: Brutal Roast Mode`, `02: Live Scrapers`, `03: VC-Ready Scorecard`).
+Implement the 7-Step High-Converting Page Architecture:
+1. **Hero (100vh Pinned Laptop Portal):**
+   - 41-frame alpha-transparent canvas scrubbing (`1.png..41.png`), `@kokonutui/dot-field` halftone membrane, and expanding in-laptop report card.
+   - High-trust copy: "Validate Your Startup In 60 Seconds" / "Without wasting 6 months building something nobody wants".
+2. **Social Proof (Founder Proof Cards & 100+ Live Databases Marquee) (`#social-proof`):**
+   - Positioned immediately after Hero to anchor trust in first 5 seconds.
+   - Metrics: `$140,000 saved`, `6 Months runway saved`, `100% IP check`.
+   - Dual-track kinetic marquee with 100+ data sources across VC, review, and patent repositories.
+3. **Problem Statement (`#problem`):**
+   - Concrete breakdown of the brutal cost of building in the dark ($100k+ burn, 6-9 months lost).
+4. **Solution / Value (Startup Kundali & Validation Sandbox) (`#solution`):**
+   - 15-Page Startup Kundali 3D tilt preview + Interactive Validation Sandbox with parametric sliders.
+5. **How It Works (3 Steps) (`#how-it-works`):**
+   - 3 progressive sticky stacking cards (`01: Thesis Stress-Test`, `02: 100+ Live Scrapers`, `03: VC-Ready Scorecard`).
    - Step 02 mini badge enforced with `whitespace-nowrap px-3 py-1`.
-3. **Raycast-Style 1-Line Idea Mini-Sandbox (`ValidationSandbox.tsx`):**
-   - Monospace input bar `validatorvc > |` with curated preset idea pills and parametric sliders.
-   - Dynamic real-time calculations and responsive score badges.
-   - Instant simulated preview card in 0.3s incurring **₹0 / $0 in LLM or scraping API costs**.
-4. **100+ Websites 5-Lane Scraping Kinetic Marquee (`ScrapingLanes.tsx`):**
-   - 5 parallel horizontal tracks moving at alternating speeds (Product Hunt, Crunchbase, Reddit, SEC EDGAR, G2).
-   - Smooth pause on hover; GPU-accelerated CSS marquee with left/right linear fade mask.
-5. **Beta Testimonials & FAQ Accordion (`TestimonialsAndFAQ.tsx`):**
-   - 3 grounded founder testimonials with verified avatars and burn-rate savings metrics.
+6. **Beta FAQs (`#faq`):**
    - 6 accessible collapsible FAQ items with pure CSS Radix accordion keyframe animations.
-6. **Navigation Offsets & Motion Craft (`emilkowalski/skills`):**
-   - Global `scroll-mt-24` on all section targets (`#how-it-works`, `#sources`, `#preview`, `#faq`, `#waitlist`).
+7. **Final Benefit-Driven CTA & Minimalist Footer (`#waitlist`):**
+   - High-impact closing headline + waitlist form + clean footer (`validatorvc.com`, `purneshwar.dev@gmail.com`).
+8. **Navigation Offsets & Motion Craft (`emilkowalski/skills`):**
+   - Global `scroll-mt-24` on all section targets (`#social-proof`, `#problem`, `#solution`, `#how-it-works`, `#faq`, `#waitlist`).
    - Hardened `2.9s` non-blocking preloader with session tracking.
 
 ### Verification & Security Gate (Tier 1):

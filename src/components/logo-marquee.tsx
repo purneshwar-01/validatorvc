@@ -48,7 +48,7 @@ export function LogoMarquee() {
           <Database className="w-3.5 h-3.5 text-primary" />
           <span>Real-Time Market Data Stream</span>
         </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground font-heading">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground font-display">
           Connected To 100+ Live Databases & VC Feeds
         </h2>
         <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">

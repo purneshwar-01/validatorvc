@@ -49,7 +49,7 @@ journey
 ### Persona B: "The First-Time Pitching Founder" (Sarah)
 - **Profile:** Domain expert entering tech, prepping for YC / Angel investor meetings.
 - **Goal:** Prepare for hard investor questions without paying $5,000 to consultants.
-- **Key Touchpoint:** Live Voice Pitch session with Yashi in "Brutal Roast Mode".
+- **Key Touchpoint:** Live Voice Pitch session with Yashi in "Venture Stress-Test Mode".
 
 ### Persona C: "The Seed-Stage Angel / VC Scout" (Alex)
 - **Profile:** Reviews 50 pitch decks weekly, needs instant signal on competitor density and defensibility.
@@ -75,7 +75,7 @@ journey
 - **Styling:** Glassmorphism (`backdrop-blur-md bg-background/80 border-b border-border`).
 - **Components:**
   - **Left:** Logo image from `public/brand/logo-static.jpg` wrapped in a protective dark-mode badge (`border border-border/40 bg-surface/80 rounded-lg p-1 w-9 h-9 flex items-center justify-center overflow-hidden`) to eliminate harsh white rectangular contrast, paired with brand text `ValidatorVc` and subtle `v1.0-beta` pill.
-  - **Center:** Desktop navigation anchor links: `How it Works`, `100+ Sources`, `Audit Preview`, `FAQ`. All section targets (`#how-it-works`, `#sources`, `#preview`, `#faq`, `#waitlist`) implement `scroll-mt-24` to guarantee headings never land clipped underneath the floating 64px Navbar pill.
+  - **Center:** Desktop navigation anchor links: `Social Proof`, `Problem`, `Solution`, `How It Works`, `FAQ`. All section targets (`#social-proof`, `#problem`, `#solution`, `#how-it-works`, `#faq`, `#waitlist`) implement `scroll-mt-24` to guarantee headings never land clipped underneath the floating 64px Navbar pill.
   - **Right:**
     - Primary Button: `Join Waitlist ->` (`variant="default"`, cobalt background `#2563EB`).
     - *Theme Control Decoupling:* The theme toggle is decoupled from the navbar pill and rendered independently at the top-right corner of the website via the Kokonut UI Ceiling Pull Cord (`TopCornerLamp` using `@kokonutui/pull-cord`, scaled `0.42`–`0.56`), keeping the navbar compact and uncluttered. Pinned at `z-50` with clearance (`right-2 sm:right-4 md:right-6 lg:right-8`) above the Hero right-side canvas.
@@ -91,9 +91,9 @@ journey
     - Zero card borders, zero bounding boxes, zero box shadows, zero background tints, zero `"Yashi • Active Partner"` badge, and zero `"Scroll to scrub"` caption.
   - Below-the-fold sections (`Startup Kundali`, `Sticky Cards`) remain completely hidden below the pin spacer until the Laptop Portal zoom completes — zero text bleed or overlap.
 - **Copy Structure:**
-  - Headline (H1): "Stop Building In The Dark. Validate Your Startup In 60 Seconds Across 100+ Live Databases."
-  - Subheadline: "Stop wasting 6 months writing code for an idea that has 20 funded competitors or zero paying customers. Get cold, empirical market truth before you ship."
-  - Value Prop Badges: SEC & Crunchbase Feeds, Unfiltered Roast Mode, Zero Hallucinations.
+  - Headline (H1): "Validate Your Startup In 60 Seconds Across 100+ Live Databases."
+  - Subheadline: "Without wasting 6 months building something nobody wants. Get cold, empirical market truth stress-tested across 100+ live databases before writing code."
+  - Value Prop Badges: 100+ Live Data Feeds, Venture Viability Audit, Zero Hallucinations.
   - Hero CTA Cluster: Monospace email input, high-contrast Waitlist button, and trusted founder metrics.
 - **True Alpha-Transparent Canvas:**
   - Uses true alpha-transparent PNG sequence (`public/brand/yashi-frames/1.png`..`41.png`).
@@ -123,66 +123,69 @@ journey
   - Full lifecycle cleanup with `ctx.revert()` on component unmount.
   - When `prefers-reduced-motion: reduce` is active, pinning and zooming are bypassed, presenting static frame `1.png` with standard linear scrolling.
 
-### Section 4: Mercury-Style 3D Tilt-to-Flat Product Preview
-- **Concept:** Visual demonstration of the comprehensive ValidatorVc report.
-- **Interaction:**
-  - Default perspective: Floating tilted dashboard card (`perspective: 1200px, rotateX: 12deg, rotateY: -8deg`).
-  - Mouse Move: Reacts dynamically to mouse coordinates with smooth spring dampening.
-  - Hover / Click: Flattens to 2D view (`rotateX: 0deg, rotateY: 0deg, scale: 1.02`) allowing pixel-perfect inspection of report sections.
-- **Report Content Displayed in Mockup:**
-  - Venture Viability Score: `84/100` (High Potential).
-  - Competitor Radar: 7 Competitors found (2 stealth YC companies, 3 bootstrapped, 2 enterprise).
-  - Customer Pain Point Analysis: Top 3 user complaints from Reddit and G2.
-  - Recommended Pricing Tier: `$29/month self-serve B2B`.
+### Step 1: Hero (100vh Pinned Laptop Portal)
+- **Framing & Visuals:**
+  - Full-viewport pinned 100vh canvas (`bg-[#FAFAFA] dark:bg-[#09090B]`, `pin: true`).
+  - Native alpha-transparent 41-frame sequence (`public/brand/yashi-frames/1.png`..`41.png`) loaded dynamically into an HTML5 canvas.
+  - Interactive background halftone membrane via `@kokonutui/dot-field` responding to cursor motion and shockwaves.
+  - In-laptop preview card locked to frames 30..41, scaling cleanly to 1.0 at viewport center.
+- **Copy Structure:**
+  - Headline (H1): "Validate Your Startup In 60 Seconds Across 100+ Live Databases."
+  - Subheadline: "Without wasting 6 months building something nobody wants. Get cold, empirical market truth stress-tested across 100+ live databases before writing code."
+  - Badges: 100+ Live Data Feeds, Venture Viability Audit, Zero Hallucinations.
+  - CTA Cluster: Monospace waitlist input + high-contrast Join Waitlist trigger + verified founder proof badges.
 
-### Section 5: BookifyReach Sticky Stacked Cards (Steps 01, 02, 03)
-- **Interactive Stacking Behavior:** 3 progressive stacked cards that pin and stack with dynamic sticky top offsets (`calc(5rem + idx * 1.5rem)`).
-  - **Step 01: Brutal Roast Mode** (Unfiltered stress-testing of unit economics, CAC/LTV, and post-mortems of 10,000+ failures).
-  - **Step 02: Live Database Scrapers** (100+ live databases in parallel—Crunchbase, SEC EDGAR, Reddit, GitHub, G2). Mini badge styled with `whitespace-nowrap px-3 py-1` ensuring zero text clipping across mobile screens.
-  - **Step 03: VC-Ready Verdict Scorecard** (Empirical 0–100 composite Venture Viability Score and risk radar).
+### Step 2: Social Proof (Founder Proof Cards & 100+ Live Data Sources Marquee) (`#social-proof`)
+- **Placement:** Positioned immediately following the Hero pin release so visitors anchor trust within the first 5 seconds.
+- **Founder Proof Metrics:**
+  - Card 1: **$140,000 Saved** — Direct YC competitor detected before 4-month build phase.
+  - Card 2: **6 Months Runway Saved** — Uncovered saturated CAC/LTV dynamics; guided profitable pivot before shipping code.
+  - Card 3: **100% IP & Idea Confidentiality** — Automated patent & prior-art check with zero model training on submissions.
+- **Dual-Track Kinetic Marquee:**
+  - 100+ verified data sources running across continuous GPU-accelerated horizontal tracks:
+    - Track 1: Startup & VC Databases (Crunchbase, PitchBook, Tracxn, Dealroom, YC Directory, Product Hunt).
+    - Track 2: Intelligence & Customer Sentiment (SEC EDGAR, Google Patents, Reddit r/startups, GitHub, G2, Trustpilot).
 
-### Section 6: Raycast-Style 1-Line Idea Mini-Sandbox
-- **Input Field:** Keyboard-friendly monospace input with blinking prompt cursor: `validatorvc > |`
-- **Pre-populated Example Pills:**
-  - "Stripe for drone deliveries"
-  - "AI legal assistant for California tenant law"
-  - "Figma for sound engineers"
-  - "Automated SOC2 for Supabase"
-- **Interactive Execution:** Typing or clicking an example pill renders an instant client-side simulated audit preview card with simulated telemetry in 0.3s, proving value before requesting email.
-- **Dynamic Viability Scoring & Unit Economics:**
-  - Instant calculations with reactive badges:
-    - **Score >= 75 (High Viability):** Green accent badge `"High Defensibility"`, caption: "Clear pricing leverage."
-    - **Score 50–74 (Analytical / Medium):** Amber accent badge `"Fragile Economics"`, caption: "Validate acquisition channel."
-    - **Score < 50 (Brutal Roast Mode):** Coral/danger badge `"Fatal Flaw Detected"`, caption: "Incumbents will crush this."
+### Step 3: Problem Statement (The Brutal Cost of Building in the Dark) (`#problem`)
+- **Objective:** Articulate the exact visceral pain point founders face: the catastrophic financial and time waste of building unvalidated products.
+- **Key Pain Architecture:**
+  - **The Sunk Capital Trap:** The average pre-seed founder burns $80,000–$150,000 and 6–9 months building MVPs before discovering 3 funded competitors already dominate the space.
+  - **Polite Confirmation Bias:** Friends, family, and sycophantic chatbots give enthusiastic, empty encouragement instead of empirical unit-economic reality.
+  - **The Research Friction:** Thorough competitive intelligence across patents, reviews, regulatory filings, and user sentiment takes 40+ grueling manual hours.
 
-### Section 7: 100+ Websites 5-Lane Scraping Kinetic Showcase
-- **Animation:** Continuous infinite-scroll kinetic marquee with 5 parallel horizontal tracks moving at alternating speeds and directions (CSS `translate3d` GPU-accelerated).
-- **Lanes Covered:**
-  - Lane 1: Startup Discovery (Product Hunt, BetaList, Hacker News, YC Directory, TechCrunch).
-  - Lane 2: Venture & Funding (Crunchbase, PitchBook, Tracxn, Dealroom, AngelList).
-  - Lane 3: Social & Founder Communities (Reddit r/startups, X/Twitter, Indie Hackers, Quora).
-  - Lane 4: IP & Technology (GitHub, Google Patents, ArXiv, SEC EDGAR filings).
-  - Lane 5: Software Reviews & Customer Sentiment (G2, Capterra, Trustpilot, App Store).
+### Step 4: Solution / Value (Startup Kundali 3D Tilt Preview & Interactive Validation Sandbox) (`#solution`)
+- **Part A: 15-Page "Startup Kundali" 3D Tilt Report Preview:**
+  - Visual demonstration of the comprehensive venture intelligence report.
+  - Interactive Mercury-style 3D tilt responding to mouse coordinates with spring dampening, flattening on hover for granular inspection.
+  - Live preview sections: Venture Viability Score (`84/100`), Competitor Radar (7 competitors mapped across stealth, bootstrapped, and enterprise), Customer Pain Point Extraction (top complaints from Reddit/G2), and Unit Economics Guidance.
+- **Part B: Interactive Validation Sandbox:**
+  - Monospace command-style input (`validatorvc > |`) with instant client-side telemetry preview (0.3s latency).
+  - 4 clickable presets ("Stripe for drone deliveries", "AI legal assistant for California tenant law", "Figma for sound engineers", "Automated SOC2 for Supabase").
+  - Dynamic parametric sliders (TAM, Competition Density, Regulatory Risk) with reactive scoring badges:
+    - Score >= 75: Green accent badge `"High Defensibility"` (Clear pricing leverage).
+    - Score 50–74: Amber accent badge `"Fragile Economics"` (Validate acquisition channel).
+    - Score < 50: Coral danger badge `"High Market Risk"` (Incumbents have overwhelming distribution).
 
-### Section 8: Grounded Beta Testimonials
-- **Design:** Clean quote cards without hyperbolic marketing fluff.
-- **Card 1:** "ValidatorVc caught a direct YC W24 competitor doing the exact same thing we planned to build for 4 months. Saved us $18,000 in burn." — *Taran M., Founder, Ex-Amazon*.
-- **Card 2:** "The Reddit pain-point scraper alone told us our proposed pricing model was 4x too high for SMBs. We pivoted before writing a line of code." — *Elena R., Bootstrapped SaaS*.
-- **Card 3:** "Yashi grilled my pitch harder than my actual seed investors. We closed our pre-seed 2 weeks later." — *Dev K., Fintech Founder*.
+### Step 5: How It Works (3 Sticky Stacked Cards) (`#how-it-works`)
+- **Interactive Stacking Behavior:** 3 progressive stacked cards that pin and stack with dynamic sticky top offsets (`calc(5rem + idx * 1.5rem)`):
+  - **Step 01: Thesis Stress-Test:** Unfiltered validation of unit economics, CAC/LTV viability, and failure post-mortems of comparable startups.
+  - **Step 02: 100+ Live Database Scrapers:** Parallel query execution across Crunchbase, SEC EDGAR, Reddit, GitHub, G2, and patent repositories.
+  - **Step 03: VC-Ready Scorecard:** Empirical 0–100 composite Venture Viability Score and risk radar with actionable go/no-go recommendations.
 
-### Section 9: FAQ Accordion
+### Step 6: FAQs (Interactive Accordion) (`#faq`)
 - 6 accessible disclosure items (`shadcn/ui Accordion` with full keyboard ARIA):
   1. *How does ValidatorVc search 100+ databases in 60 seconds?*
-  2. *Will my startup idea remain private and confidential?* (Clear guarantee: ideas are never used for public model training; protected by row-level database security).
-  3. *How is this different from asking ChatGPT or Claude directly?*
-  4. *What is Yashi and can I customize her voice/personality?*
-  5. *Is ValidatorVc completely free during beta?*
+  2. *Will my startup idea remain private and confidential?* (Protected by row-level database security; never used for model training).
+  3. *How is this different from asking ChatGPT or Claude directly?* (Empirical data feeds vs. polite sycophantic hallucination).
+  4. *What is Yashi and what is her role?* (Interactive AI venture partner providing objective diligence).
+  5. *Is ValidatorVc completely free during beta?* (100% free early access for waitlist founders).
   6. *When does Phase 2 launch for waitlist members?*
 
-### Section 10: Final Call-to-Action & Minimalist Footer
-- **Final Banner:** High-contrast card with clean headline: "Don't Waste 6 Months on the Wrong Idea. Validate Today."
+### Step 7: Final Benefit-Driven CTA & Minimalist Footer (`#waitlist`)
+- **Closing Headline:** "Don't Waste 6 Months on the Wrong Idea. Validate in 60 Seconds."
+- **Waitlist Action:** Embedded email input form triggering instant Supabase priority queue registration with Turnstile bot protection.
 - **Footer Hierarchy:**
-  - Left: Logo, copyright © 2026 ValidatorVc, founder contact (`purneshwar.dev@gmail.com`).
+  - Left: Logo with protective dark-mode badge, copyright © 2026 ValidatorVc, founder contact (`purneshwar.dev@gmail.com`).
   - Center: Terms of Service, Privacy Policy, Security Disclosure, Status Page.
   - Right: Live uptime indicator pill (`● All Systems Operational`).
 
@@ -246,4 +249,18 @@ sequenceDiagram
     - `@kokonutui/dot-field`: Interactive halftone membrane with shockwave physics in `src/components/kokonutui/dot-field.tsx` layered into the Hero background.
 - **Specialized Workspace Skills:**
   - `scroll-world` (`.agents/skills/scroll-world/SKILL.md`): Advanced scroll-driven spatial choreographies, depth pacing, and section reveal mechanics.
+  - `hallmark` (`.agents/skills/hallmark/SKILL.md`): Expressive, crafted editorial layout principles and non-generated design floor.
+  - `better-typography` (`.agents/skills/better-typography/SKILL.md`): Type scale, tight tracking, unitless line-height, tabular numerals, and measure discipline.
+  - `unslop` (`.agents/skills/unslop/SKILL.md`): Eradication of generic AI clichés, robotic cadence, and superficial filler.
   - UI & security audit skill suites adhering to `AGENTS.md` verification gates.
+
+---
+
+## 7. Editorial Display Typography & Copy Standards
+- **Expressive Font Pairing (`next/font/google`):**
+  - **Headings & Display:** `Bricolage Grotesque` (bold weights `700`, `800`, expressive geometric grotesk styling, tight tracking `-0.02em` to `-0.03em`, unitless line-height `1.1`–`1.2`).
+  - **Body & Captions:** `Plus Jakarta Sans` (weights `400`, `500`, `600`, clean readability, relaxed line-height `1.5`–`1.6`, untracked).
+  - **Telemetry & Metrics:** `JetBrains Mono` (`font-variant-numeric: tabular-nums` for viability scores, timers, and quantitative metrics).
+- **Copy Standard (Zero-Slop Rule):**
+  - Complete ban on "roast" / "roasting". All positioning uses empirical, high-trust venture terminology: "Validate", "Stress-Test", "Market Audit", "Risk Check".
+  - Audited with `unslop` and `hallmark` floor rules: zero purple gradients, zero invented statistics, zero decorative status dot spam.

@@ -19,7 +19,7 @@ EXCEPTION
 END $$;
 
 DO $$ BEGIN
-    CREATE TYPE validation_mode AS ENUM ('standard', 'brutal_roast');
+    CREATE TYPE validation_mode AS ENUM ('standard', 'stress_test');
 EXCEPTION
     WHEN duplicate_object THEN null;
 END $$;

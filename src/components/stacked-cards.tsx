@@ -9,7 +9,7 @@ import { getAssetUrl } from "@/lib/utils";
 const CARDS_DATA = [
   {
     step: "01",
-    tag: "Brutal Roast Mode",
+    tag: "Thesis Stress-Test",
     title: "Unfiltered Stress-Testing of Every Assumption",
     subtitle: "No polite affirmations or hallucinated enthusiasm",
     description:
@@ -19,8 +19,8 @@ const CARDS_DATA = [
     icon: Flame,
     badgeColor: "bg-accent-danger/10 text-accent-danger border-accent-danger/30",
     preview: {
-      type: "roast",
-      title: "Sample Roast Telemetry",
+      type: "stress-test",
+      title: "Sample Stress-Test Telemetry",
       findings: [
         {
           type: "danger",
@@ -146,7 +146,7 @@ export function StackedCards() {
                 </div>
                 <span className="text-[10px] sm:text-[11px] font-mono font-medium text-foreground whitespace-nowrap">
                   {card.step === "01"
-                    ? "Yashi • Roasting Assumptions"
+                    ? "Yashi • Stress-Testing Assumptions"
                     : card.step === "02"
                     ? "Yashi • Scraping 100+ Sites"
                     : "Yashi • Viability Verdict"}
@@ -202,8 +202,8 @@ export function StackedCards() {
                       </span>
                     </div>
 
-                    {/* Step 1: Roast findings */}
-                    {card.preview.type === "roast" && card.preview.findings && (
+                    {/* Step 1: Stress-Test findings */}
+                    {card.preview.type === "stress-test" && card.preview.findings && (
                       <div className="space-y-2.5">
                         {card.preview.findings.map((finding, fIdx) => (
                           <div

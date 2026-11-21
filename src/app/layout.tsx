@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Preloader } from "@/components/preloader";
@@ -7,6 +8,27 @@ import { TopCornerLamp } from "@/components/top-corner-lamp";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { getAssetUrl } from "@/lib/utils";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+  weight: ["600", "700", "800"],
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+  weight: ["400", "500", "600"],
+});
 
 const staticLogo = getAssetUrl("/brand/logo-static.jpg");
 
@@ -23,14 +45,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://validatorvc.com"),
   title: "ValidatorVc — The AI Venture Partner | Stop Building In The Dark",
   description:
-    "Stress-test your startup ideas against 100+ live data sources before writing code. Real competitors, regulatory landmines, and brutal investor roast by Yashi.",
+    "Validate your startup ideas in 60 seconds against 100+ live data sources before writing code. Real competitors, regulatory landmines, and empirical risk analysis by Yashi.",
   keywords: [
     "startup validation",
     "venture capital AI",
     "idea validation",
     "market research agent",
     "startup due diligence",
-    "AI pitch deck roast",
+    "AI startup stress test",
     "founder tools",
   ],
   authors: [{ name: "ValidatorVc Team", url: "https://validatorvc.com" }],
@@ -80,7 +102,7 @@ export default function RootLayout({
       <head />
       <body 
         suppressHydrationWarning 
-        className="min-h-screen flex flex-col font-sans antialiased selection:bg-primary/20 selection:text-primary"
+        className={`${jakarta.variable} ${bricolage.variable} ${jetbrainsMono.variable} min-h-screen flex flex-col font-sans antialiased selection:bg-primary/20 selection:text-primary`}
       >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <Preloader />

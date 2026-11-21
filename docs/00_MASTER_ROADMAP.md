@@ -144,7 +144,7 @@ Provide authenticated users with a private, real-time workspace where they can s
    - Facial Emotion Sync: LLM output prepends emotion tokens `[EMOTION: NEUTRAL|SKEPTICAL|EXCITED|ALERT]`; Yashi's VRM blendshapes morph in real-time.
    - Mode Toggle:
      - *Validation-First Mode (Default):* Constructive venture capitalist lens with balanced risk metrics.
-     - *Brutal Roast Mode (Optional):* High-intensity devil's advocate pinpointing why 99% of customers won't pay.
+     - *Stress-Test Mode (Optional):* High-intensity devil's advocate pinpointing why 99% of customers won't pay.
 
 ### Exit Criteria for Phase 2
 - [ ] Users can sign in via Google/Email and access `/dashboard`.

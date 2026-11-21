@@ -250,7 +250,7 @@ export function HeroSection() {
                   <span className="text-[10px] text-primary font-mono">Defensible</span>
                 </div>
                 <div className="p-2 sm:p-3 rounded-lg border border-border/60 bg-surface-elevated/70 flex flex-col">
-                  <span className="text-[10px] sm:text-xs font-mono text-muted-foreground">Roast Severity</span>
+                  <span className="text-[10px] sm:text-xs font-mono text-muted-foreground">Risk Severity</span>
                   <span className="text-sm sm:text-lg font-bold text-foreground font-mono mt-0.5">High CAC</span>
                   <span className="text-[10px] text-accent-danger font-mono">$180 Acquisition</span>
                 </div>
@@ -294,25 +294,24 @@ export function HeroSection() {
             className="lg:col-span-6 flex flex-col items-start text-left space-y-6 z-20 max-w-2xl lg:max-w-xl"
           >
             {/* H1 Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.12]">
-              Stop Building In <span className="text-primary">The Dark</span>. Validate Your Startup In 60 Seconds.
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.08] font-display">
+              Validate Your Startup <span className="text-primary">In 60 Seconds</span>.
             </h1>
 
             {/* Subheadline */}
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
-              Stop wasting 6 months writing code for an idea that has 20 funded competitors or zero paying customers. 
-              Get cold, empirical market truth—stress-tested across 100+ live databases with optional brutal roast mode—before you ship.
+              Without wasting 6 months building something nobody wants. Get cold, empirical market truth stress-tested across 100+ live databases before writing a single line of code.
             </p>
 
             {/* Value Prop Badges */}
             <div className="flex flex-wrap gap-2 pt-1 text-xs font-mono">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface text-foreground shadow-xs">
                 <Database className="w-3.5 h-3.5 text-primary" />
-                SEC &amp; Crunchbase Feeds
+                100+ Live Databases
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface text-foreground shadow-xs">
                 <ShieldAlert className="w-3.5 h-3.5 text-accent-danger" />
-                Unfiltered Roast Mode
+                Venture Viability Audit
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface text-foreground shadow-xs">
                 <Cpu className="w-3.5 h-3.5 text-accent-success" />
@@ -321,7 +320,7 @@ export function HeroSection() {
             </div>
 
             {/* Waitlist CTA Cluster */}
-            <div id="waitlist" className="w-full max-w-md pt-2 space-y-3 scroll-mt-24">
+            <div id="hero-waitlist" className="w-full max-w-md pt-2 space-y-3 scroll-mt-24">
               {submitted ? (
                 <div className="flex items-center gap-2 p-3.5 rounded-xl border border-accent-success/30 bg-accent-success/10 text-accent-success text-sm font-medium">
                   <Check className="w-4 h-4 shrink-0" />
@@ -375,7 +374,7 @@ export function HeroSection() {
 export function StartupKundaliSection() {
   return (
     <section
-      id="preview"
+      id="solution"
       data-section="report-preview"
       className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 border-t border-border/60 scroll-mt-24"
     >
@@ -385,7 +384,7 @@ export function StartupKundaliSection() {
             <Sparkles className="w-3.5 h-3.5" />
             <span>Interactive Report Teaser</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground font-display">
             The 15-Page &ldquo;Startup Kundali&rdquo; Audit
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">

@@ -57,29 +57,36 @@ export function Navbar() {
 
         {/* Desktop Navigation Links */}
         <nav
-          className="hidden md:flex items-center gap-6 text-xs font-medium text-muted-foreground"
+          className="hidden md:flex items-center gap-5 text-xs font-medium text-muted-foreground"
           aria-label="Main Navigation"
         >
+          <a
+            href="#social-proof"
+            onClick={(e) => scrollToSection(e, "social-proof")}
+            className="hover:text-foreground transition-colors duration-150 cursor-pointer"
+          >
+            Social Proof
+          </a>
+          <a
+            href="#problem"
+            onClick={(e) => scrollToSection(e, "problem")}
+            className="hover:text-foreground transition-colors duration-150 cursor-pointer"
+          >
+            Problem
+          </a>
+          <a
+            href="#solution"
+            onClick={(e) => scrollToSection(e, "solution")}
+            className="hover:text-foreground transition-colors duration-150 cursor-pointer"
+          >
+            Solution
+          </a>
           <a
             href="#how-it-works"
             onClick={(e) => scrollToSection(e, "how-it-works")}
             className="hover:text-foreground transition-colors duration-150 cursor-pointer"
           >
             How it Works
-          </a>
-          <a
-            href="#sources"
-            onClick={(e) => scrollToSection(e, "sources")}
-            className="hover:text-foreground transition-colors duration-150 cursor-pointer"
-          >
-            100+ Sources
-          </a>
-          <a
-            href="#preview"
-            onClick={(e) => scrollToSection(e, "preview")}
-            className="hover:text-foreground transition-colors duration-150 cursor-pointer"
-          >
-            Audit Preview
           </a>
           <a
             href="#faq"
@@ -125,25 +132,32 @@ export function Navbar() {
           >
             <nav className="flex flex-col gap-2 text-sm font-medium">
               <a
+                href="#social-proof"
+                onClick={(e) => scrollToSection(e, "social-proof")}
+                className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
+              >
+                Social Proof
+              </a>
+              <a
+                href="#problem"
+                onClick={(e) => scrollToSection(e, "problem")}
+                className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
+              >
+                Problem
+              </a>
+              <a
+                href="#solution"
+                onClick={(e) => scrollToSection(e, "solution")}
+                className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
+              >
+                Solution
+              </a>
+              <a
                 href="#how-it-works"
                 onClick={(e) => scrollToSection(e, "how-it-works")}
                 className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
               >
                 How it Works
-              </a>
-              <a
-                href="#sources"
-                onClick={(e) => scrollToSection(e, "sources")}
-                className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
-              >
-                100+ Sources
-              </a>
-              <a
-                href="#preview"
-                onClick={(e) => scrollToSection(e, "preview")}
-                className="px-3 py-2 rounded-lg hover:bg-surface-elevated text-foreground transition-colors"
-              >
-                Audit Preview
               </a>
               <a
                 href="#faq"

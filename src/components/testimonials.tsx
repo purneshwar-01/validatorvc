@@ -44,13 +44,13 @@ const TESTIMONIALS: Testimonial[] = [
 
 export function Testimonials() {
   return (
-    <section id="evidence" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-border/80">
+    <section id="social-proof" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 border-t border-border/80 scroll-mt-24">
       <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-mono text-muted-foreground shadow-xs">
           <ShieldCheck className="w-3.5 h-3.5 text-accent-success" />
           <span>Venture Evidence</span>
         </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground font-heading">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground font-display">
           Validated Before Capital Was Burned
         </h2>
         <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
@@ -71,7 +71,7 @@ export function Testimonials() {
                   <Quote className="w-4 h-4" />
                 </span>
                 <div className="text-right">
-                  <p className="text-2xl font-black font-mono text-foreground tracking-tight">
+                  <p className="text-2xl font-black font-mono text-foreground tracking-tight tabular-nums">
                     {item.highlightMetric}
                   </p>
                   <p className="text-[11px] font-mono text-muted-foreground uppercase">

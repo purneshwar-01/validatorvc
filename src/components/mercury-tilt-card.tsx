@@ -92,7 +92,7 @@ export function MercuryTiltCard() {
         <div className="p-2.5 rounded-xl border border-border/60 bg-surface-elevated/60">
           <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono mb-1">
             <ShieldAlert className="w-3 h-3 text-accent-danger" />
-            <span>Roast Severity</span>
+            <span>Risk Severity</span>
           </div>
           <p className="text-xs font-medium text-foreground">
             High CAC Risk ($180)
