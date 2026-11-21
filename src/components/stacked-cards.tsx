@@ -93,14 +93,21 @@ export function StackedCards() {
     <section id="how-it-works" className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 scroll-mt-24">
       {/* Section Header */}
       <div className="max-w-3xl mx-auto text-center space-y-4 mb-16 lg:mb-24">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border/80 bg-surface/80 backdrop-blur-md text-xs font-mono text-primary shadow-xs">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border/80 bg-surface/80 backdrop-blur-md text-xs font-sans font-medium text-primary shadow-xs">
           <Zap className="w-3.5 h-3.5" />
           <span>The 3-Step Validation Engine</span>
         </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-          How ValidatorVc Audits Ideas In 60 Seconds
-        </h2>
-        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h2 className="section-h2 font-display text-foreground">
+            How ValidatorVc Audits Ideas In 60 Seconds
+          </h2>
+        </motion.div>
+        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-sans">
           Scroll through our methodology to see how raw concept statements are stress-tested against empirical market databases and financial realities.
         </p>
       </div>
@@ -123,7 +130,7 @@ export function StackedCards() {
               className={`sticky rounded-3xl border border-border/80 bg-surface p-6 sm:p-10 lg:p-12 shadow-xl transition-[border-color,box-shadow] duration-200 ${card.borderAccent} overflow-hidden`}
             >
               {/* Background Step Watermark */}
-              <div className="absolute right-4 bottom-2 text-7xl sm:text-9xl font-mono font-black text-foreground/[0.03] select-none pointer-events-none">
+              <div className="absolute right-4 bottom-2 text-7xl sm:text-9xl font-mono tabular-nums font-black text-foreground/[0.03] select-none pointer-events-none">
                 {card.step}
               </div>
 
@@ -144,7 +151,7 @@ export function StackedCards() {
                     className="object-cover object-top"
                   />
                 </div>
-                <span className="text-[10px] sm:text-[11px] font-mono font-medium text-foreground whitespace-nowrap">
+                <span className="text-[10px] sm:text-[11px] font-sans font-medium text-foreground whitespace-nowrap">
                   {card.step === "01"
                     ? "Yashi • Stress-Testing Assumptions"
                     : card.step === "02"
@@ -157,24 +164,24 @@ export function StackedCards() {
                 {/* Left: Content */}
                 <div className="lg:col-span-7 flex flex-col items-start text-left space-y-5">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md border border-border bg-surface-elevated text-foreground">
-                      STEP {card.step}
+                    <span className="font-sans text-xs font-bold px-2.5 py-1 rounded-md border border-border bg-surface-elevated text-foreground">
+                      STEP <span className="font-mono tabular-nums">{card.step}</span>
                     </span>
-                    <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium px-2.5 py-0.5 rounded-full border ${card.badgeColor}`}>
+                    <span className={`inline-flex items-center gap-1.5 text-xs font-sans font-medium px-2.5 py-0.5 rounded-full border ${card.badgeColor}`}>
                       <Icon className="w-3 h-3" />
                       {card.tag}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-tight">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-tight font-display">
                     {card.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base font-medium text-primary">
+                  <p className="text-sm sm:text-base font-medium text-primary font-sans">
                     {card.subtitle}
                   </p>
 
-                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans">
                     {card.description}
                   </p>
 
@@ -193,7 +200,7 @@ export function StackedCards() {
                 <div className="lg:col-span-5 w-full">
                   <div className="rounded-2xl border border-border bg-surface-elevated/70 p-5 sm:p-6 shadow-md backdrop-blur-sm space-y-4">
                     <div className="flex items-center justify-between pb-3 border-b border-border/60">
-                      <span className="text-xs font-mono font-semibold text-foreground">
+                      <span className="text-xs font-sans font-semibold text-foreground">
                         {card.preview.title}
                       </span>
                       <span className="flex h-2 w-2 relative">
@@ -216,7 +223,7 @@ export function StackedCards() {
                                 : "border-accent-success/30 bg-accent-success/5 text-foreground"
                             }`}
                           >
-                            <div className="flex items-center gap-1.5 font-semibold font-mono mb-1">
+                            <div className="flex items-center gap-1.5 font-semibold font-sans mb-1">
                               {finding.type === "danger" ? (
                                 <AlertTriangle className="w-3.5 h-3.5 text-accent-danger" />
                               ) : finding.type === "warning" ? (
@@ -226,7 +233,7 @@ export function StackedCards() {
                               )}
                               <span>{finding.label}</span>
                             </div>
-                            <p className="text-muted-foreground leading-relaxed">
+                            <p className="text-muted-foreground leading-relaxed font-sans">
                               {finding.text}
                             </p>
                           </div>
@@ -244,11 +251,11 @@ export function StackedCards() {
                           >
                             <div className="flex items-center gap-2">
                               <span className="w-1.5 h-1.5 rounded-full bg-accent-success" />
-                              <span className="text-xs font-mono font-medium text-foreground">
+                              <span className="text-xs font-sans font-medium text-foreground">
                                 {stream.name}
                               </span>
                             </div>
-                            <span className="text-[11px] font-mono text-muted-foreground truncate max-w-[180px]">
+                            <span className="text-[11px] font-sans text-muted-foreground truncate max-w-[180px]">
                               {stream.status}
                             </span>
                           </div>
@@ -261,14 +268,14 @@ export function StackedCards() {
                       <div className="space-y-4 text-left">
                         <div className="flex items-center justify-between p-3.5 rounded-xl border border-accent-success/30 bg-accent-success/5">
                           <div>
-                            <span className="text-[10px] font-mono uppercase text-muted-foreground">
+                            <span className="text-[10px] font-sans font-medium uppercase text-muted-foreground">
                               Overall Viability
                             </span>
-                            <div className="text-2xl font-bold font-mono text-foreground">
+                            <div className="text-2xl font-bold font-mono tabular-nums text-foreground">
                               {card.preview.score} / 100
                             </div>
                           </div>
-                          <span className="inline-flex items-center gap-1 text-xs font-mono font-medium text-accent-success bg-accent-success/10 px-2 py-1 rounded-md">
+                          <span className="inline-flex items-center gap-1 text-xs font-sans font-medium text-accent-success bg-accent-success/10 px-2 py-1 rounded-md">
                             <ShieldCheck className="w-3.5 h-3.5" />
                             {card.preview.verdict}
                           </span>
@@ -277,9 +284,9 @@ export function StackedCards() {
                         <div className="space-y-2">
                           {card.preview.metrics.map((metric, mIdx) => (
                             <div key={mIdx} className="space-y-1">
-                              <div className="flex justify-between text-xs font-mono">
+                              <div className="flex justify-between text-xs font-sans">
                                 <span className="text-muted-foreground">{metric.name}</span>
-                                <span className="text-foreground font-semibold">{metric.score}%</span>
+                                <span className="text-foreground font-semibold font-mono tabular-nums">{metric.score}%</span>
                               </div>
                               <div className="w-full h-1.5 rounded-full bg-border overflow-hidden">
                                 <div

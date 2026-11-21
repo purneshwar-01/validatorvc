@@ -128,10 +128,10 @@ export function YashiSidekickPill() {
             </div>
 
             <div className="flex flex-col items-start text-left">
-              <span className="text-xs font-semibold text-foreground leading-none group-hover:text-primary transition-colors">
+              <span className="text-xs font-semibold text-foreground leading-none group-hover:text-primary transition-colors font-sans">
                 Yashi
               </span>
-              <span className="text-[10px] font-mono text-muted-foreground leading-tight">
+              <span className="text-[10px] font-sans font-medium text-muted-foreground leading-tight">
                 AI Partner
               </span>
             </div>

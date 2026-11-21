@@ -50,11 +50,11 @@ export function MercuryTiltCard() {
       <div className="flex items-center justify-between pb-3 border-b border-border/60">
         <div className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-accent-success" />
-          <span className="text-[11px] font-mono font-medium text-foreground">
+          <span className="text-[11px] font-sans font-medium text-foreground">
             Startup Kundali™ Audit
           </span>
         </div>
-        <span className="text-[10px] font-mono text-muted-foreground px-2 py-0.5 rounded-full bg-surface-elevated">
+        <span className="text-[10px] font-sans font-medium text-muted-foreground px-2 py-0.5 rounded-full bg-surface-elevated">
           Live Mockup
         </span>
       </div>
@@ -62,15 +62,15 @@ export function MercuryTiltCard() {
       {/* Main Score & Metrics */}
       <div className="py-3 flex items-center justify-between">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+          <span className="text-[10px] font-sans font-medium uppercase tracking-wider text-muted-foreground">
             Venture Viability Score
           </span>
           <div className="flex items-baseline gap-1.5 mt-0.5">
-            <span className="text-3xl font-bold font-mono text-foreground">
+            <span className="text-3xl font-bold font-mono tabular-nums text-foreground">
               84
             </span>
-            <span className="text-xs font-mono text-muted-foreground">/100</span>
-            <span className="ml-2 inline-flex items-center gap-0.5 text-[11px] font-mono text-accent-success font-medium bg-accent-success/10 px-1.5 py-0.5 rounded">
+            <span className="text-xs font-mono tabular-nums text-muted-foreground">/100</span>
+            <span className="ml-2 inline-flex items-center gap-0.5 text-[11px] font-sans font-medium text-accent-success bg-accent-success/10 px-1.5 py-0.5 rounded">
               <TrendingUp className="w-3 h-3" /> High Potential
             </span>
           </div>
@@ -80,49 +80,49 @@ export function MercuryTiltCard() {
       {/* Telemetry Breakdown Grid */}
       <div className="grid grid-cols-2 gap-2 pt-1 text-left">
         <div className="p-2.5 rounded-xl border border-border/60 bg-surface-elevated/60">
-          <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono mb-1">
+          <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-sans font-medium mb-1">
             <Target className="w-3 h-3 text-primary" />
             <span>Competitor Density</span>
           </div>
-          <p className="text-xs font-medium text-foreground">
-            7 Found (2 Stealth YC)
+          <p className="text-xs font-medium text-foreground font-sans">
+            <span className="font-mono tabular-nums">7</span> Found (<span className="font-mono tabular-nums">2</span> Stealth YC)
           </p>
         </div>
 
         <div className="p-2.5 rounded-xl border border-border/60 bg-surface-elevated/60">
-          <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono mb-1">
+          <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-sans font-medium mb-1">
             <ShieldAlert className="w-3 h-3 text-accent-danger" />
             <span>Risk Severity</span>
           </div>
-          <p className="text-xs font-medium text-foreground">
-            High CAC Risk ($180)
+          <p className="text-xs font-medium text-foreground font-sans">
+            High CAC Risk (<span className="font-mono tabular-nums">$180</span>)
           </p>
         </div>
 
         <div className="p-2.5 rounded-xl border border-border/60 bg-surface-elevated/60">
-          <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono mb-1">
+          <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-sans font-medium mb-1">
             <Users className="w-3 h-3 text-accent-warning" />
             <span>Customer Intent</span>
           </div>
-          <p className="text-xs font-medium text-foreground">
-            42 Reddit Pain Signals
+          <p className="text-xs font-medium text-foreground font-sans">
+            <span className="font-mono tabular-nums">42</span> Reddit Pain Signals
           </p>
         </div>
 
         <div className="p-2.5 rounded-xl border border-border/60 bg-surface-elevated/60">
-          <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono mb-1">
+          <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-sans font-medium mb-1">
             <TrendingUp className="w-3 h-3 text-accent-success" />
             <span>Rec. Pricing Tier</span>
           </div>
-          <p className="text-xs font-medium text-foreground">
-            $29/mo Self-Serve B2B
+          <p className="text-xs font-medium text-foreground font-sans">
+            <span className="font-mono tabular-nums">$29</span>/mo Self-Serve B2B
           </p>
         </div>
       </div>
 
-      <div className="mt-3 pt-2 border-t border-border/60 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
-        <span>Verified via 100+ Live APIs</span>
-        <span className="flex items-center gap-0.5 text-primary font-medium hover:underline cursor-pointer">
+      <div className="mt-3 pt-2 border-t border-border/60 flex items-center justify-between text-[11px] font-sans text-muted-foreground">
+        <span>Verified via <span className="font-mono tabular-nums">100+</span> Live APIs</span>
+        <span className="flex items-center gap-0.5 text-primary font-medium hover:underline cursor-pointer font-sans">
           Inspect Full Report <ArrowUpRight className="w-3 h-3" />
         </span>
       </div>

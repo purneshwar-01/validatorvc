@@ -126,7 +126,7 @@ export function Preloader() {
         <button
           type="button"
           onClick={handleDismiss}
-          className="absolute bottom-6 right-6 z-10 px-3.5 py-1.5 rounded-full border border-zinc-200/80 bg-white/80 dark:border-zinc-800/80 dark:bg-zinc-900/80 text-xs font-mono text-zinc-600 dark:text-zinc-400 hover:text-foreground backdrop-blur-md shadow-xs transition-[transform,color,background-color,border-color] duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[1.03] active:scale-[0.97] cursor-pointer"
+          className="absolute bottom-6 right-6 z-10 px-3.5 py-1.5 rounded-full border border-zinc-200/80 bg-white/80 dark:border-zinc-800/80 dark:bg-zinc-900/80 text-xs font-sans font-medium text-zinc-600 dark:text-zinc-400 hover:text-foreground backdrop-blur-md shadow-xs transition-[transform,color,background-color,border-color] duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[1.03] active:scale-[0.97] cursor-pointer"
           aria-label="Skip introduction video"
         >
           Skip Intro <span className="opacity-60 text-[10px] ml-1">[Esc]</span>

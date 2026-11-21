@@ -75,9 +75,9 @@ flowchart TD
   - `typescript`: `^5.6.0` (Strict mode enabled, `noImplicitAny: true`, `strictNullChecks: true`).
   - `tailwindcss`: `^4.0.0` (CSS-first `@theme` syntax, eliminating legacy JS config).
   - `next/font/google`:
-    - `Bricolage_Grotesque` (variable: `--font-bricolage`, display & headlines, bold 700/800, tight tracking).
-    - `Plus_Jakarta_Sans` (variable: `--font-jakarta`, body copy, 400/500/600, optimal legibility).
-    - `JetBrains_Mono` (variable: `--font-mono`, telemetry, scores, code, tabular numerals `font-variant-numeric: tabular-nums`).
+    - `Bricolage_Grotesque` (variable: `--font-display`, display & headlines, bold 700/800, tight tracking `-0.035em`, fluid clamp sizing).
+    - `DM_Sans` (variable: `--font-sans`, Swiss Neo-Grotesque body, UI pills, labels, buttons, cards, 400/500/600/700).
+    - `JetBrains_Mono` (variable: `--font-mono`, restricted strictly to numeric figures, scores, percentages, currency, tabular numerals `font-variant-numeric: tabular-nums`).
   - `@radix-ui/*`: Accessible unstyled primitives for Dialog, Accordion, Dropdown, Tooltip.
   - `lucide-react`: Lightweight SVG icons.
 - **Component Registry & Kokonut UI:**
@@ -91,6 +91,9 @@ flowchart TD
   - `ScrollTrigger`: Scroll-linked frame scrubbing, pinning, and timeline interpolation.
   - `framer-motion`: `^14.14.0` (UI micro-interactions, spring physics, modal dialog enter/exit, and section corner edge-peeks).
   - Workspace Skill: `scroll-world` (`.agents/skills/scroll-world/SKILL.md`) for 41-frame sequence scrubbing, seek-smoothing via `requestAnimationFrame`, progressive asset caching, and viewport pacing.
+  - **Kinetic Typography Reveals (`emilkowalski/skills`):**
+    - Hero Arrival Reveal: Masked line/word reveal (`y: 100% -> 0%`, `opacity: 0 -> 1`, `cubic-bezier(0.16, 1, 0.3, 1)`) triggered after preloader completes or on mount.
+    - Section H2 Viewport Reveals: GPU-only `whileInView` masked slide-up reveals (`viewport={{ once: true, amount: 0.3 }}`), respecting `prefers-reduced-motion`.
 
 ---
 

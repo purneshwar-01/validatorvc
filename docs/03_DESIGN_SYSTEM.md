@@ -56,24 +56,46 @@ flowchart LR
 
 ## 2. Typography Pairing & Hierarchy
 
-ValidatorVc pairs **Bricolage Grotesque** (expressive, bold geometric grotesk display headlines with tight tracking) with **Plus Jakarta Sans** (clean, open neo-grotesque for long-form readability) and **JetBrains Mono** (`tabular-nums` for developer-grade telemetry and quantitative scores), adhering to `better-typography` and `hallmark` standards.
+ValidatorVc establishes a strict, non-negotiable **3-Role Typography Hierarchy** engineered for editorial venture authority, inspired by Swiss Neo-Grotesque design (Neue Haas, PP Neue Montreal) and high-craft studio aesthetics, adhering to `better-typography`, `hallmark`, and `emilkowalski/skills`.
 
-### 2.1 Font Stack
-- **Display & Headlines (`--font-display`):** `Bricolage Grotesque`, system-ui, sans-serif.
-- **Body & Interface (`--font-sans`):** `Plus Jakarta Sans`, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif.
-- **Monospace & Telemetry (`--font-mono`):** `JetBrains Mono`, ui-monospace, SFMono-Regular, Menlo, monospace (`font-variant-numeric: tabular-nums`).
+### 2.1 The Strict 3-Role Font Hierarchy
+1. **Display & Headlines (`font-display`) — `Bricolage Grotesque`:**
+   - **Role:** Reserved exclusively for prominent editorial titles: Hero H1, Section H2, and major feature headers.
+   - **Characteristics:** Expressive geometric grotesk with deliberate character, bold weights `700` and `800`, tight tracking `-0.035em`, and unitless line-heights `1.08`–`1.15`.
+   - **Fluid Clamp Sizing:**
+     - Hero H1: `clamp(2.5rem, 4.6vw, 4.25rem)` (40px to 68px).
+     - Section H2: `clamp(2rem, 3.5vw, 3.1rem)` (32px to 49.6px).
+2. **UI, Body & Labels (`font-sans`) — `DM Sans` / `Plus Jakarta Sans`:**
+   - **Role:** The foundational interface voice used for ALL paragraphs, descriptions, buttons, input fields, navigation links, UI pills, tag badges, card titles, and marquee brand names.
+   - **Characteristics:** Clean Swiss Neo-Grotesque legibility, weights `400` (regular), `500` (medium), and `600` (semibold), relaxed unitless line-height `1.5`–`1.6`, and untracked (`tracking-normal`) at standard reading sizes.
+   - **Absolute Rule:** All UI pills (`100+ Live Databases`, `Venture Viability Audit`, `Zero Hallucinations`), section chips, and VC partner names in the marquee MUST use `font-sans font-medium`—NEVER monospace.
+3. **Numeric Only (`font-mono`) — `JetBrains Mono` (`tabular-nums`):**
+   - **Role:** Restricted STRICTLY and SOLELY to quantitative figures, numeric scores, percentages, currency, timestamps, and step numerals (`84/100`, `78%`, `$140,000`, `01`, `02`, `03`).
+   - **Characteristics:** Strict `font-variant-numeric: tabular-nums` ensuring fixed digit widths without horizontal shifting or baseline flutter.
+   - **Prohibition:** Monospace is banned from text badges, category labels, button copy, and ecosystem brand names.
 
-### 2.2 Typographic Scale
+### 2.2 Kinetic Typography Reveals & Motion Craft
+Adhering to `emilkowalski/skills` (`animate`, `animation-performance`, `review-animations`):
+- **Hero Arrival Masked Reveal:**
+  - Hero H1, subheadline, and CTA cluster utilize an overflow-hidden masked arrival animation (`y: 100% -> 0%`, `opacity: 0 -> 1`, cubic-bezier `(0.16, 1, 0.3, 1)`).
+  - Synchronized with preloader lifecycle: fires upon `preloaderComplete` event (or immediately on mount if preloader was already completed in the session).
+  - Pure GPU-accelerated transforms (`transform` & `opacity`); zero layout shifts (CLS = 0.000).
+- **Section H2 Viewport Reveals:**
+  - All section H2 headlines trigger a masked slide-up reveal upon entering the viewport: `whileInView={{ y: 0, opacity: 1 }} initial={{ y: "100%", opacity: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}`.
+  - Automatically bypassed when `prefers-reduced-motion: reduce` is detected.
 
-| Level | Size (Desktop / Mobile) | Weight | Line Height | Tracking | Usage |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Hero Display (H1)** | `64px` / `38px` | Bold (`800`) | `1.08` | `-0.03em` | Primary hero claim, bold and punchy |
-| **Section Header (H2)** | `40px` / `30px` | Bold (`700`) | `1.15` | `-0.025em` | Major section titles |
-| **Subheader (H3)** | `24px` / `20px` | SemiBold (`600`) | `1.25` | `-0.015em` | Bento card titles, feature heads |
-| **Body Large** | `18px` / `16px` | Medium (`500`) | `1.55` | `0` | Hero intro paragraph, lead text |
-| **Body Default** | `15px` / `14px` | Regular (`400`) | `1.5` | `0` | General content, descriptions |
-| **Monospace Chip** | `13px` / `12px` | Medium (`500`) | `1.4` | `0` | Idea sandbox, scraping lanes, code tags (`tabular-nums`) |
-| **Micro Caption** | `12px` / `11px` | Regular (`400`) | `1.4` | `0` | Footnotes, legal text, timestamp |
+### 2.3 Typographic Scale
+
+| Level | Size (Desktop / Mobile) | Weight | Line Height | Tracking | Face Role | Usage |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Hero Display (H1)** | `clamp(2.5rem, 4.6vw, 4.25rem)` | Bold (`800`) | `1.08` | `-0.035em` | `font-display` | Primary hero claim, bold and punchy |
+| **Section Header (H2)** | `clamp(2rem, 3.5vw, 3.1rem)` | Bold (`700`) | `1.15` | `-0.035em` | `font-display` | Major section titles, masked reveal |
+| **Subheader (H3)** | `22px` / `18px` | SemiBold (`600`) | `1.25` | `-0.015em` | `font-sans` | Bento card titles, feature heads |
+| **Body Large** | `18px` / `16px` | Medium (`500`) | `1.55` | `0` | `font-sans` | Hero intro paragraph, lead text |
+| **Body Default** | `15px` / `14px` | Regular (`400`) | `1.5` | `0` | `font-sans` | General content, descriptions |
+| **UI Pill / Badge** | `12px` / `11px` | Medium (`500`) | `1.4` | `0` | `font-sans` | Badges, tags, categories, marquee names |
+| **Numeric Telemetry** | `13px` / `12px` | Medium (`500`) | `1.4` | `0` | `font-mono tabular-nums` | Metric numbers, scores, percentages only |
+| **Micro Caption** | `12px` / `11px` | Regular (`400`) | `1.4` | `0` | `font-sans` | Footnotes, legal text, timestamp |
 
 ---
 

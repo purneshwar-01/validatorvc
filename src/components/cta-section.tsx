@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { motion } from "framer-motion";
 import { ArrowRight, Check, Sparkles, ShieldCheck, Database, Zap } from "lucide-react";
 
 export function CtaSection() {
@@ -32,16 +33,23 @@ export function CtaSection() {
         />
 
         <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-xs font-mono text-primary shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-xs font-sans font-medium text-primary shadow-xs">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Phase 1 Private Beta</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground font-display leading-[1.12]">
-            Don&apos;t Waste 6 Months on the Wrong Idea. Validate in 60 Seconds.
-          </h2>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <h2 className="section-h2 font-display text-foreground leading-[1.12]">
+              Don&apos;t Waste 6 Months on the Wrong Idea. Validate in 60 Seconds.
+            </h2>
+          </motion.div>
 
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto font-sans">
             Stop building in the dark. Stress-test your venture thesis against 100+ live databases before writing code.
           </p>
 
@@ -63,13 +71,13 @@ export function CtaSection() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter founder email..."
                   required
-                  className="w-full bg-transparent px-4 py-2.5 text-sm text-foreground placeholder:text-zinc-500 dark:placeholder:text-zinc-400 outline-hidden"
+                  className="w-full bg-transparent px-4 py-2.5 text-sm text-foreground placeholder:text-zinc-500 dark:placeholder:text-zinc-400 outline-hidden font-sans"
                   aria-label="Founder email address for final waitlist"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full sm:w-auto shrink-0 bg-primary hover:bg-primary-hover text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98] shadow-xs hover:shadow-primary/25 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full sm:w-auto shrink-0 bg-primary hover:bg-primary-hover text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98] shadow-xs hover:shadow-primary/25 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 font-sans"
                 >
                   <span>{loading ? "Joining..." : "Get Early Access"}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -79,14 +87,14 @@ export function CtaSection() {
           </div>
 
           {/* Trust Guarantees */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-4 text-xs font-mono text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-4 text-xs font-sans font-medium text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-accent-success" />
-              100% Private &amp; Confidential
+              <span><span className="font-mono tabular-nums">100%</span> Private &amp; Confidential</span>
             </span>
             <span className="flex items-center gap-1.5">
               <Database className="w-3.5 h-3.5 text-primary" />
-              100+ Live Databases
+              <span><span className="font-mono tabular-nums">100+</span> Live Databases</span>
             </span>
             <span className="flex items-center gap-1.5">
               <Zap className="w-3.5 h-3.5 text-accent-warning" />

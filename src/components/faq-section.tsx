@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { motion } from "framer-motion";
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDown, HelpCircle, ShieldCheck } from "lucide-react";
 
@@ -53,14 +54,21 @@ export function FaqSection() {
   return (
     <section id="faq" className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-border/80 scroll-mt-24">
       <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-mono text-muted-foreground shadow-xs">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-sans font-medium text-muted-foreground shadow-xs">
           <HelpCircle className="w-3.5 h-3.5 text-primary" />
           <span>Frequently Asked Questions</span>
         </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground font-display">
-          Everything You Need To Know
-        </h2>
-        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h2 className="section-h2 font-display text-foreground">
+            Everything You Need To Know
+          </h2>
+        </motion.div>
+        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto font-sans">
           Clear answers on our empirical research methodologies, data confidentiality, and viability scoring.
         </p>
       </div>

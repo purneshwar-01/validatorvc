@@ -41,7 +41,7 @@ function YashiScoreReaction({ score }: { score: number }) {
 
   return (
     <div
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-mono transition-colors duration-200 ${mood.border}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-sans font-medium transition-colors duration-200 ${mood.border}`}
     >
       <div className="relative w-4 h-4 rounded-full overflow-hidden border border-current shrink-0">
         <Image
@@ -185,14 +185,21 @@ export function ValidationSandbox() {
   return (
     <section id="sandbox" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-border/80">
       <div className="max-w-3xl mx-auto text-center space-y-4 mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-mono text-muted-foreground shadow-xs">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-sans font-medium text-muted-foreground shadow-xs">
           <Sparkles className="w-3.5 h-3.5 text-accent-warning" />
           <span>Interactive Validation Sandbox</span>
         </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground font-display">
-          Simulate Your Venture Thesis
-        </h2>
-        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h2 className="section-h2 font-display text-foreground">
+            Simulate Your Venture Thesis
+          </h2>
+        </motion.div>
+        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto font-sans">
           Test market viability against 100+ live databases in seconds. Zero hallucinated cheerleading.
         </p>
 
@@ -201,7 +208,7 @@ export function ValidationSandbox() {
           <button
             type="button"
             onClick={() => setActiveTab("presets")}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-sans font-medium transition-all ${
               activeTab === "presets"
                 ? "bg-foreground text-background shadow-xs font-semibold"
                 : "text-muted-foreground hover:text-foreground"
@@ -213,7 +220,7 @@ export function ValidationSandbox() {
           <button
             type="button"
             onClick={() => setActiveTab("sliders")}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-sans font-medium transition-all ${
               activeTab === "sliders"
                 ? "bg-foreground text-background shadow-xs font-semibold"
                 : "text-muted-foreground hover:text-foreground"
@@ -247,11 +254,11 @@ export function ValidationSandbox() {
                     value={customQuery}
                     onChange={(e) => setCustomQuery(e.target.value)}
                     placeholder="Type any startup thesis (e.g. AI bookkeeping for plumbing contractors)..."
-                    className="w-full bg-transparent px-2 py-2 text-sm sm:text-base text-foreground placeholder:text-muted-foreground/60 focus:outline-hidden"
+                    className="w-full bg-transparent px-2 py-2 text-sm sm:text-base text-foreground placeholder:text-muted-foreground/60 focus:outline-hidden font-sans"
                   />
                   <button
                     type="submit"
-                    className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-medium text-xs sm:text-sm hover:opacity-90 active:scale-95 transition-[opacity,transform,background-color] duration-150 cursor-pointer"
+                    className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-sans font-medium text-xs sm:text-sm hover:opacity-90 active:scale-95 transition-[opacity,transform,background-color] duration-150 cursor-pointer"
                   >
                     <span>Simulate</span>
                     <ArrowRight className="w-4 h-4" />
@@ -261,7 +268,7 @@ export function ValidationSandbox() {
 
               {/* Clickable Preset Pills */}
               <div className="flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto">
-                <span className="text-xs font-mono text-muted-foreground mr-1">Presets:</span>
+                <span className="text-xs font-sans font-medium text-muted-foreground mr-1">Presets:</span>
                 {PRESETS.map((p) => {
                   const isSelected = selectedPreset.id === p.id;
                   return (
@@ -269,7 +276,7 @@ export function ValidationSandbox() {
                       key={p.id}
                       type="button"
                       onClick={() => handleSelectPreset(p)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition-[background-color,border-color,color,box-shadow] duration-150 cursor-pointer border ${
+                      className={`px-3 py-1.5 rounded-full text-xs font-sans font-medium transition-[background-color,border-color,color,box-shadow] duration-150 cursor-pointer border ${
                         isSelected
                           ? "border-primary bg-primary/10 text-primary font-semibold shadow-xs"
                           : "border-border/70 bg-surface/80 text-muted-foreground hover:border-foreground/30 hover:text-foreground"
@@ -294,7 +301,7 @@ export function ValidationSandbox() {
                       className="py-16 flex flex-col items-center justify-center space-y-4"
                     >
                       <div className="w-10 h-10 border-3 border-primary/20 border-t-primary rounded-full animate-spin" />
-                      <p className="text-sm font-mono text-muted-foreground animate-pulse">
+                      <p className="text-sm font-sans text-muted-foreground animate-pulse">
                         Interrogating SEC EDGAR, Reddit r/SaaS, and Product Hunt databases...
                       </p>
                     </motion.div>
@@ -311,10 +318,10 @@ export function ValidationSandbox() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-6">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-mono uppercase tracking-wider font-semibold text-primary">
+                          <span className="text-xs font-sans uppercase tracking-wider font-semibold text-primary">
                             Thesis Audit
                           </span>
-                          <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium font-mono ${
+                          <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-sans font-medium ${
                             selectedPreset.verdict === "success" 
                               ? "bg-accent-success/10 text-accent-success border border-accent-success/20"
                               : selectedPreset.verdict === "warning"
@@ -325,7 +332,7 @@ export function ValidationSandbox() {
                             {selectedPreset.verdictText}
                           </span>
                         </div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+                        <h3 className="text-xl sm:text-2xl font-bold text-foreground font-display">
                           &ldquo;{selectedPreset.query}&rdquo;
                         </h3>
                       </div>
@@ -333,9 +340,9 @@ export function ValidationSandbox() {
                       {/* Score Badge + Dynamic Yashi Reaction */}
                       <div className="shrink-0 flex items-start sm:items-end flex-col gap-2">
                         <div className="flex items-center sm:flex-col sm:items-end gap-3 sm:gap-0">
-                          <span className="text-xs font-mono text-muted-foreground">Viability Score</span>
+                          <span className="text-xs font-sans font-medium text-muted-foreground">Viability Score</span>
                           <div className="flex items-baseline gap-1">
-                            <span className={`text-4xl font-extrabold font-mono tracking-tight ${
+                            <span className={`text-4xl font-extrabold font-mono tabular-nums tracking-tight ${
                               selectedPreset.score >= 75 
                                 ? "text-accent-success"
                                 : selectedPreset.score >= 50
@@ -344,7 +351,7 @@ export function ValidationSandbox() {
                             }`}>
                               {selectedPreset.score}
                             </span>
-                            <span className="text-sm font-mono text-muted-foreground">/100</span>
+                            <span className="text-sm font-mono tabular-nums text-muted-foreground">/100</span>
                           </div>
                         </div>
                         <YashiScoreReaction score={selectedPreset.score} />
@@ -354,29 +361,29 @@ export function ValidationSandbox() {
                     {/* Breakdown Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div className="p-4 rounded-2xl border border-border/60 bg-background/50 space-y-1.5">
-                        <span className="text-xs font-mono text-muted-foreground flex items-center gap-1.5">
+                        <span className="text-xs font-sans font-medium text-muted-foreground flex items-center gap-1.5">
                           <TrendingUp className="w-3.5 h-3.5 text-primary" />
                           Validated TAM
                         </span>
-                        <p className="text-lg font-bold font-mono text-foreground">{selectedPreset.tam}</p>
+                        <p className="text-lg font-bold font-mono tabular-nums text-foreground">{selectedPreset.tam}</p>
                       </div>
 
                       <div className="p-4 rounded-2xl border border-border/60 bg-background/50 space-y-1.5">
-                        <span className="text-xs font-mono text-muted-foreground flex items-center gap-1.5">
+                        <span className="text-xs font-sans font-medium text-muted-foreground flex items-center gap-1.5">
                           <ShieldAlert className="w-3.5 h-3.5 text-accent-warning" />
                           CAC / Channel Risk
                         </span>
-                        <p className="text-sm font-medium text-foreground">{selectedPreset.cacRisk}</p>
+                        <p className="text-sm font-medium text-foreground font-sans">{selectedPreset.cacRisk}</p>
                       </div>
 
                       <div className="p-4 rounded-2xl border border-border/60 bg-background/50 space-y-1.5">
-                        <span className="text-xs font-mono text-muted-foreground flex items-center gap-1.5">
+                        <span className="text-xs font-sans font-medium text-muted-foreground flex items-center gap-1.5">
                           <Layers className="w-3.5 h-3.5 text-primary" />
                           Existing Incumbents
                         </span>
                         <div className="flex flex-wrap gap-1">
                           {selectedPreset.incumbents.map((inc, i) => (
-                            <span key={i} className="text-xs px-2 py-0.5 rounded-md bg-muted text-muted-foreground font-mono">
+                            <span key={i} className="text-xs px-2 py-0.5 rounded-md bg-muted text-muted-foreground font-sans font-medium">
                               {inc}
                             </span>
                           ))}
@@ -388,11 +395,11 @@ export function ValidationSandbox() {
                     <div className="p-4 sm:p-5 rounded-2xl border border-primary/20 bg-primary/5 space-y-2">
                       <div className="flex items-center gap-2">
                         <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                        <span className="text-xs font-semibold text-primary font-mono tracking-wide uppercase">
+                        <span className="text-xs font-semibold text-primary font-sans tracking-wide uppercase">
                           Yashi&apos;s Venture Audit
                         </span>
                       </div>
-                      <p className="text-sm text-foreground/90 leading-relaxed italic">
+                      <p className="text-sm text-foreground/90 leading-relaxed italic font-sans">
                         &ldquo;{selectedPreset.yashiAnalysis}&rdquo;
                       </p>
                     </div>
@@ -416,10 +423,10 @@ export function ValidationSandbox() {
                   {/* Slider 1: TAM */}
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                      <label className="text-sm font-semibold text-foreground">
+                      <label className="text-sm font-semibold text-foreground font-sans">
                         Total Addressable Market (TAM)
                       </label>
-                      <span className="text-sm font-mono font-bold text-primary">
+                      <span className="text-sm font-mono tabular-nums font-bold text-primary">
                         {tamValues[tamIndex]}
                       </span>
                     </div>
@@ -431,7 +438,7 @@ export function ValidationSandbox() {
                       onChange={(e) => setTamIndex(Number(e.target.value))}
                       className="w-full accent-primary h-2 bg-muted rounded-lg cursor-pointer"
                     />
-                    <div className="flex justify-between text-[11px] font-mono text-muted-foreground">
+                    <div className="flex justify-between text-[11px] font-mono tabular-nums text-muted-foreground">
                       <span>$100M</span>
                       <span>$45B+</span>
                     </div>
@@ -440,10 +447,10 @@ export function ValidationSandbox() {
                   {/* Slider 2: Competitor Density */}
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                      <label className="text-sm font-semibold text-foreground">
+                      <label className="text-sm font-semibold text-foreground font-sans">
                         Incumbent Density
                       </label>
-                      <span className="text-sm font-mono font-bold text-foreground">
+                      <span className="text-sm font-sans font-bold text-foreground">
                         {densityValues[densityIndex]}
                       </span>
                     </div>
@@ -455,7 +462,7 @@ export function ValidationSandbox() {
                       onChange={(e) => setDensityIndex(Number(e.target.value))}
                       className="w-full accent-primary h-2 bg-muted rounded-lg cursor-pointer"
                     />
-                    <div className="flex justify-between text-[11px] font-mono text-muted-foreground">
+                    <div className="flex justify-between text-[11px] font-sans text-muted-foreground">
                       <span>Low</span>
                       <span>Red Ocean</span>
                     </div>
@@ -464,10 +471,10 @@ export function ValidationSandbox() {
                   {/* Slider 3: Target Monthly ARPU */}
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                      <label className="text-sm font-semibold text-foreground">
+                      <label className="text-sm font-semibold text-foreground font-sans">
                         Expected Pricing Model
                       </label>
-                      <span className="text-sm font-mono font-bold text-primary">
+                      <span className="text-sm font-sans font-bold text-primary">
                         {pricingValues[pricingIndex]}
                       </span>
                     </div>
@@ -479,7 +486,7 @@ export function ValidationSandbox() {
                       onChange={(e) => setPricingIndex(Number(e.target.value))}
                       className="w-full accent-primary h-2 bg-muted rounded-lg cursor-pointer"
                     />
-                    <div className="flex justify-between text-[11px] font-mono text-muted-foreground">
+                    <div className="flex justify-between text-[11px] font-mono tabular-nums text-muted-foreground">
                       <span>$19/mo</span>
                       <span>$1,200/mo+</span>
                     </div>
@@ -489,12 +496,12 @@ export function ValidationSandbox() {
                 {/* Live Calculated Gauge Column */}
                 <div className="p-6 rounded-2xl border border-border/80 bg-background/60 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
-                    <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                    <span className="text-xs font-sans font-medium uppercase tracking-wider text-muted-foreground">
                       Live Viability Projection
                     </span>
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <div className="flex items-baseline gap-2">
-                        <span className={`text-5xl font-black font-mono tracking-tight ${
+                        <span className={`text-5xl font-black font-mono tabular-nums tracking-tight ${
                           calculatedScore >= 75
                             ? "text-accent-success"
                             : calculatedScore >= 50
@@ -503,11 +510,11 @@ export function ValidationSandbox() {
                         }`}>
                           {calculatedScore}
                         </span>
-                        <span className="text-sm font-mono text-muted-foreground">/100</span>
+                        <span className="text-sm font-mono tabular-nums text-muted-foreground">/100</span>
                       </div>
                       <YashiScoreReaction score={calculatedScore} />
                     </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
+                    <p className="text-xs text-muted-foreground leading-relaxed font-sans">
                       {calculatedScore >= 75
                         ? "Favorable market dynamics. Strong pricing leverage outweighs competitive resistance."
                         : calculatedScore >= 50
@@ -518,8 +525,8 @@ export function ValidationSandbox() {
 
                   <div className="pt-4 border-t border-border/60">
                     <a
-                      href="#preorder"
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-foreground text-background font-semibold text-xs hover:opacity-90 active:scale-[0.98] transition-[opacity,transform,background-color] duration-150 cursor-pointer"
+                      href="#hero-waitlist"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-foreground text-background font-semibold text-xs hover:opacity-90 active:scale-[0.98] transition-[opacity,transform,background-color] duration-150 cursor-pointer font-sans"
                     >
                       <span>Audit Full Business Model</span>
                       <ArrowRight className="w-3.5 h-3.5" />

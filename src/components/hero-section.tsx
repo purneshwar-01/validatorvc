@@ -3,6 +3,7 @@
 import * as React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
 import { ArrowRight, Check, Database, ShieldAlert, Cpu, Sparkles } from "lucide-react";
 import { YashiScrollCanvas, YashiScrollCanvasHandle } from "./yashi-scroll-canvas";
 import { MercuryTiltCard } from "./mercury-tilt-card";
@@ -15,6 +16,7 @@ if (typeof window !== "undefined") {
 export function HeroSection() {
   const [email, setEmail] = React.useState("");
   const [submitted, setSubmitted] = React.useState(false);
+  const [readyToAnimate, setReadyToAnimate] = React.useState(false);
 
   const heroRef = React.useRef<HTMLDivElement | null>(null);
   const leftCopyRef = React.useRef<HTMLDivElement | null>(null);
@@ -22,6 +24,37 @@ export function HeroSection() {
   const portal16x9Ref = React.useRef<HTMLDivElement | null>(null);
   const inLaptopPreviewRef = React.useRef<HTMLDivElement | null>(null);
   const yashiRef = React.useRef<YashiScrollCanvasHandle | null>(null);
+
+  // Synchronize masked arrival animation with preloader completion
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const seen = sessionStorage.getItem("validatorvc_preloader_seen");
+        if (seen === "true") {
+          setReadyToAnimate(true);
+          return;
+        }
+      } catch {
+        setReadyToAnimate(true);
+        return;
+      }
+    }
+
+    const handlePreloaderComplete = () => {
+      setReadyToAnimate(true);
+    };
+
+    window.addEventListener("preloaderComplete", handlePreloaderComplete);
+    // Non-blocking fallback timer: reveal text after max 3.1s if preloaderComplete event missed
+    const fallbackTimer = setTimeout(() => {
+      setReadyToAnimate(true);
+    }, 3100);
+
+    return () => {
+      window.removeEventListener("preloaderComplete", handlePreloaderComplete);
+      clearTimeout(fallbackTimer);
+    };
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -206,7 +239,7 @@ export function HeroSection() {
                   validatorvc.com/report/startup-kundali-audit
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:py-1 rounded-full bg-accent-success/10 text-accent-success text-[10px] sm:text-xs font-mono font-medium">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:py-1 rounded-full bg-accent-success/10 text-accent-success text-[10px] sm:text-xs font-sans font-medium tracking-normal">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent-success animate-pulse" />
                 <span>STARTUP KUNDALI™ • LIVE AUDIT</span>
               </div>
@@ -217,7 +250,7 @@ export function HeroSection() {
               {/* Thesis Header & Score */}
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                  <span className="text-[10px] sm:text-xs font-sans font-medium uppercase tracking-wider text-muted-foreground">
                     Founder Thesis
                   </span>
                   <h3 className="text-base sm:text-xl lg:text-2xl font-bold text-foreground">
@@ -225,14 +258,14 @@ export function HeroSection() {
                   </h3>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                  <span className="text-[10px] sm:text-xs font-sans font-medium uppercase tracking-wider text-muted-foreground">
                     Venture Viability
                   </span>
                   <div className="flex items-baseline justify-end gap-1 mt-0.5">
-                    <span className="text-2xl sm:text-3xl lg:text-4xl font-black font-mono text-accent-success">
+                    <span className="text-2xl sm:text-3xl lg:text-4xl font-black font-mono tabular-nums text-accent-success">
                       84
                     </span>
-                    <span className="text-xs sm:text-sm font-mono text-muted-foreground">/100</span>
+                    <span className="text-xs sm:text-sm font-mono tabular-nums text-muted-foreground">/100</span>
                   </div>
                 </div>
               </div>
@@ -240,42 +273,48 @@ export function HeroSection() {
               {/* Metric Signals Grid */}
               <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-0.5">
                 <div className="p-2 sm:p-3 rounded-lg border border-border/60 bg-surface-elevated/70 flex flex-col">
-                  <span className="text-[10px] sm:text-xs font-mono text-muted-foreground">Competitor Density</span>
-                  <span className="text-sm sm:text-lg font-bold text-foreground font-mono mt-0.5">7 Found</span>
-                  <span className="text-[10px] text-accent-success font-mono">2 Stealth YC</span>
+                  <span className="text-[10px] sm:text-xs font-sans font-medium text-muted-foreground">Competitor Density</span>
+                  <span className="text-sm sm:text-lg font-bold text-foreground font-sans mt-0.5">
+                    <span className="font-mono tabular-nums">7</span> Found
+                  </span>
+                  <span className="text-[10px] text-accent-success font-sans font-medium">
+                    <span className="font-mono tabular-nums">2</span> Stealth YC
+                  </span>
                 </div>
                 <div className="p-2 sm:p-3 rounded-lg border border-border/60 bg-surface-elevated/70 flex flex-col">
-                  <span className="text-[10px] sm:text-xs font-mono text-muted-foreground">Competitive Moat</span>
-                  <span className="text-sm sm:text-lg font-bold text-foreground font-mono mt-0.5">78%</span>
-                  <span className="text-[10px] text-primary font-mono">Defensible</span>
+                  <span className="text-[10px] sm:text-xs font-sans font-medium text-muted-foreground">Competitive Moat</span>
+                  <span className="text-sm sm:text-lg font-bold text-foreground font-mono tabular-nums mt-0.5">78%</span>
+                  <span className="text-[10px] text-primary font-sans font-medium">Defensible</span>
                 </div>
                 <div className="p-2 sm:p-3 rounded-lg border border-border/60 bg-surface-elevated/70 flex flex-col">
-                  <span className="text-[10px] sm:text-xs font-mono text-muted-foreground">Risk Severity</span>
-                  <span className="text-sm sm:text-lg font-bold text-foreground font-mono mt-0.5">High CAC</span>
-                  <span className="text-[10px] text-accent-danger font-mono">$180 Acquisition</span>
+                  <span className="text-[10px] sm:text-xs font-sans font-medium text-muted-foreground">Risk Severity</span>
+                  <span className="text-sm sm:text-lg font-bold text-foreground font-sans font-medium mt-0.5">High CAC</span>
+                  <span className="text-[10px] text-accent-danger font-sans font-medium">
+                    <span className="font-mono tabular-nums">$180</span> Acquisition
+                  </span>
                 </div>
               </div>
 
               {/* Live Database Streams */}
-              <div className="space-y-1 pt-1 text-[10px] sm:text-xs font-mono text-muted-foreground hidden sm:block">
+              <div className="space-y-1 pt-1 text-[10px] sm:text-xs font-sans text-muted-foreground hidden sm:block">
                 <div className="flex items-center gap-2 truncate">
                   <span className="text-accent-success font-bold">✓</span>
-                  <span>Crunchbase &amp; PitchBook: 14 seed rounds indexed ($38.5M aggregate)</span>
+                  <span>Crunchbase &amp; PitchBook: <span className="font-mono tabular-nums">14</span> seed rounds indexed (<span className="font-mono tabular-nums">$38.5M</span> aggregate)</span>
                 </div>
                 <div className="flex items-center gap-2 truncate">
                   <span className="text-accent-success font-bold">✓</span>
-                  <span>SEC EDGAR: 3 public S-1 filings cross-referenced</span>
+                  <span>SEC EDGAR: <span className="font-mono tabular-nums">3</span> public S-1 filings cross-referenced</span>
                 </div>
                 <div className="flex items-center gap-2 truncate">
                   <span className="text-accent-success font-bold">✓</span>
-                  <span>Reddit &amp; G2 Scrape: 68% complain existing workflows are too slow</span>
+                  <span>Reddit &amp; G2 Scrape: <span className="font-mono tabular-nums">68%</span> complain existing workflows are too slow</span>
                 </div>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="pt-2 sm:pt-3 border-t border-border/60 flex items-center justify-between text-[10px] sm:text-xs font-mono text-muted-foreground">
-              <span>Empirical Telemetry • 100+ Live Feeds</span>
+            <div className="pt-2 sm:pt-3 border-t border-border/60 flex items-center justify-between text-[10px] sm:text-xs font-sans text-muted-foreground">
+              <span>Empirical Telemetry • <span className="font-mono tabular-nums">100+</span> Live Feeds</span>
               <span className="text-primary font-medium flex items-center gap-1">
                 Entering Interactive Kundali Report ↓
               </span>
@@ -294,20 +333,39 @@ export function HeroSection() {
             className="lg:col-span-6 flex flex-col items-start text-left space-y-6 z-20 max-w-2xl lg:max-w-xl"
           >
             {/* H1 Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.08] font-display">
-              Validate Your Startup <span className="text-primary">In 60 Seconds</span>.
-            </h1>
+            <div className="overflow-hidden">
+              <motion.h1
+                initial={{ y: "100%", opacity: 0 }}
+                animate={readyToAnimate ? { y: 0, opacity: 1 } : { y: "100%", opacity: 0 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                className="hero-h1 text-foreground font-display"
+              >
+                Validate Your Startup <span className="text-primary">In 60 Seconds</span>.
+              </motion.h1>
+            </div>
 
             {/* Subheadline */}
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
-              Without wasting 6 months building something nobody wants. Get cold, empirical market truth stress-tested across 100+ live databases before writing a single line of code.
-            </p>
+            <div className="overflow-hidden">
+              <motion.p
+                initial={{ y: "100%", opacity: 0 }}
+                animate={readyToAnimate ? { y: 0, opacity: 1 } : { y: "100%", opacity: 0 }}
+                transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl font-sans"
+              >
+                Without wasting 6 months building something nobody wants. Get cold, empirical market truth stress-tested across 100+ live databases before writing a single line of code.
+              </motion.p>
+            </div>
 
             {/* Value Prop Badges */}
-            <div className="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+            <motion.div
+              initial={{ y: 20, opacity: 0 }}
+              animate={readyToAnimate ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-wrap gap-2 pt-1 text-xs font-sans font-medium"
+            >
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface text-foreground shadow-xs">
                 <Database className="w-3.5 h-3.5 text-primary" />
-                100+ Live Databases
+                <span><span className="font-mono tabular-nums">100+</span> Live Databases</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface text-foreground shadow-xs">
                 <ShieldAlert className="w-3.5 h-3.5 text-accent-danger" />
@@ -317,10 +375,16 @@ export function HeroSection() {
                 <Cpu className="w-3.5 h-3.5 text-accent-success" />
                 Zero Hallucinations
               </span>
-            </div>
+            </motion.div>
 
             {/* Waitlist CTA Cluster */}
-            <div id="hero-waitlist" className="w-full max-w-md pt-2 space-y-3 scroll-mt-24">
+            <motion.div
+              id="hero-waitlist"
+              initial={{ y: 20, opacity: 0 }}
+              animate={readyToAnimate ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full max-w-md pt-2 space-y-3 scroll-mt-24"
+            >
               {submitted ? (
                 <div className="flex items-center gap-2 p-3.5 rounded-xl border border-accent-success/30 bg-accent-success/10 text-accent-success text-sm font-medium">
                   <Check className="w-4 h-4 shrink-0" />
@@ -337,12 +401,12 @@ export function HeroSection() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter founder email..."
                     required
-                    className="w-full bg-transparent px-4 py-2 text-sm text-foreground placeholder:text-zinc-500 dark:placeholder:text-zinc-400 outline-hidden"
+                    className="w-full bg-transparent px-4 py-2 text-sm text-foreground placeholder:text-zinc-500 dark:placeholder:text-zinc-400 outline-hidden font-sans"
                     aria-label="Founder email address for waitlist"
                   />
                   <button
                     type="submit"
-                    className="w-full sm:w-auto shrink-0 bg-primary hover:bg-primary-hover text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98] shadow-xs hover:shadow-primary/25 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto shrink-0 bg-primary hover:bg-primary-hover text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98] shadow-xs hover:shadow-primary/25 cursor-pointer flex items-center justify-center gap-2 font-sans"
                   >
                     <span>Join Waitlist</span>
                     <ArrowRight className="w-4 h-4" />
@@ -350,16 +414,16 @@ export function HeroSection() {
                 </form>
               )}
 
-              <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
+              <div className="flex items-center justify-between px-1 text-xs text-muted-foreground font-sans">
                 <span>★ Trusted by 300+ founders in private beta</span>
                 <a
                   href="#how-it-works"
-                  className="hover:text-foreground underline underline-offset-4 transition-colors font-medium flex items-center gap-1"
+                  className="hover:text-foreground underline underline-offset-4 transition-colors font-medium flex items-center gap-1 font-sans"
                 >
                   Inspect Methodology ↓
                 </a>
               </div>
-            </div>
+            </motion.div>
           </div>
 
           {/* Right Column Layout Balance Spacer for Desktop 12-col Grid */}
@@ -380,14 +444,21 @@ export function StartupKundaliSection() {
     >
       <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
         <div className="max-w-xl text-left space-y-3">
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-primary font-medium px-3 py-1 rounded-full border border-primary/30 bg-primary/5 shadow-xs">
+          <div className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-primary px-3 py-1 rounded-full border border-primary/30 bg-primary/5 shadow-xs">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Interactive Report Teaser</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground font-display">
-            The 15-Page &ldquo;Startup Kundali&rdquo; Audit
-          </h2>
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <h2 className="section-h2 font-display text-foreground">
+              The 15-Page &ldquo;Startup Kundali&rdquo; Audit
+            </h2>
+          </motion.div>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans">
             Move your cursor over the card to test dynamic 3D tilt. Every audit generates empirical scorecards, competitor radar signals, and verbatim user sentiment extracted from 100+ live databases.
           </p>
         </div>

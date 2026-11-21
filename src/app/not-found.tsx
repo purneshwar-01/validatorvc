@@ -35,21 +35,21 @@ export default function NotFound() {
           </div>
 
           {/* Speech Bubble */}
-          <div className="mt-4 px-4 py-2.5 rounded-2xl border border-primary/30 bg-primary/10 text-primary text-xs sm:text-sm font-mono max-w-md shadow-md animate-pulse">
+          <div className="mt-4 px-4 py-2.5 rounded-2xl border border-primary/30 bg-primary/10 text-primary text-xs sm:text-sm font-sans font-medium max-w-md shadow-md">
             &ldquo;404: Even across 100+ databases, this route has zero traction. Let&apos;s get back to reality.&rdquo;
           </div>
         </div>
 
         {/* 404 Headline */}
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-accent-danger/20 bg-accent-danger/10 text-accent-danger text-xs font-mono">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-accent-danger/20 bg-accent-danger/10 text-accent-danger text-xs font-sans font-medium">
             <SearchX className="w-3.5 h-3.5" />
-            <span>HTTP 404 · Route Not Found</span>
+            <span>HTTP <span className="font-mono tabular-nums">404</span> · Route Not Found</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-foreground font-heading">
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-foreground font-display">
             Market Thesis Not Found
           </h1>
-          <p className="text-muted-foreground text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
+          <p className="text-muted-foreground text-sm sm:text-base max-w-lg mx-auto leading-relaxed font-sans">
             Even after scanning SEC EDGAR, Reddit, and Product Hunt, this URL contains no market demand. Don&apos;t worry—most early pitches look like this too.
           </p>
         </div>

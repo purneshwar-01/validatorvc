@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { motion } from "framer-motion";
 import { AlertOctagon, TrendingDown, Clock, MessageSquareX, ArrowRight } from "lucide-react";
 
 interface ProblemMetric {
@@ -50,14 +51,21 @@ export function ProblemStatement() {
     >
       {/* Section Header */}
       <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-mono text-muted-foreground shadow-xs">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-sans font-medium text-muted-foreground shadow-xs">
           <AlertOctagon className="w-3.5 h-3.5 text-accent-danger" />
           <span>The Cost of Unvalidated Building</span>
         </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground font-display">
-          The Real Cost of Building In The Dark
-        </h2>
-        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h2 className="section-h2 font-display text-foreground">
+            The Real Cost of Building In The Dark
+          </h2>
+        </motion.div>
+        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-sans">
           Startups rarely fail because founders can&apos;t build. They fail because they spend months building what nobody will pay for.
         </p>
       </div>
@@ -81,14 +89,14 @@ export function ProblemStatement() {
                     <p className="text-2xl font-black font-mono text-foreground tracking-tight tabular-nums">
                       {problem.stat}
                     </p>
-                    <p className="text-[11px] font-mono text-muted-foreground uppercase">
+                    <p className="text-[11px] font-sans font-medium text-muted-foreground uppercase">
                       {problem.statLabel}
                     </p>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <span className="inline-block text-[11px] font-mono font-medium text-accent-danger px-2 py-0.5 rounded-md bg-accent-danger/10 border border-accent-danger/20">
+                  <span className="inline-block text-[11px] font-sans font-medium text-accent-danger px-2 py-0.5 rounded-md bg-accent-danger/10 border border-accent-danger/20">
                     {problem.badge}
                   </span>
                   <h3 className="text-lg font-bold text-foreground font-display">
@@ -96,7 +104,7 @@ export function ProblemStatement() {
                   </h3>
                 </div>
 
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed font-sans">
                   {problem.description}
                 </p>
               </div>
@@ -104,7 +112,7 @@ export function ProblemStatement() {
               <div className="pt-4 border-t border-border/50">
                 <a
                   href="#solution"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-primary hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-primary hover:underline underline-offset-4"
                 >
                   <span>See how ValidatorVc prevents this</span>
                   <ArrowRight className="w-3.5 h-3.5" />
