@@ -217,7 +217,7 @@ Implement seamless low-friction micro-transactions and subscription tiers, gener
    - Full 15-page deep report locked behind micro-paywall:
      - India: **₹99** via Razorpay (UPI, NetBanking, Cards).
      - Global: **$2–$5** via Stripe Checkout (Apple Pay, Google Pay, Cards).
-2. **Automated "Startup Kundali" 15-Page PDF Export:**
+2. **Automated "Startup Audit" 15-Page PDF Export:**
    - Instant serverless PDF generation containing:
      - Executive Summary & Viability Matrix.
      - 100+ Source Competitor Landscape & Feature Matrix.

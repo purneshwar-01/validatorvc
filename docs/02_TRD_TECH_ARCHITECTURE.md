@@ -75,7 +75,8 @@ flowchart TD
   - `typescript`: `^5.6.0` (Strict mode enabled, `noImplicitAny: true`, `strictNullChecks: true`).
   - `tailwindcss`: `^4.0.0` (CSS-first `@theme` syntax, eliminating legacy JS config).
   - `next/font/google`:
-    - `Bricolage_Grotesque` (variable: `--font-display`, display & headlines, bold 700/800, tight tracking `-0.035em`, fluid clamp sizing).
+    - `Bricolage_Grotesque` / `Syne` (variable: `--font-display`, display & headlines, bold 700/800, tight tracking `-0.035em`, fluid clamp sizing).
+    - `Instrument_Serif` (variable: `--font-serif`, italic display accent for editorial contrast on hero and key phrases, e.g. *"In 60 Seconds."*).
     - `DM_Sans` (variable: `--font-sans`, Swiss Neo-Grotesque body, UI pills, labels, buttons, cards, 400/500/600/700).
     - `JetBrains_Mono` (variable: `--font-mono`, restricted strictly to numeric figures, scores, percentages, currency, tabular numerals `font-variant-numeric: tabular-nums`).
   - `@radix-ui/*`: Accessible unstyled primitives for Dialog, Accordion, Dropdown, Tooltip.
@@ -91,9 +92,17 @@ flowchart TD
   - `ScrollTrigger`: Scroll-linked frame scrubbing, pinning, and timeline interpolation.
   - `framer-motion`: `^14.14.0` (UI micro-interactions, spring physics, modal dialog enter/exit, and section corner edge-peeks).
   - Workspace Skill: `scroll-world` (`.agents/skills/scroll-world/SKILL.md`) for 41-frame sequence scrubbing, seek-smoothing via `requestAnimationFrame`, progressive asset caching, and viewport pacing.
-  - **Kinetic Typography Reveals (`emilkowalski/skills`):**
+  - **Kinetic Typography & Scroll Reveals (`emilkowalski/skills`):**
     - Hero Arrival Reveal: Masked line/word reveal (`y: 100% -> 0%`, `opacity: 0 -> 1`, `cubic-bezier(0.16, 1, 0.3, 1)`) triggered after preloader completes or on mount.
     - Section H2 Viewport Reveals: GPU-only `whileInView` slide-up reveals (`opacity: 0 -> 1, y: 24 -> 0`, cubic-bezier `(0.16, 1, 0.3, 1)`, `viewport={{ once: true, margin: "-50px" }}`), respecting `prefers-reduced-motion`.
+    - **Word-by-Word Scroll-Scrubbed Statement:** Editorial thesis statement above the Problem section illuminating word-by-word on scroll via Framer Motion / GSAP.
+    - **Problem Card `clip-path` Curtain Wipes:** Smooth GPU-accelerated curtain wipe reveals on the 3 Problem Trap cards.
+  - **Hero 3D Depth Sandwich:**
+    - Giant bold display watermark word (`"VALIDATE"`) layered at `z-0` behind transparent Yashi `<canvas>` (`z-10`) with realistic soft studio drop-shadow and subtle scroll parallax, creating deep spatial layers while keeping Hero copy (`z-20`) and the `1.png..41.png` Pinned Laptop Portal Zoom 100% smooth.
+  - **Scroll-Velocity Accelerated SVG Brand Marquee:**
+    - Real inline monochrome brand SVG logos (`Y Combinator`, `Sequoia`, `a16z`, `GitHub`, `Reddit`, `Crunchbase`, `Product Hunt`, `Stripe`, `SEC`, `USPTO`) with Framer Motion `useVelocity` scroll-speed boost.
+  - **Interactive X-Ray Wipe Slider (`#solution`):**
+    - Draggable / hoverable Before-After comparative slider juxtaposing generic AI praise vs ValidatorVc empirical audit findings.
   - **Clean Neutral Card Surfaces & Crisp Borders:**
     - Cards across Social Proof, Problem Statement, Validation Sandbox, Sticky Steps, and the Final CTA use clean `#FFFFFF` (light mode) / `#111114` (dark mode) surfaces (`bg-surface`) with crisp neutral `#E4E4E7` / `#27272A` borders (`border-border/80`).
     - Cursor-tracking radial spotlight / sun-ray border glows and blue card hover tints are omitted in favor of an understated, high-contrast Swiss editorial finish.
@@ -222,20 +231,20 @@ export function retargetMixamoAnimation(
 - **Tight `100vh` Framing & Full-Bleed Top Edge Presentation (`scroll = 0`):**
   - Compact top padding below the floating Navbar so the entire Hero (H1 + subtext + 3 feature pills + Waitlist form + trust line) fits cleanly within `100vh` without vertical clipping.
   - **Full-Bleed Yashi Touching Top Edge (`scroll = 0`):** Anchored directly to `top-0` (positioned behind `z-50` floating Navbar) with `offsetY = 0` so top hair contour touches the top of the viewport seamlessly with zero floating gap. On desktop, initial position sits on the right (`xPercent: 22`), transitioning to center (`xPercent: 0`) as left copy fades.
-  - **Zero Fast-Scroll Bleed & Explicit Stacking:** Pinned Hero outer container features an explicit opaque background (`bg-[#FAFAFA] dark:bg-[#09090B]`) and `z-20` stacking with `pinSpacing: true` so the `Startup Kundali` section below can never bleed or overlap behind Yashi even during fast reverse scrolling.
+  - **Zero Fast-Scroll Bleed & Explicit Stacking:** Pinned Hero outer container features an explicit opaque background (`bg-[#FAFAFA] dark:bg-[#09090B]`) and `z-20` stacking with `pinSpacing: true` so the `Startup Audit` section below can never bleed or overlap behind Yashi even during fast reverse scrolling.
   - Managed by a single unified `gsap.context()` + `ScrollTrigger` timeline on the `100vh` Hero section (`pin: true`, `pinSpacing: true`, `anticipatePin: 1`, `scrub: 0.35`, `end: "+=2200"`), eliminating competing scroll libraries and scroll jitter.
-  - Below-the-fold sections (`Startup Kundali`, `Sticky Cards`) remain completely hidden below the pin spacer until unpinning — zero text overlap.
+  - Below-the-fold sections (`Startup Audit`, `Sticky Cards`) remain completely hidden below the pin spacer until unpinning — zero text overlap.
 - **In-Laptop Preview Portal Choreography:**
   - **0% → 55% scroll (Pinned Scrubbing & Copy Fade):**
     - The Hero stays strictly pinned in place while the page does NOT scroll down.
     - Left Hero copy fades out smoothly (`opacity: 1 → 0`, `y: 0 → -24px` starting at progress 0.15).
     - `YashiScrollCanvas` scrubs transparent frames `1.png`..`28.png` while container glides to horizontal center.
   - **50% → 60% scroll (In-Laptop Preview Fade-In):**
-    - The In-Laptop Preview fades in (`opacity: 0 → 1`) showing the **Startup Kundali Audit** mockup (matching the actual section below for seamless continuity).
-    - Positioned strictly inside the black laptop bezel at `left: 15.0%`, `top: 7.0%`, `width: 70.0%`, `height: 80.0%`.
+    - The In-Laptop Preview fades in (`opacity: 0 → 1`) showing the **Startup Audit** mockup (matching the actual section below for seamless continuity).
+    - Positioned strictly inside the black laptop bezel at `left: 15.0%`, `top: 7.0%`, `width: 70.0%`, `height: 80.0%` with zero bottom gap.
   - **60% → 100% scroll (True Screen-Center Zoom to `100vw × 100vh`):**
     - The 16:9 container scales up smoothly from its exact screen center (`transform-origin: 50.0% 47.0%`) until the laptop screen fills `100vw × 100vh`.
-    - **Clean Unpin & Seamless Startup Kundali Handoff:** At `100%`, unpins cleanly directly into the interactive `Startup Kundali` section with zero pop, jump, or fast-scroll flash. Reverse scrolling smoothly zooms back out to Frame 1.
+    - **Clean Unpin & Seamless Startup Audit Handoff:** At `100%`, unpins cleanly directly into the interactive `Startup Audit` section with zero pop, jump, or fast-scroll flash. Reverse scrolling smoothly zooms back out to Frame 1.
 - **Performance, Z-Index, Sidekick Timing & Lifecycle Safety:**
   - `YashiSidekickPill` stays strictly hidden (`opacity-0 pointer-events-none`) throughout the entire Hero pin (`scrollY <= 2200px`) and only appears AFTER the Hero unpins into the lower sections.
   - Navbar (`z-50`) and `TopCornerLamp` (`z-50`) remain clickable at all times.
@@ -244,10 +253,10 @@ export function retargetMixamoAnimation(
   - `devicePixelRatio` clamped at `Math.min(window.devicePixelRatio, 2)`.
   - On `prefers-reduced-motion: reduce`, pinning and scrubbing are disabled, presenting static frame `1.png` with standard linear scrolling.
 - **7-Step High-Converting Page Architecture:**
-  - **Step 1: Hero (100vh Pinned Laptop Portal):** Single unified GSAP ScrollTrigger timeline pins the 100vh hero while scrubbing frames 1..41, centering the laptop and expanding the in-laptop report card.
-  - **Step 2: Social Proof (#social-proof):** Immediate post-hero trust anchor featuring founder proof cards ($140,000 saved, 6 months runway saved, 100% IP confidentiality) and dual-track 100+ live database marquee.
-  - **Step 3: Problem Statement (#problem):** The brutal financial and runway cost of building in the dark ($100k+ burned, 6-9 months lost).
-  - **Step 4: Solution / Value (#solution):** 15-Page Startup Kundali 3D tilt report preview + Interactive Validation Sandbox with parametric sliders and instant telemetry.
+  - **Step 1: Hero (100vh Pinned Laptop Portal):** Single unified GSAP ScrollTrigger timeline pins the 100vh hero while scrubbing frames 1..41, centering the laptop and expanding the in-laptop report card with 3D depth sandwich.
+  - **Step 2: Social Proof (#social-proof):** Immediate post-hero trust anchor featuring founder proof cards ($140,000 saved, 6 months runway saved, 100% IP confidentiality) and velocity-accelerated monochrome SVG brand marquee.
+  - **Step 3: Problem Statement (#problem):** Preceded by word-by-word scroll-illuminated statement. The brutal financial and runway cost of building in the dark ($100k+ burned, 6-9 months lost) with `clip-path` curtain reveals.
+  - **Step 4: Solution / Value (#solution):** 15-Page Startup Audit 3D tilt report preview + Interactive Before/After X-Ray Wipe Slider + Interactive Validation Sandbox with parametric sliders and low-score diagnostic meter.
   - **Step 5: How It Works (#how-it-works):** Sticky Stacked Cards `01: Thesis Stress-Test`, `02: 100+ Live Scrapers`, `03: VC-Ready Scorecard` with dynamic sticky top offsets (`calc(5rem + idx * 1.5rem)`).
   - **Step 6: FAQs (#faq):** Accessible Radix Accordion resolving core founder objections.
   - **Step 7: Final Benefit-Driven CTA & Footer (#waitlist):** Waitlist conversion form with Turnstile protection and clean footer.

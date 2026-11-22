@@ -58,18 +58,21 @@ flowchart LR
 
 ValidatorVc establishes a strict, non-negotiable **3-Role Typography Hierarchy** engineered for editorial venture authority, inspired by Swiss Neo-Grotesque design (Neue Haas, PP Neue Montreal) and high-craft studio aesthetics, adhering to `better-typography`, `hallmark`, and `emilkowalski/skills`.
 
-### 2.1 The Strict 3-Role Font Hierarchy
-1. **Display & Headlines (`font-display`) — `Bricolage Grotesque`:**
+### 2.1 The Strict 4-Role Editorial Font Hierarchy
+1. **Display & Headlines (`font-display`) — `Bricolage Grotesque` / `Syne`:**
    - **Role:** Reserved exclusively for prominent editorial titles: Hero H1, Section H2, and major feature headers.
    - **Characteristics:** Expressive geometric grotesk with deliberate character, bold weights `700` and `800`, tight tracking `-0.035em`, and unitless line-heights `1.08`–`1.15`.
    - **Fluid Clamp Sizing:**
      - Hero H1: `clamp(2.5rem, 4.6vw, 4.25rem)` (40px to 68px).
      - Section H2: `clamp(2rem, 3.5vw, 3.1rem)` (32px to 49.6px).
-2. **UI, Body & Labels (`font-sans`) — `DM Sans` / `Plus Jakarta Sans`:**
+2. **Editorial Accent (`font-serif`) — `Instrument Serif` (Italic):**
+   - **Role:** High-fashion editorial contrast moments paired selectively inside headlines (e.g. *"In 60 Seconds."*).
+   - **Characteristics:** High-contrast neoclassical serif italics with refined calligraphic terminals, regular `400` weight, creating magazine-grade contrast against bold grotesk headlines.
+3. **UI, Body & Labels (`font-sans`) — `DM Sans` / `Plus Jakarta Sans`:**
    - **Role:** The foundational interface voice used for ALL paragraphs, descriptions, buttons, input fields, navigation links, UI pills, tag badges, card titles, and marquee brand names.
    - **Characteristics:** Clean Swiss Neo-Grotesque legibility, weights `400` (regular), `500` (medium), and `600` (semibold), relaxed unitless line-height `1.5`–`1.6`, and untracked (`tracking-normal`) at standard reading sizes.
    - **Absolute Rule:** All UI pills (`100+ Live Databases`, `Venture Viability Audit`, `Zero Hallucinations`), section chips, and VC partner names in the marquee MUST use `font-sans font-medium`—NEVER monospace.
-3. **Numeric Only (`font-mono`) — `JetBrains Mono` (`tabular-nums`):**
+4. **Numeric Only (`font-mono`) — `JetBrains Mono` (`tabular-nums`):**
    - **Role:** Restricted STRICTLY and SOLELY to quantitative figures, numeric scores, percentages, currency, timestamps, and step numerals (`84/100`, `78%`, `$140,000`, `01`, `02`, `03`).
    - **Characteristics:** Strict `font-variant-numeric: tabular-nums` ensuring fixed digit widths without horizontal shifting or baseline flutter.
    - **Prohibition:** Monospace is banned from text badges, category labels, button copy, and ecosystem brand names.
@@ -84,6 +87,10 @@ Adhering to `emilkowalski/skills` (`animate`, `animation-performance`, `review-a
   - All section H2 headlines trigger a smooth GPU slide-up reveal upon entering the viewport: `whileInView={{ y: 0, opacity: 1 }} initial={{ y: 24, opacity: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}`.
   - Eliminates zero-height clipping and preserves full semantic heading hierarchy and text visibility across all viewports.
   - Automatically bypassed when `prefers-reduced-motion: reduce` is detected.
+- **Scroll-Scrubbed Word-by-Word Illumination:**
+  - An editorial thesis statement preceding the Problem section reveals words incrementally based on scroll progress via Framer Motion / GSAP (`opacity: 0.18 -> 1.0`), creating compelling narrative pacing.
+- **Problem Card `clip-path` Curtain Wipes:**
+  - The 3 Problem Trap cards reveal smoothly using GPU-accelerated `clip-path` curtain wipes (`clip-path: inset(...)`) upon entering view.
 - **Metric Count-Up Micro-Animations:**
   - Key proof figures (`$140,000`, `6 Months`, `100%`, `$100k+`) execute numeric count-up transitions upon card viewport arrival (`whileInView`, `once: true`).
 
@@ -185,12 +192,14 @@ All visual and 3D implementations MUST reference these exact verified workspace 
     - Container translates toward the viewport center.
   - **Stage 2 (50% → 60% scroll — In-Laptop Preview Fade-In):**
     - Frames `28.png → 38.png` scrub as Yashi holds the dark laptop screen toward the camera.
-    - The In-Laptop Preview fades in (`opacity: 0 → 1`) showing the **Startup Kundali Audit** mockup (matching the section below).
+    - The In-Laptop Preview fades in (`opacity: 0 → 1`) showing the **Startup Audit** mockup (matching the section below with zero bottom gap).
     - Positioned strictly inside the black laptop bezel with safe margins on all 4 sides.
   - **Stage 3 (60% → 100% scroll — True Screen-Center Zoom & Clean Unpin):**
     - From `60% → 100%`, the 16:9 container scales up smoothly from its exact center (`transform-origin: 50.0% 47.0%`) until the laptop screen fills `100vw × 100vh`.
-    - At `100%` progress, Hero cleanly unpins, transitioning seamlessly into the real interactive `Startup Kundali` section below with zero jump or fast-scroll flash.
+    - At `100%` progress, Hero cleanly unpins, transitioning seamlessly into the real interactive `Startup Audit` section below with zero jump or fast-scroll flash.
     - Reverse scrolling smoothly shrinks back out of the laptop to Frame 1 without layout shift.
+- **Hero 3D Depth Sandwich:**
+  - Giant subtle display watermark (`"VALIDATE"`) layered at `z-0` behind transparent Yashi `<canvas>` (`z-10`) with realistic soft studio drop-shadow and subtle scroll parallax, creating deep spatial layers while keeping Hero copy (`z-20`) and the `1.png..41.png` Pinned Laptop Portal Zoom 100% smooth.
 - **Z-Index & Navigation Standards:**
   - Navbar (`z-50`) and `TopCornerLamp` (`z-50`) remain clickable throughout the sequence.
   - Navbar anchor links (`#how-it-works`, `#sources`, `#preview`, `#faq`) scroll smoothly past the GSAP pin spacer.
@@ -209,20 +218,24 @@ All visual and 3D implementations MUST reference these exact verified workspace 
   - Renders kinetic floating curved paths with gentle oscillation that harmonizes with architectural grid and spotlights.
 - **Dot Field Halftone Membrane (`dot-field.tsx`):**
   - Component: `@kokonutui/dot-field` integrated into the hero section background behind text and portal canvas (`pointer-events-auto z-0`).
-  - Spring-coupled dot physics: Disturbance propagates as tactile waves and click shockwaves across a 2D halftone grid.
+  - Full-width window pointer tracking: Disturbance propagates as tactile waves and click shockwaves across a 2D halftone grid even behind foreground text containers.
   - Adaptive theme color: Automatically queries text color via `getComputedStyle(canvas).color` to contrast against light (`#FAFAFA`) and dark (`#09090B`) canvases.
   - Performance & Battery: Fixed-step ODE physics (1/120s step), sleeps when motion settles (`REST_SPEED` < 2, `REST_OFFSET` < 0.15), and pauses when scrolled offscreen via `IntersectionObserver`. Reduced motion freezes physics to single quiet render.
 
-### 5.4 100+ Sites Kinetic Scraping Marquee
+### 5.4 Scroll-Velocity Accelerated SVG Brand Marquee
+- **Real Monochrome Brand SVGs:** Renders crisp vector logos (`Y Combinator`, `Sequoia`, `a16z`, `GitHub`, `Reddit`, `Crunchbase`, `Product Hunt`, `Stripe`, `SEC`, `USPTO`).
+- **Velocity-Driven Scroll Boost:** Utilizes Framer Motion `useVelocity` + `useSpring` to dynamically accelerate marquee speed during fast scrolling and decelerate smoothly to base speed.
 - **Container:** `overflow-hidden w-full mask-gradient-x` (linear fade on left and right edges so content smoothly fades into viewport).
-- **Rows:** 5 parallel tracks running at alternating speeds (`duration: 35s` to `duration: 65s`), paused on user hover for accessibility.
-- **Data Chip Item:** `inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-mono text-foreground`.
+- **Rows:** 2 parallel tracks running at alternating speeds, paused on user hover for accessibility.
 
-### 5.5 Section Polish & Navigation Tokens
+### 5.5 Interactive X-Ray Wipe Slider & Diagnostic Sandbox
+- **Before/After X-Ray Wipe Slider (`#solution`):**
+  - Interactive comparative slider splitting *Generic AI Hype* (superficial compliments, zero citations) against *ValidatorVc Empirical Audit* (cold hard SEC/Reddit/Patent citations, CAC risk, viability score).
+  - Draggable and touch-responsive divider with smooth hover preview.
+- **Validation Sandbox Reactive Verifications (`validation-sandbox.tsx`):**
+  - Live Viability Score (`0–100`) with dynamic formula calculations, responsive badges, and a precision **Score Ring / Risk Meter Bar** for low-score audits (<50).
 - **Sticky Stacked Cards (`stacked-cards.tsx`):**
   - Step 02 `"Yashi • Scraping 100+ sites"` mini pill enforced with `whitespace-nowrap px-3 py-1` to prevent text truncation across narrow devices.
-- **Validation Sandbox Reactive Verifications (`validation-sandbox.tsx`):**
-  - Live Viability Score (`0–100`) with dynamic formula calculations and responsive badges based on score thresholds.
 - **Frame Budget & Navigation Offsets (`emilkowalski/skills`):**
   - Hardened `2.9s` non-blocking preloader with session tracking (`sessionStorage.getItem('validatorvc_intro_seen')`).
   - Pure CSS Radix Accordion `@keyframes accordion-down` and `@keyframes accordion-up` in `src/app/globals.css`.

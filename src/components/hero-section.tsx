@@ -8,6 +8,7 @@ import { ArrowRight, Check, Database, ShieldAlert, Cpu, Sparkles } from "lucide-
 import { YashiScrollCanvas, YashiScrollCanvasHandle } from "./yashi-scroll-canvas";
 import { MercuryTiltCard } from "./mercury-tilt-card";
 import { DotField } from "./kokonutui/dot-field";
+import { XRayWipeSlider } from "./xray-wipe-slider";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -23,7 +24,19 @@ export function HeroSection() {
   const portalStageRef = React.useRef<HTMLDivElement | null>(null);
   const portal16x9Ref = React.useRef<HTMLDivElement | null>(null);
   const inLaptopPreviewRef = React.useRef<HTMLDivElement | null>(null);
+  const watermarkRef = React.useRef<HTMLDivElement | null>(null);
   const yashiRef = React.useRef<YashiScrollCanvasHandle | null>(null);
+
+  // Manual scroll restoration on reload to prevent mid-pin jitter
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo(0, 0);
+      ScrollTrigger.refresh();
+    }
+  }, []);
 
   // Synchronize masked arrival animation with preloader completion
   React.useEffect(() => {
@@ -79,6 +92,7 @@ export function HeroSection() {
       const leftCopyEl = leftCopyRef.current;
       const portal16x9El = portal16x9Ref.current;
       const inLaptopPreviewEl = inLaptopPreviewRef.current;
+      const watermarkEl = watermarkRef.current;
       if (!heroEl || !leftCopyEl || !portal16x9El) return;
 
       const isDesktop = window.innerWidth >= 1024;
@@ -116,6 +130,20 @@ export function HeroSection() {
           },
         },
       });
+
+      // Hero 3D Depth Sandwich: Subtle background parallax on giant display watermark
+      if (watermarkEl) {
+        tl.to(
+          watermarkEl,
+          {
+            yPercent: -15,
+            opacity: 0.15,
+            ease: "none",
+            duration: 0.8,
+          },
+          0
+        );
+      }
 
       // 1. Stage 1 (0% -> 50% scroll progress):
       // Left Hero copy fades out smoothly (starts at progress 0.15 to eliminate initial scroll wobble)
@@ -207,20 +235,33 @@ export function HeroSection() {
         ref={portalStageRef}
         className="absolute inset-0 w-full h-screen pointer-events-none z-10 flex items-center justify-center overflow-hidden"
       >
+        {/* Hero 3D Depth Sandwich: z-0 Giant Subtle Display Watermark */}
+        <div
+          ref={watermarkRef}
+          aria-hidden="true"
+          className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 select-none overflow-hidden"
+        >
+          <span className="font-display font-black text-zinc-900/[0.035] dark:text-white/[0.04] text-[clamp(6rem,17vw,16rem)] leading-none tracking-tighter uppercase will-change-transform">
+            VALIDATE
+          </span>
+        </div>
+
         <div
           ref={portal16x9Ref}
-          className="relative aspect-video h-screen max-w-none flex items-center justify-center will-change-transform"
+          className="relative aspect-video h-screen max-w-none flex items-center justify-center will-change-transform z-10"
           style={{
             transformOrigin: "50.0% 47.0%",
           }}
         >
-          {/* Canvas scrubbing frames 1..41 */}
-          <YashiScrollCanvas ref={yashiRef} className="absolute inset-0 w-full h-full object-contain pointer-events-none" />
+          {/* Canvas scrubbing frames 1..41 with soft studio drop-shadow (z-10) */}
+          <div className="absolute inset-0 w-full h-full flex items-center justify-center filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_24px_50px_rgba(0,0,0,0.55)]">
+            <YashiScrollCanvas ref={yashiRef} className="w-full h-full object-contain pointer-events-none" />
+          </div>
 
-          {/* In-Laptop Preview: Startup Kundali Audit Mockup locked to measured screen % */}
+          {/* In-Laptop Preview: Startup Audit Mockup locked to measured screen % */}
           <div
             ref={inLaptopPreviewRef}
-            className="absolute rounded-xl overflow-hidden pointer-events-none opacity-0 shadow-2xl bg-white dark:bg-[#111114] border-2 border-zinc-300 dark:border-zinc-700/80 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-3 sm:p-5 lg:p-6 flex flex-col justify-between select-none"
+            className="absolute rounded-xl overflow-hidden pointer-events-none opacity-0 shadow-2xl bg-white dark:bg-[#111114] border-2 border-zinc-300 dark:border-zinc-700/80 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-3 sm:p-5 lg:p-6 flex flex-col justify-between select-none z-20"
             style={{
               left: "15.0%",
               top: "7.0%",
@@ -236,12 +277,12 @@ export function HeroSection() {
                 <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                 <span className="ml-2 text-[10px] sm:text-xs font-mono text-muted-foreground hidden sm:inline-block">
-                  validatorvc.com/report/startup-kundali-audit
+                  validatorvc.com/report/startup-audit
                 </span>
               </div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:py-1 rounded-full bg-accent-success/10 text-accent-success text-[10px] sm:text-xs font-sans font-medium tracking-normal">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent-success animate-pulse" />
-                <span>STARTUP KUNDALI™ • LIVE AUDIT</span>
+                <span>STARTUP AUDIT™ • LIVE AUDIT</span>
               </div>
             </div>
 
@@ -316,7 +357,7 @@ export function HeroSection() {
             <div className="pt-2 sm:pt-3 border-t border-border/60 flex items-center justify-between text-[10px] sm:text-xs font-sans text-muted-foreground">
               <span>Empirical Telemetry • <span className="font-mono tabular-nums">100+</span> Live Feeds</span>
               <span className="text-primary font-medium flex items-center gap-1">
-                Entering Interactive Kundali Report ↓
+                Entering Interactive Audit Report ↓
               </span>
             </div>
           </div>
@@ -340,7 +381,10 @@ export function HeroSection() {
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 className="hero-h1 text-foreground font-display"
               >
-                Validate Your Startup <span className="text-primary">In 60 Seconds</span>.
+                Validate Your Startup{" "}
+                <span className="font-serif-italic text-primary font-normal">
+                  In 60 Seconds.
+                </span>
               </motion.h1>
             </div>
 
@@ -434,14 +478,15 @@ export function HeroSection() {
   );
 }
 
-// Stage 3 Landing Section: Startup Kundali Audit Preview
-export function StartupKundaliSection() {
+// Stage 3 Landing Section: Startup Audit Preview & Interactive X-Ray Wipe Slider
+export function StartupAuditSection() {
   return (
     <section
       id="solution"
       data-section="report-preview"
-      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 border-t border-border/60 scroll-mt-24"
+      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 border-t border-border/60 scroll-mt-24 space-y-20"
     >
+      {/* Part 1: 15-Page Startup Audit 3D Tilt Teaser */}
       <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
         <div className="max-w-xl text-left space-y-3">
           <div className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-primary px-3 py-1 rounded-full border border-primary/30 bg-primary/5 shadow-xs">
@@ -455,7 +500,7 @@ export function StartupKundaliSection() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <h2 className="section-h2 font-display text-foreground">
-              The 15-Page &ldquo;Startup Kundali&rdquo; Audit
+              The 15-Page &ldquo;Startup Audit&rdquo;
             </h2>
           </motion.div>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans">
@@ -466,6 +511,23 @@ export function StartupKundaliSection() {
         <div className="w-full max-w-sm flex justify-center lg:justify-end">
           <MercuryTiltCard />
         </div>
+      </div>
+
+      {/* Part 2: Interactive Before/After X-Ray Wipe Slider */}
+      <div className="space-y-8 pt-8 border-t border-border/50">
+        <div className="max-w-3xl mx-auto text-center space-y-3">
+          <div className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-muted-foreground px-3 py-1 rounded-full border border-border bg-surface shadow-xs">
+            <span>Audit vs Chatbot</span>
+          </div>
+          <h3 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
+            Generic AI Praise vs. Empirical Database Receipts
+          </h3>
+          <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto font-sans">
+            Polite conversational chatbots affirm bad ideas. ValidatorVc pulls the exact filings and competitor registries that determine your real survival.
+          </p>
+        </div>
+
+        <XRayWipeSlider />
       </div>
     </section>
   );

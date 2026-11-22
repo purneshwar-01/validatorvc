@@ -32,7 +32,7 @@ export function YashiSidekickPill() {
       // Section-aware contextual guidance for unpinned sections
       if (scrollY < 3200) {
         setTipText(
-          "Move your cursor over the Startup Kundali card to inspect dynamic 3D telemetry."
+          "Move your cursor over the Startup Audit card to inspect dynamic 3D telemetry."
         );
       } else if (scrollY < 4200) {
         setTipText(

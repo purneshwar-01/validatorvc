@@ -641,7 +641,20 @@ export function DotField({
       return { x: event.clientX - rect.left, y: event.clientY - rect.top };
     };
     const onMove = (event: PointerEvent) => {
-      const point = local(event);
+      if (!visible || !onScreen) return;
+      const rect = canvas.getBoundingClientRect();
+      if (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      ) {
+        if (pointer.inside) {
+          pointer.inside = false;
+        }
+        return;
+      }
+      const point = { x: event.clientX - rect.left, y: event.clientY - rect.top };
       if (!pointer.inside) {
         // Start from where the pointer came in, not where it last left.
         pointer.lastX = point.x;
@@ -684,7 +697,7 @@ export function DotField({
       wake();
     };
     if (interactive && !reduceMotion) {
-      root.addEventListener("pointermove", onMove);
+      window.addEventListener("pointermove", onMove, { passive: true });
       root.addEventListener("pointerleave", onLeave);
       root.addEventListener("pointerdown", onDown);
     }
@@ -696,7 +709,7 @@ export function DotField({
       intersection.disconnect();
       document.removeEventListener("visibilitychange", updateVisible);
       window.clearInterval(colorTimer);
-      root.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerleave", onLeave);
       root.removeEventListener("pointerdown", onDown);
     };

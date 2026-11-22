@@ -58,6 +58,99 @@ function YashiScoreReaction({ score }: { score: number }) {
   );
 }
 
+function ScoreRingAndMeter({ score }: { score: number }) {
+  const isHighRisk = score < 50;
+  const isModerate = score >= 50 && score < 75;
+  const strokeColor = isHighRisk
+    ? "text-accent-danger"
+    : isModerate
+    ? "text-accent-warning"
+    : "text-accent-success";
+
+  // SVG circular ring calculation (radius 24, circumference ~150.8)
+  const radius = 24;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset = circumference - (score / 100) * circumference;
+
+  return (
+    <div className="w-full space-y-2.5 pt-1">
+      <div className="flex items-center gap-4">
+        {/* Circular SVG Score Ring */}
+        <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
+          <svg className="w-full h-full -rotate-90" viewBox="0 0 60 60">
+            <circle
+              cx="30"
+              cy="30"
+              r={radius}
+              className="text-border/60"
+              strokeWidth="5"
+              stroke="currentColor"
+              fill="transparent"
+            />
+            <circle
+              cx="30"
+              cy="30"
+              r={radius}
+              className={`${strokeColor} transition-[stroke-dashoffset] duration-500 ease-out`}
+              strokeWidth="5"
+              strokeDasharray={circumference}
+              strokeDashoffset={strokeDashoffset}
+              strokeLinecap="round"
+              stroke="currentColor"
+              fill="transparent"
+            />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className={`text-sm font-black font-mono tabular-nums leading-none ${strokeColor}`}>
+              {score}
+            </span>
+            <span className="text-[8px] font-mono text-muted-foreground leading-none mt-0.5">/100</span>
+          </div>
+        </div>
+
+        {/* Risk Level & Segmented Meter Bar */}
+        <div className="flex-1 space-y-1">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-sans font-semibold text-foreground">
+              {isHighRisk ? "Red-Ocean Risk" : isModerate ? "Moderate Traction Risk" : "High Viability"}
+            </span>
+            <span className={`text-[10px] font-mono font-bold uppercase ${strokeColor}`}>
+              {isHighRisk ? "Caution" : isModerate ? "Feasible" : "Defensible"}
+            </span>
+          </div>
+          {/* Segmented Risk Meter Bar */}
+          <div className="w-full h-2 rounded-full bg-muted/80 overflow-hidden flex gap-0.5 p-0.5 border border-border/40">
+            <div className={`h-full rounded-xs transition-all duration-300 ${score < 30 ? "w-[20%] bg-accent-danger animate-pulse" : "w-[20%] bg-accent-danger/40"}`} />
+            <div className={`h-full rounded-xs transition-all duration-300 ${score >= 30 && score < 50 ? "w-[20%] bg-rose-500" : score >= 50 ? "w-[20%] bg-rose-500/40" : "w-[20%] bg-muted"}`} />
+            <div className={`h-full rounded-xs transition-all duration-300 ${score >= 50 && score < 65 ? "w-[20%] bg-accent-warning" : score >= 65 ? "w-[20%] bg-accent-warning/40" : "w-[20%] bg-muted"}`} />
+            <div className={`h-full rounded-xs transition-all duration-300 ${score >= 65 && score < 80 ? "w-[20%] bg-emerald-500/80" : score >= 80 ? "w-[20%] bg-emerald-500/40" : "w-[20%] bg-muted"}`} />
+            <div className={`h-full rounded-xs transition-all duration-300 ${score >= 80 ? "w-[20%] bg-accent-success" : "w-[20%] bg-muted"}`} />
+          </div>
+          <div className="flex justify-between text-[9px] font-mono text-muted-foreground pt-0.5">
+            <span>Fatal</span>
+            <span>Fragile</span>
+            <span>Viable</span>
+            <span>Moat</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Critical Risk Alert Banner for Low-Score Audits (< 50) */}
+      {isHighRisk && (
+        <div className="flex items-start gap-2 p-2.5 rounded-xl border border-accent-danger/30 bg-accent-danger/10 text-accent-danger text-xs font-sans">
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <span className="font-bold">Downside Exposure Warning</span>
+            <p className="text-[11px] text-foreground/80 leading-normal">
+              Customer acquisition cost exceeds projected revenue or incumbents bundle this feature for free.
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 interface PresetIdea {
   id: string;
   label: string;
@@ -340,23 +433,13 @@ export function ValidationSandbox() {
 
                       {/* Score Badge + Dynamic Yashi Reaction */}
                       <div className="shrink-0 flex items-start sm:items-end flex-col gap-2">
-                        <div className="flex items-center sm:flex-col sm:items-end gap-3 sm:gap-0">
-                          <span className="text-xs font-sans font-medium text-muted-foreground">Viability Score</span>
-                          <div className="flex items-baseline gap-1">
-                            <span className={`text-4xl font-extrabold font-mono tabular-nums tracking-tight ${
-                              selectedPreset.score >= 75 
-                                ? "text-accent-success"
-                                : selectedPreset.score >= 50
-                                ? "text-accent-warning"
-                                : "text-accent-danger"
-                            }`}>
-                              {selectedPreset.score}
-                            </span>
-                            <span className="text-sm font-mono tabular-nums text-muted-foreground">/100</span>
-                          </div>
-                        </div>
                         <YashiScoreReaction score={selectedPreset.score} />
                       </div>
+                    </div>
+
+                    {/* Calibrated Score Ring & Segmented Risk Meter Bar */}
+                    <div className="p-4 rounded-2xl border border-border/70 bg-surface-elevated/50">
+                      <ScoreRingAndMeter score={selectedPreset.score} />
                     </div>
 
                     {/* Breakdown Grid */}
@@ -497,26 +580,17 @@ export function ValidationSandbox() {
 
                 {/* Live Calculated Gauge Column */}
                 <div className="p-6 rounded-2xl border border-border/80 bg-background/60 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <span className="text-xs font-sans font-medium uppercase tracking-wider text-muted-foreground">
-                      Live Viability Projection
-                    </span>
-                    <div className="flex items-center justify-between flex-wrap gap-2">
-                      <div className="flex items-baseline gap-2">
-                        <span className={`text-5xl font-black font-mono tabular-nums tracking-tight ${
-                          calculatedScore >= 75
-                            ? "text-accent-success"
-                            : calculatedScore >= 50
-                            ? "text-accent-warning"
-                            : "text-accent-danger"
-                        }`}>
-                          {calculatedScore}
-                        </span>
-                        <span className="text-sm font-mono tabular-nums text-muted-foreground">/100</span>
-                      </div>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-sans font-medium uppercase tracking-wider text-muted-foreground">
+                        Live Viability Projection
+                      </span>
                       <YashiScoreReaction score={calculatedScore} />
                     </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed font-sans">
+
+                    <ScoreRingAndMeter score={calculatedScore} />
+
+                    <p className="text-xs text-muted-foreground leading-relaxed font-sans pt-1">
                       {calculatedScore >= 75
                         ? "Favorable market dynamics. Strong pricing leverage outweighs competitive resistance."
                         : calculatedScore >= 50

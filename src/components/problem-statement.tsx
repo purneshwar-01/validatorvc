@@ -4,6 +4,7 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import { AlertOctagon, TrendingDown, Clock, MessageSquareX, ArrowRight } from "lucide-react";
 import { Counter } from "@/components/ui/counter";
+import { ScrollStatement } from "./scroll-statement";
 
 interface ProblemMetric {
   stat: string;
@@ -48,10 +49,13 @@ export function ProblemStatement() {
   return (
     <section
       id="problem"
-      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 border-t border-border/80 scroll-mt-24"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 border-t border-border/80 scroll-mt-24 space-y-16"
     >
+      {/* Scroll-Scrubbed Word-by-Word Illumination Statement */}
+      <ScrollStatement />
+
       {/* Section Header */}
-      <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
+      <div className="max-w-3xl mx-auto text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-sans font-medium text-muted-foreground shadow-xs">
           <AlertOctagon className="w-3.5 h-3.5 text-accent-danger" />
           <span>The Cost of Unvalidated Building</span>
@@ -71,14 +75,18 @@ export function ProblemStatement() {
         </p>
       </div>
 
-      {/* 3 Visceral Problem Cards */}
+      {/* 3 Visceral Problem Cards with GPU clip-path curtain wipe reveals */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {PROBLEMS.map((problem, idx) => {
           const Icon = problem.icon;
           return (
-            <div
+            <motion.div
               key={idx}
-              className="relative overflow-hidden p-8 rounded-3xl border border-border/80 bg-surface backdrop-blur-md shadow-lg hover:border-foreground/20 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between space-y-6 group"
+              initial={{ clipPath: "inset(12% 0% 0% 0%)", opacity: 0, y: 24 }}
+              whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="relative overflow-hidden p-8 rounded-3xl border border-border/80 bg-surface backdrop-blur-md shadow-lg hover:border-foreground/20 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between space-y-6 group will-change-[clip-path,transform,opacity]"
             >
               <div className="space-y-4">
                 {/* Metric Header */}
@@ -127,7 +135,7 @@ export function ProblemStatement() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
-            </div>
+            </motion.div>
           );
         })}
       </div>

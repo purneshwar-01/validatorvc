@@ -51,7 +51,7 @@ export function MercuryTiltCard() {
         <div className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-accent-success" />
           <span className="text-[11px] font-sans font-medium text-foreground">
-            Startup Kundali™ Audit
+            Startup Audit™
           </span>
         </div>
         <span className="text-[10px] font-sans font-medium text-muted-foreground px-2 py-0.5 rounded-full bg-surface-elevated">

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Preloader } from "@/components/preloader";
@@ -28,6 +28,14 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   display: "swap",
   weight: ["400", "500", "600"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+  weight: ["400"],
+  style: ["normal", "italic"],
 });
 
 const staticLogo = getAssetUrl("/brand/logo-static.jpg");
@@ -102,7 +110,7 @@ export default function RootLayout({
       <head />
       <body 
         suppressHydrationWarning 
-        className={`${dmSans.variable} ${bricolage.variable} ${jetbrainsMono.variable} min-h-screen flex flex-col font-sans antialiased selection:bg-primary/20 selection:text-primary`}
+        className={`${dmSans.variable} ${bricolage.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} min-h-screen flex flex-col font-sans antialiased selection:bg-primary/20 selection:text-primary`}
       >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <Preloader />

@@ -95,7 +95,7 @@ You are building Step 3 of Phase 1 for ValidatorVc following @docs/01_PRD_PRODUC
    - Engineered compact top padding below the floating Navbar (`pt-16 sm:pt-20 pb-4`) so entire Hero (H1 + subtext + 3 feature pills + Waitlist form + trust line) fits cleanly within `100vh` without vertical clipping.
    - Yashi fills the full right half (`~52–55%` width, full height from below Navbar to bottom of `100vh`), centered and bottom-aligned with generous top headroom so head/hair is never cropped.
    - Strictly remove all rectangular borders, outer cards, box-shadows, `"Yashi • Active Partner"` badge, and `"Scroll to scrub"` captions.
-   - Below-the-fold sections (`Startup Kundali`, `Sticky Cards`) remain completely hidden below the pin spacer until unpinning — zero text overlap.
+   - Below-the-fold sections (`Startup Audit`, `Sticky Cards`) remain completely hidden below the pin spacer until unpinning — zero text overlap.
 2. Render Native Alpha-Transparent `<canvas>` (`YashiScrollCanvas`):
    - Sequence assets: `public/brand/yashi-frames/1.png`..`41.png` (41 true alpha-transparent PNGs, 1920x1080).
    - Use standard 2D canvas `ctx.clearRect` on every frame draw with `devicePixelRatio` clamped at `Math.min(window.devicePixelRatio, 2)`.
@@ -105,7 +105,7 @@ You are building Step 3 of Phase 1 for ValidatorVc following @docs/01_PRD_PRODUC
 3. Single Unified GSAP ScrollTrigger Timeline (`pin: true`, `pinSpacing: true`, `anticipatePin: 1`, `scrub: 0.35`, `end: "+=2200"`):
    - **0% → 55% scroll (Pinned Scrubbing & Copy Fade):** Frames `1.png → 25.png` scrub smoothly while Hero remains pinned at `100vh`. Left copy fades out (`opacity: 1 → 0`, `y: 0 → -24px` starting at progress 0.15 to stop initial wobble) and canvas translates toward horizontal center.
    - **55% → 100% scroll (In-Laptop Preview & Non-Clipping Portal Zoom):** Frames `26.png → 41.png` scrub as Yashi holds the dark laptop screen toward camera. The `Autonomous B2B Workflow Agent` preview card is locked dead-center strictly inside the black laptop screen (`scale: ~0.28–0.33, xPercent: 22, yPercent: 4, borderRadius: 12px, overflow: hidden`) during mid-zoom (55%–80%), then smoothly expands to **exact `scale: 1.0`** (NEVER > 1.0) centered in the viewport at 95%–100% progress.
-   - **Clean Unpin & Smooth Handoff:** Unpins cleanly at 100% into the full interactive page (`Startup Kundali` → `Sticky Cards` → `Validation Sandbox` → ...), reversing smoothly back to Frame 1 on scroll up with zero abrupt jump.
+   - **Clean Unpin & Smooth Handoff:** Unpins cleanly at 100% into the full interactive page (`Startup Audit` → `Sticky Cards` → `Validation Sandbox` → ...), reversing smoothly back to Frame 1 on scroll up with zero abrupt jump.
    - Wrap all GSAP animations in `gsap.context()` with mandatory `ctx.revert()` cleanup on unmount.
 4. Navigation & Z-Index Guarantees:
    - Ensure Navbar (`z-50`) and `TopCornerLamp` (`z-50`) remain clickable at all times.
@@ -133,16 +133,16 @@ You are building Step 4 of Phase 1 for ValidatorVc following @docs/01_PRD_PRODUC
 ### Task Objectives:
 Implement the 7-Step High-Converting Page Architecture:
 1. **Hero (100vh Pinned Laptop Portal):**
-   - 41-frame alpha-transparent canvas scrubbing (`1.png..41.png`), `@kokonutui/dot-field` halftone membrane, and expanding in-laptop report card.
-   - High-trust copy: "Validate Your Startup In 60 Seconds" / "Without wasting 6 months building something nobody wants".
-2. **Social Proof (Founder Proof Cards & 100+ Live Databases Marquee) (`#social-proof`):**
+   - 41-frame alpha-transparent canvas scrubbing (`1.png..41.png`), `@kokonutui/dot-field` halftone membrane, Hero 3D Depth Sandwich (`"VALIDATE"` watermark), and expanding in-laptop report card.
+   - High-trust copy: "Validate Your Startup In 60 Seconds" / "Without wasting 6 months building something nobody wants" with `Instrument Serif` italic accents.
+2. **Social Proof (Founder Proof Cards & Real Monochrome SVG Logo Marquee) (`#social-proof`):**
    - Positioned immediately after Hero to anchor trust in first 5 seconds.
    - Metrics: `$140,000 saved`, `6 Months runway saved`, `100% IP check`.
-   - Dual-track kinetic marquee with 100+ data sources across VC, review, and patent repositories.
+   - Dual-track velocity-boosted marquee with inline monochrome SVG brand logos.
 3. **Problem Statement (`#problem`):**
-   - Concrete breakdown of the brutal cost of building in the dark ($100k+ burn, 6-9 months lost).
-4. **Solution / Value (Startup Kundali & Validation Sandbox) (`#solution`):**
-   - 15-Page Startup Kundali 3D tilt preview + Interactive Validation Sandbox with parametric sliders.
+   - Word-by-word scroll-scrubbed statement followed by 3 Problem Trap cards with `clip-path` curtain wipe reveals.
+4. **Solution / Value (Startup Audit, X-Ray Wipe Slider & Validation Sandbox) (`#solution`):**
+   - 15-Page Startup Audit 3D tilt preview + Interactive Before/After X-Ray Wipe Slider + Interactive Validation Sandbox with parametric sliders and low-score diagnostic meter.
 5. **How It Works (3 Steps) (`#how-it-works`):**
    - 3 progressive sticky stacking cards (`01: Thesis Stress-Test`, `02: 100+ Live Scrapers`, `03: VC-Ready Scorecard`).
    - Step 02 mini badge enforced with `whitespace-nowrap px-3 py-1`.

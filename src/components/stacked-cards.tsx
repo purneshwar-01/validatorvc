@@ -68,7 +68,7 @@ const CARDS_DATA = [
     step: "03",
     tag: "VC-Ready Verdict Scorecard",
     title: "Empirical 0–100 Venture Viability Score",
-    subtitle: "The quantitative 'Startup Kundali' pitch deck audit",
+    subtitle: "The quantitative 'Startup Audit' pitch deck audit",
     description:
       "Get an objective 15-page diagnostic report with a single composite viability score (0–100), broken down across Defensibility, Market Timing, Regulatory Risk, and Unit Economics. Used by scout angels to vet 50+ decks weekly.",
     accent: "text-accent-success",

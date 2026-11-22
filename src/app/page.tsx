@@ -1,5 +1,5 @@
 import * as React from "react";
-import { HeroSection, StartupKundaliSection } from "@/components/hero-section";
+import { HeroSection, StartupAuditSection } from "@/components/hero-section";
 import { Testimonials } from "@/components/testimonials";
 import { LogoMarquee } from "@/components/logo-marquee";
 import { ProblemStatement } from "@/components/problem-statement";
@@ -22,8 +22,8 @@ export default function HomePage() {
       {/* 3. Problem Statement (The Real Cost of Building in the Dark) */}
       <ProblemStatement />
 
-      {/* 4. Solution / Value (15-Page Startup Kundali 3D Tilt Preview & Interactive Validation Sandbox) */}
-      <StartupKundaliSection />
+      {/* 4. Solution / Value (15-Page Startup Audit 3D Tilt Preview & Interactive Validation Sandbox) */}
+      <StartupAuditSection />
       <ValidationSandbox />
 
       {/* 5. How It Works (3 Steps: Sticky Stacked Cards 01, 02, 03) */}

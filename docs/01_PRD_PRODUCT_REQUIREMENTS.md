@@ -53,7 +53,7 @@ journey
 
 ### Persona C: "The Seed-Stage Angel / VC Scout" (Alex)
 - **Profile:** Reviews 50 pitch decks weekly, needs instant signal on competitor density and defensibility.
-- **Goal:** Paste a 1-line concept and get an objective 15-page "Startup Kundali" report.
+- **Goal:** Paste a 1-line concept and get an objective 15-page "Startup Audit" report.
 
 ---
 
@@ -84,12 +84,12 @@ journey
 - **Tight `100vh` Hero Framing & Full-Bleed Top Anchoring (`scroll = 0`):**
   - Compact top padding below the floating Navbar (`pt-16 sm:pt-20 pb-4`) engineered so the complete Hero hierarchy (H1 headline, subheadline, 3 value-prop badges, Waitlist input form, and trust micro-copy) fits comfortably within `100vh` across all desktop and mobile viewports with zero vertical clipping or wasted dead space.
   - **Larger Full-Bleed Yashi Touching Top Edge (`scroll = 0`):** On `scroll = 0` (frames `1..22`), Yashi is scaled ~15–20% larger in the right column, anchored right up to the top edge of the viewport (`top-0`, positioned behind the `z-50` floating Navbar) so her top hair edge touches the top of the screen seamlessly with zero floating gap or visible flat cut-off. As frames advance past frame 22 into frames `23..36`, the framing smoothly interpolates into full-laptop framing.
-  - **Zero Fast-Scroll Bleed & Explicit Stacking:** Pinned Hero outer container features an explicit opaque background (`bg-[#FAFAFA] dark:bg-[#09090B]`) and `z-20` stacking with `pinSpacing: true` so the `Startup Kundali` section below can never bleed or overlap behind Yashi even during fast reverse scrolling.
+  - **Zero Fast-Scroll Bleed & Explicit Stacking:** Pinned Hero outer container features an explicit opaque background (`bg-[#FAFAFA] dark:bg-[#09090B]`) and `z-20` stacking with `pinSpacing: true` so the `Startup Audit` section below can never bleed or overlap behind Yashi even during fast reverse scrolling.
   - **Atmospheric Background & Dot Field Halftone Membrane:**
     - Background layer features **Kokonut UI Dot Field** (`@kokonutui/dot-field` in `src/components/kokonutui/dot-field.tsx`), rendered behind the hero content and canvas stage (`absolute inset-0 w-full h-full pointer-events-auto z-0`).
-    - Halftone membrane responds dynamically to cursor movements and clicks (spring damping, ripple waves, and shockwaves), with subtle opacity and radial masking (`maskImage`) ensuring zero distraction or contrast degradation for text readability.
-    - Zero card borders, zero bounding boxes, zero box shadows, zero background tints, zero `"Yashi • Active Partner"` badge, and zero `"Scroll to scrub"` caption.
-  - Below-the-fold sections (`Startup Kundali`, `Sticky Cards`) remain completely hidden below the pin spacer until the Laptop Portal zoom completes — zero text bleed or overlap.
+    - Halftone membrane responds dynamically to cursor movements and clicks (spring damping, ripple waves, and shockwaves), with subtle opacity and radial masking (`maskImage`) ensuring zero distraction or contrast degradation for text readability. Tracks window pointermove for full-width responsiveness.
+    - **Hero 3D Depth Sandwich:** Giant bold display word (`"VALIDATE"`) layered at `z-0` behind transparent Yashi `<canvas>` (`z-10`) with realistic soft studio drop-shadow and subtle scroll parallax, creating deep spatial layers while keeping Hero copy (`z-20`) and the `1.png..41.png` Pinned Laptop Portal Zoom 100% smooth.
+  - Below-the-fold sections (`Startup Audit`, `Sticky Cards`) remain completely hidden below the pin spacer until the Laptop Portal zoom completes — zero text bleed or overlap.
 - **Copy Structure:**
   - Headline (H1): "Validate Your Startup In 60 Seconds Across 100+ Live Databases."
   - Subheadline: "Without wasting 6 months building something nobody wants. Get cold, empirical market truth stress-tested across 100+ live databases before writing code."
@@ -114,7 +114,7 @@ journey
     - Every heading, metric (`92%`, `78%`, `Low`, `84/100`), and card edge fits 100% crisply inside the viewport with zero horizontal overflow or edge clipping.
     - **Opaque Surface & Ghosting Elimination:** The in-laptop preview card is 100% opaque (`bg-white dark:bg-[#111114]`, zero transparency). The underlying laptop canvas fades out (`opacity: 1 → 0`) in the final 15% of the zoom (progress 0.85 → 1.0) so Yashi's face never ghosts behind the preview text.
   - **Stage 3 (Clean Smooth Unpin & Bidirectional Reversibility):**
-    - The final 10% of the Hero pin transitions smoothly into the `Startup Kundali` section with zero abrupt jump.
+    - The final 10% of the Hero pin transitions smoothly into the `Startup Audit` section with zero abrupt jump.
     - Reverse scrolling smoothly shrinks back out of the laptop screen and restores Frame 1 with zero layout jitter.
 - **Sidekick Timing & Navigation Guarantees:**
   - `YashiSidekickPill` stays strictly hidden (`opacity-0 pointer-events-none`) throughout the entire Hero pin (`scrollY <= 2200px`) and only appears AFTER the Hero unpins into the lower sections.
@@ -127,42 +127,46 @@ journey
 - **Framing & Visuals:**
   - Full-viewport pinned 100vh canvas (`bg-[#FAFAFA] dark:bg-[#09090B]`, `pin: true`).
   - Native alpha-transparent 41-frame sequence (`public/brand/yashi-frames/1.png`..`41.png`) loaded dynamically into an HTML5 canvas.
-  - Interactive background halftone membrane via `@kokonutui/dot-field` responding to cursor motion and shockwaves.
-  - In-laptop preview card locked to frames 30..41, scaling cleanly to 1.0 at viewport center.
+  - Interactive background halftone membrane via `@kokonutui/dot-field` responding to cursor motion and shockwaves across full window width.
+  - Hero 3D Depth Sandwich with giant background watermark (`"VALIDATE"`) at `z-0`, character canvas at `z-10`, and foreground text at `z-20`.
+  - In-laptop preview card locked to frames 30..41, scaling cleanly to 1.0 at viewport center with zero bottom gap.
 - **Copy Structure:**
-  - Headline (H1): "Validate Your Startup In 60 Seconds Across 100+ Live Databases."
+  - Headline (H1): "Validate Your Startup In 60 Seconds Across 100+ Live Databases." Enhanced with `Instrument Serif` italic accent for editorial elegance.
   - Subheadline: "Without wasting 6 months building something nobody wants. Get cold, empirical market truth stress-tested across 100+ live databases before writing code."
   - Badges: 100+ Live Data Feeds, Venture Viability Audit, Zero Hallucinations.
   - CTA Cluster: Monospace waitlist input + high-contrast Join Waitlist trigger + verified founder proof badges.
 
-### Step 2: Social Proof (Founder Proof Cards & 100+ Live Data Sources Marquee) (`#social-proof`)
-- **Placement:** Positioned immediately following the Hero pin release so visitors anchor trust within the first 5 seconds.
+### Step 2: Social Proof (Founder Proof Cards & Velocity-Accelerated SVG Brand Marquee) (`#social-proof`)
+- **Placement:** Positioned immediately following the Hero pin release so visitors anchor trust within the first 5 seconds. Differentiated cleanly from the Problem section by focusing on founder turnaround stories and outcome receipts.
 - **Founder Proof Metrics:**
   - Card 1: **$140,000 Saved** — Direct YC competitor detected before 4-month build phase.
   - Card 2: **6 Months Runway Saved** — Uncovered saturated CAC/LTV dynamics; guided profitable pivot before shipping code.
   - Card 3: **100% IP & Idea Confidentiality** — Automated patent & prior-art check with zero model training on submissions.
-- **Dual-Track Kinetic Marquee:**
-  - 100+ verified data sources running across continuous GPU-accelerated horizontal tracks:
-    - Track 1: Startup & VC Databases (Crunchbase, PitchBook, Tracxn, Dealroom, YC Directory, Product Hunt).
-    - Track 2: Intelligence & Customer Sentiment (SEC EDGAR, Google Patents, Reddit r/startups, GitHub, G2, Trustpilot).
+- **Scroll-Velocity Accelerated SVG Brand Marquee:**
+  - Crisp inline monochrome SVG logos (`Y Combinator`, `Sequoia`, `a16z`, `GitHub`, `Reddit`, `Crunchbase`, `Product Hunt`, `Stripe`, `SEC`, `USPTO`).
+  - Velocity-boosted animation via Framer Motion `useVelocity`: marquee dynamically accelerates during fast scrolling and settles gracefully when scroll slows down.
 
 ### Step 3: Problem Statement (The Brutal Cost of Building in the Dark) (`#problem`)
+- **Scroll-Scrubbed Word-by-Word Statement:** Precedes the problem cards with an editorial thesis statement that illuminates word-by-word on scroll from low opacity to full contrast.
+- **`clip-path` Curtain Wipe Reveals:** The 3 Problem Trap cards reveal via smooth GPU-only `clip-path` curtain wipes on scroll.
 - **Objective:** Articulate the exact visceral pain point founders face: the catastrophic financial and time waste of building unvalidated products.
 - **Key Pain Architecture:**
-  - **The Sunk Capital Trap:** The average pre-seed founder burns $80,000–$150,000 and 6–9 months building MVPs before discovering 3 funded competitors already dominate the space.
-  - **Polite Confirmation Bias:** Friends, family, and sycophantic chatbots give enthusiastic, empty encouragement instead of empirical unit-economic reality.
-  - **The Research Friction:** Thorough competitive intelligence across patents, reviews, regulatory filings, and user sentiment takes 40+ grueling manual hours.
+  - **The Sunk Capital Trap ($100k+):** The average pre-seed founder burns $80,000–$150,000 and 6–9 months building MVPs before discovering 3 funded competitors already dominate the space.
+  - **Polite Confirmation Bias (0 Signal):** Friends, family, and sycophantic chatbots give enthusiastic, empty encouragement instead of empirical unit-economic reality.
+  - **Opportunity Cost (6–9 Mos):** Thorough competitive intelligence across patents, reviews, regulatory filings, and user sentiment takes 40+ grueling manual hours.
 
-### Step 4: Solution / Value (Startup Kundali 3D Tilt Preview & Interactive Validation Sandbox) (`#solution`)
-- **Part A: 15-Page "Startup Kundali" 3D Tilt Report Preview:**
+### Step 4: Solution / Value (Startup Audit 3D Tilt Preview, X-Ray Wipe Slider & Interactive Sandbox) (`#solution`)
+- **Part A: 15-Page "Startup Audit" 3D Tilt Report Preview:**
   - Visual demonstration of the comprehensive venture intelligence report.
   - Interactive Mercury-style 3D tilt responding to mouse coordinates with spring dampening, flattening on hover for granular inspection.
   - Live preview sections: Venture Viability Score (`84/100`), Competitor Radar (7 competitors mapped across stealth, bootstrapped, and enterprise), Customer Pain Point Extraction (top complaints from Reddit/G2), and Unit Economics Guidance.
-- **Part B: Interactive Validation Sandbox:**
+- **Part B: Interactive Before/After X-Ray Wipe Slider:**
+  - Side-by-side interactive wipe slider demonstrating generic AI hype vs ValidatorVc's cold empirical audit receipts.
+  - Draggable / hoverable split line with responsive touch controls.
+- **Part C: Interactive Validation Sandbox & Low-Score Diagnostic Meter:**
   - Monospace command-style input (`validatorvc > |`) with instant client-side telemetry preview (0.3s latency).
   - 4 clickable presets ("Stripe for drone deliveries", "AI legal assistant for California tenant law", "Figma for sound engineers", "Automated SOC2 for Supabase").
-  - Dynamic parametric sliders (TAM, Competition Density, Regulatory Risk) with reactive scoring badges:
-    - Score >= 75: Green accent badge `"High Defensibility"` (Clear pricing leverage).
+  - Dynamic parametric sliders (TAM, Competition Density, Regulatory Risk) with reactive scoring badges and sharp Score Ring / Risk Meter telemetry for low scores (<50).
     - Score 50–74: Amber accent badge `"Fragile Economics"` (Validate acquisition channel).
     - Score < 50: Coral danger badge `"High Market Risk"` (Incumbents have overwhelming distribution).
 
