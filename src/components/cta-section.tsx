@@ -3,8 +3,6 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Sparkles, ShieldCheck, Database, Zap } from "lucide-react";
-import { CardParticleWave } from "@/components/ui/card-particle-wave";
-import { CardSpotlight } from "@/components/ui/card-spotlight";
 
 export function CtaSection() {
   const [email, setEmail] = React.useState("");
@@ -28,11 +26,7 @@ export function CtaSection() {
       className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 scroll-mt-24"
     >
       <div className="relative rounded-3xl border border-border/80 bg-surface backdrop-blur-xl p-8 sm:p-12 lg:p-16 shadow-2xl overflow-hidden text-center max-w-5xl mx-auto">
-        {/* 3D Perspective Sine Wave Grid & Cursor Spotlight (Clean Monochrome Surface) */}
-        <CardParticleWave amplitude={15} speed={0.016} />
-        <CardSpotlight />
-
-        <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+        <div className="max-w-2xl mx-auto space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-xs font-sans font-medium text-primary shadow-xs">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Phase 1 Private Beta</span>

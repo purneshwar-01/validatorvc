@@ -71,7 +71,7 @@ export function LogoMarquee() {
           {[...VENTURE_ECOSYSTEM, ...VENTURE_ECOSYSTEM].map((item, idx) => (
             <div
               key={`track1-${idx}`}
-              className="mx-2 shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl border border-border/70 bg-surface/80 backdrop-blur-xs text-xs font-sans font-medium text-foreground hover:border-primary/50 transition-colors"
+              className="mx-2 shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl border border-border/70 bg-surface/80 backdrop-blur-xs text-xs font-sans font-medium text-foreground hover:border-foreground/30 transition-colors"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               <span className="font-semibold">{item.name}</span>

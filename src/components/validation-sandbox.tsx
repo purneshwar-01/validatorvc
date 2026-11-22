@@ -16,8 +16,6 @@ import {
   ShieldAlert
 } from "lucide-react";
 import { getAssetUrl } from "@/lib/utils";
-import { CardParticleWave } from "@/components/ui/card-particle-wave";
-import { CardSpotlight } from "@/components/ui/card-spotlight";
 
 function YashiScoreReaction({ score }: { score: number }) {
   const isConfident = score >= 75;
@@ -291,12 +289,8 @@ export function ValidationSandbox() {
               </div>
 
               {/* Simulation Output Card */}
-              <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-surface/85 backdrop-blur-md p-6 sm:p-8 shadow-xl transition-[border-color,box-shadow] duration-200">
-                {/* 3D Perspective Sine Wave Grid & Cursor Spotlight */}
-                <CardParticleWave amplitude={12} speed={0.016} />
-                <CardSpotlight />
-
-                <div className="relative z-10">
+              <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-surface backdrop-blur-md p-6 sm:p-8 shadow-xl transition-[border-color,box-shadow] duration-200">
+                <div>
                   <AnimatePresence mode="wait">
                     {isSimulating ? (
                       <motion.div
@@ -423,13 +417,9 @@ export function ValidationSandbox() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="relative overflow-hidden p-6 sm:p-8 rounded-3xl border border-border/80 bg-surface/85 backdrop-blur-md shadow-xl space-y-8"
+              className="relative overflow-hidden p-6 sm:p-8 rounded-3xl border border-border/80 bg-surface backdrop-blur-md shadow-xl space-y-8"
             >
-              {/* 3D Perspective Sine Wave Grid & Cursor Spotlight */}
-              <CardParticleWave amplitude={12} speed={0.016} />
-              <CardSpotlight />
-
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Sliders Column */}
                 <div className="lg:col-span-2 space-y-6">
                   {/* Slider 1: TAM */}

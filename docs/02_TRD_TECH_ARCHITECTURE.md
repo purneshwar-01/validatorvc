@@ -94,14 +94,11 @@ flowchart TD
   - **Kinetic Typography Reveals (`emilkowalski/skills`):**
     - Hero Arrival Reveal: Masked line/word reveal (`y: 100% -> 0%`, `opacity: 0 -> 1`, `cubic-bezier(0.16, 1, 0.3, 1)`) triggered after preloader completes or on mount.
     - Section H2 Viewport Reveals: GPU-only `whileInView` slide-up reveals (`opacity: 0 -> 1, y: 24 -> 0`, cubic-bezier `(0.16, 1, 0.3, 1)`, `viewport={{ once: true, margin: "-50px" }}`), respecting `prefers-reduced-motion`.
-  - **Performance-Safe Card Particle Wave (`card-particle-wave.tsx`):**
-    - Zero-dependency HTML5 2D `<canvas>` 3D-projected sine-wave dot grid inspired by 21st.dev `ParticleWave`.
-    - Strictly avoids `three` and avoids spawning 12 separate `THREE.WebGLRenderer` contexts (which violates the browser's 8–16 WebGL context limit and freezes lower-memory hardware).
-    - Uses `ResizeObserver` for exact card boundary tracking, caps `devicePixelRatio` at `2` (`Math.min(window.devicePixelRatio || 1, 2)`), and uses `IntersectionObserver` to auto-pause the animation loop when cards leave the viewport.
-    - Theme-aware opacity calibration: `rgba(255,255,255,0.22)` in Dark Mode, `rgba(9,9,11,0.14)` in Light Mode, keeping text contrast WCAG AA/AAA compliant.
-    - Integrated as `z-0` background in Social Proof cards, Problem Statement cards, Sandbox cards, Sticky Steps cards, and the Final CTA card.
+  - **Clean Neutral Card Surfaces & Crisp Borders:**
+    - Cards across Social Proof, Problem Statement, Validation Sandbox, Sticky Steps, and the Final CTA use clean `#FFFFFF` (light mode) / `#111114` (dark mode) surfaces (`bg-surface`) with crisp neutral `#E4E4E7` / `#27272A` borders (`border-border/80`).
+    - Cursor-tracking radial spotlight / sun-ray border glows and blue card hover tints are omitted in favor of an understated, high-contrast Swiss editorial finish.
   - **Final CTA Surface Pure Monochrome Calibration:**
-    - Removal of the legacy blue spotlight glow (`bg-primary/10 blur-3xl`) to establish an editorial monochrome finish (`#FFFFFF` in light mode, `#111114` in dark mode).
+    - Removal of the legacy blue spotlight glow (`bg-primary/10 blur-3xl`) to establish an editorial monochrome finish (`#FFFFFF` in light mode, `#111114` in dark mode) with neutral borders.
   - **Numeric Telemetry Count-Up Micro-Animations:**
     - Framer-motion driven GPU-only counter triggers upon card entry (`whileInView`, `once: true`), interpolating numbers (`$140,000`, `6 Months`, `100%`, `$100k+`).
   - **Non-Blocking Yashi Sidekick Pill Positioning:**

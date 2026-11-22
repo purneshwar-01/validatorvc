@@ -228,25 +228,13 @@ All visual and 3D implementations MUST reference these exact verified workspace 
   - Pure CSS Radix Accordion `@keyframes accordion-down` and `@keyframes accordion-up` in `src/app/globals.css`.
   - Global `scroll-mt-24` on `#how-it-works`, `#sources`, `#preview`, `#faq`, and `#waitlist` preventing header overlap.
 
-### 5.6 Performance-Safe Card Particle Wave (`card-particle-wave.tsx`)
-- **Zero-Dependency 2D Canvas Projection:**
-  - Emulates 21st.dev 3D perspective sine-wave dot grid using standard HTML5 2D `<canvas>`.
-  - Avoids `three` and avoids spawning 12 separate `THREE.WebGLRenderer` contexts (preventing mobile WebGL context exhaustion crashes).
-  - Dots calculated with perspective projection: `x_proj = (x - cx) * fov / (z + fov) + cx`, `y_proj = (y - cy + wave_y) * fov / (z + fov) + cy`.
-- **Resource Management & Battery Safety:**
-  - Scoped via `ResizeObserver` to exact card dimensions.
-  - Device pixel ratio clamped: `Math.min(window.devicePixelRatio || 1, 2)`.
-  - `IntersectionObserver` automatically halts `requestAnimationFrame` when the card is off-screen.
-  - `prefers-reduced-motion` renders a single static wave frame without running an animation loop.
-- **Theme & Contrast Calibration:**
-  - Dark mode: `rgba(255, 255, 255, 0.22)` particles over `#111114` card surface.
-  - Light mode: `rgba(9, 9, 11, 0.14)` particles over `#FFFFFF` card surface.
-  - Zero interference with card text legibility; WCAG AA/AAA text contrast preserved.
-  - Interactive mouse ripple: Pointer proximity gently displaces nearby wave vertices.
+### 5.6 Clean Neutral Card Architecture
+- **Pure Neutral Surfaces & Crisp Borders:**
+  - Cards across Social Proof, Problem Statement, Validation Sandbox, Sticky Steps, and the Final CTA are styled with clean `#FFFFFF` (light mode) and `#111114` (dark mode) surfaces (`bg-surface`).
+  - Crisp neutral `#E4E4E7` / `#27272A` borders (`border-border/80`).
+  - No decorative canvas particle waves, cursor-following spotlights, or blue card hover tints, providing a calm, professional Swiss Neo-Grotesque finish.
 - **Pure Monochrome Final CTA Surface:**
   - Removal of the legacy blue spotlight tint (`bg-primary/10 blur-3xl`) to establish a clean, high-contrast monochrome surface.
-- **Interactive Cursor Spotlight:**
-  - Fine-pointer gated border illumination via `radial-gradient` tracking cursor coordinates.
 - **Non-Blocking Yashi Sidekick Pill:**
   - Sized compactly (`max-w-xs`, bottom-5 right-5) with collapsible behavior ensuring it never covers the Final CTA "Get Early Access" button or Sandbox controls.
 

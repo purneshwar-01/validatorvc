@@ -5,8 +5,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Flame, Database, Award, CheckCircle2, AlertTriangle, ArrowRight, ShieldCheck, Zap } from "lucide-react";
 import { getAssetUrl } from "@/lib/utils";
-import { CardParticleWave } from "@/components/ui/card-particle-wave";
-import { CardSpotlight } from "@/components/ui/card-spotlight";
 import { Counter } from "@/components/ui/counter";
 
 const CARDS_DATA = [
@@ -130,12 +128,8 @@ export function StackedCards() {
                 // Progressive top offset for stacking effect
                 top: `calc(5rem + ${idx * 1.5}rem)`,
               }}
-              className={`sticky rounded-3xl border border-border/80 bg-surface/90 backdrop-blur-md p-6 sm:p-10 lg:p-12 shadow-xl transition-[border-color,box-shadow] duration-200 ${card.borderAccent} overflow-hidden`}
+              className="sticky rounded-3xl border border-border/80 bg-surface backdrop-blur-md p-6 sm:p-10 lg:p-12 shadow-xl transition-[border-color,box-shadow] duration-200 hover:border-foreground/20 overflow-hidden"
             >
-              {/* 3D Perspective Sine Wave Grid & Cursor Spotlight */}
-              <CardParticleWave amplitude={14} speed={0.015} />
-              <CardSpotlight />
-
               {/* Background Step Watermark */}
               <div className="absolute right-4 bottom-2 text-7xl sm:text-9xl font-mono tabular-nums font-black text-foreground/[0.03] select-none pointer-events-none z-0">
                 {card.step}

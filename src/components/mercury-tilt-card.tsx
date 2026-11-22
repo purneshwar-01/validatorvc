@@ -44,7 +44,7 @@ export function MercuryTiltCard() {
         rotateY,
         transformStyle: "preserve-3d",
       }}
-      className="relative w-full max-w-sm rounded-2xl border border-border/80 bg-surface/90 backdrop-blur-md p-4 shadow-xl transition-[border-color,box-shadow] duration-150 hover:border-primary/50 select-none overflow-hidden"
+      className="relative w-full max-w-sm rounded-2xl border border-border/80 bg-surface/90 backdrop-blur-md p-4 shadow-xl transition-[border-color,box-shadow] duration-150 hover:border-foreground/20 select-none overflow-hidden"
     >
       {/* Top Header of Mockup Report */}
       <div className="flex items-center justify-between pb-3 border-b border-border/60">
