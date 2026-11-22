@@ -253,8 +253,8 @@ export function retargetMixamoAnimation(
   - `devicePixelRatio` clamped at `Math.min(window.devicePixelRatio, 2)`.
   - On `prefers-reduced-motion: reduce`, pinning and scrubbing are disabled, presenting static frame `1.png` with standard linear scrolling.
 - **7-Step High-Converting Page Architecture:**
-  - **Step 1: Hero (100vh Pinned Laptop Portal):** Single unified GSAP ScrollTrigger timeline pins the 100vh hero while scrubbing frames 1..41, centering the laptop and expanding the in-laptop report card with 3D depth sandwich.
-  - **Step 2: Social Proof (#social-proof):** Immediate post-hero trust anchor featuring founder proof cards ($140,000 saved, 6 months runway saved, 100% IP confidentiality) and velocity-accelerated monochrome SVG brand marquee.
+  - **Step 1: Hero (100vh Pinned Laptop Portal):** Single unified GSAP ScrollTrigger timeline pins the 100vh hero while scrubbing frames 1..41, centering the laptop and expanding the in-laptop report card with 3D depth sandwich (watermark positioned on right half behind Yashi's upper shoulders/head, `text-zinc-900/[0.08] dark:text-white/[0.09]`, and clean reload scroll reset to `top: 0`).
+  - **Step 2: Social Proof (#social-proof):** Immediate post-hero trust anchor featuring founder proof cards ($140,000 saved, 6 months runway saved, 100% IP confidentiality) and velocity-accelerated monochrome SVG brand marquee (50s/55s calm base pacing with gentle velocity nudge and hover pause).
   - **Step 3: Problem Statement (#problem):** Preceded by word-by-word scroll-illuminated statement. The brutal financial and runway cost of building in the dark ($100k+ burned, 6-9 months lost) with `clip-path` curtain reveals.
   - **Step 4: Solution / Value (#solution):** 15-Page Startup Audit 3D tilt report preview + Interactive Before/After X-Ray Wipe Slider + Interactive Validation Sandbox with parametric sliders and low-score diagnostic meter.
   - **Step 5: How It Works (#how-it-works):** Sticky Stacked Cards `01: Thesis Stress-Test`, `02: 100+ Live Scrapers`, `03: VC-Ready Scorecard` with dynamic sticky top offsets (`calc(5rem + idx * 1.5rem)`).

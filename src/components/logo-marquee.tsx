@@ -148,9 +148,11 @@ function wrapModulo(min: number, max: number, v: number) {
 function VelocityMarqueeTrack({
   items,
   reverse = false,
+  duration = 50,
 }: {
   items: BrandLogo[];
   reverse?: boolean;
+  duration?: number;
 }) {
   const baseX = useMotionValue(0);
   const { scrollY } = useScroll();
@@ -159,18 +161,23 @@ function VelocityMarqueeTrack({
     damping: 50,
     stiffness: 400,
   });
-  const velocityFactor = useTransform(smoothVelocity, [0, 1000], [0, 4], {
+  const velocityFactor = useTransform(smoothVelocity, [0, 1000], [0, 1.5], {
     clamp: false,
   });
 
   const [isHovered, setIsHovered] = React.useState(false);
 
+  // In `duration` seconds, baseX traverses 50% (the seamless repeat loop)
+  // e.g. duration=50s -> 50 / 50 = 1.0% per second
+  // duration=55s -> 50 / 55 = 0.909% per second
+  const baseSpeed = 50 / duration;
+
   useAnimationFrame((t, delta) => {
     if (isHovered) return;
     const direction = reverse ? 1 : -1;
-    let moveBy = direction * (delta / 1000) * 35; // base speed ~35px/s
-    const boost = Math.min(Math.abs(velocityFactor.get()), 5);
-    moveBy += direction * (delta / 1000) * boost * 40;
+    // Gentle scroll velocity nudge (subtle responsiveness without blurring past)
+    const boost = Math.min(Math.abs(velocityFactor.get()), 1.5);
+    const moveBy = direction * (delta / 1000) * (baseSpeed + boost * 0.4);
 
     baseX.set(baseX.get() + moveBy);
   });
@@ -234,11 +241,11 @@ export function LogoMarquee() {
 
       {/* Marquee Wrapper with Edge Fade Gradient Masks */}
       <div className="relative w-full overflow-hidden space-y-4 mask-marquee">
-        {/* Track 1: Scrolls Left with Velocity Boost */}
-        <VelocityMarqueeTrack items={BRAND_LOGOS_TRACK_1} reverse={false} />
+        {/* Track 1: Scrolls Left at calm 50s duration */}
+        <VelocityMarqueeTrack items={BRAND_LOGOS_TRACK_1} reverse={false} duration={50} />
 
-        {/* Track 2: Scrolls Right with Velocity Boost */}
-        <VelocityMarqueeTrack items={BRAND_LOGOS_TRACK_2} reverse={true} />
+        {/* Track 2: Scrolls Right at calm 55s duration */}
+        <VelocityMarqueeTrack items={BRAND_LOGOS_TRACK_2} reverse={true} duration={55} />
       </div>
     </section>
   );

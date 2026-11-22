@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { HeroSection, StartupAuditSection } from "@/components/hero-section";
 import { Testimonials } from "@/components/testimonials";
@@ -10,6 +12,16 @@ import { CtaSection } from "@/components/cta-section";
 import { YashiSidekickPill } from "@/components/yashi-sidekick-pill";
 
 export default function HomePage() {
+  // Ensure top-of-page landing on fresh reload
+  React.useEffect(() => {
+    if (typeof window !== "undefined" && !window.location.hash) {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, []);
+
   return (
     <div className="flex-1 flex flex-col items-center justify-start w-full relative">
       {/* 1. Hero (100vh Pinned Laptop Portal & 41-Frame Alpha Scrubbing) */}

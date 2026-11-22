@@ -224,9 +224,9 @@ All visual and 3D implementations MUST reference these exact verified workspace 
 
 ### 5.4 Scroll-Velocity Accelerated SVG Brand Marquee
 - **Real Monochrome Brand SVGs:** Renders crisp vector logos (`Y Combinator`, `Sequoia`, `a16z`, `GitHub`, `Reddit`, `Crunchbase`, `Product Hunt`, `Stripe`, `SEC`, `USPTO`).
-- **Velocity-Driven Scroll Boost:** Utilizes Framer Motion `useVelocity` + `useSpring` to dynamically accelerate marquee speed during fast scrolling and decelerate smoothly to base speed.
-- **Container:** `overflow-hidden w-full mask-gradient-x` (linear fade on left and right edges so content smoothly fades into viewport).
-- **Rows:** 2 parallel tracks running at alternating speeds, paused on user hover for accessibility.
+- **Calm, Readable Pacing:** Track 1 set to a calm, readable `50s` base duration; Track 2 set to `55s` base duration.
+- **Velocity-Driven Scroll Boost:** Utilizes Framer Motion `useVelocity` + `useSpring` with a dialed-down gentle nudge multiplier during active page scrolling, returning smoothly to base speed.
+- **Container & Hover:** `overflow-hidden w-full mask-gradient-x` (linear fade on left and right edges so content smoothly fades into viewport); pauses smoothly on user hover for effortless brand inspection.
 
 ### 5.5 Interactive X-Ray Wipe Slider & Diagnostic Sandbox
 - **Before/After X-Ray Wipe Slider (`#solution`):**
@@ -255,3 +255,5 @@ All visual and 3D implementations MUST reference these exact verified workspace 
 
 ## 6. Motion & Spatial Guidance (Scroll-World)
 - **Kinetic Pacing:** Guided by `.agents/skills/scroll-world/SKILL.md` to guarantee 60fps frame budgeting, spatial depth perception, and non-blocking scroll-linked triggers.
+- **Clean Top-of-Page Reload:** On initial client mount (when `window.location.hash` is empty), enforce `if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';` and `window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });` before ScrollTrigger setup to guarantee hard reloads (`F5`) always initialize at the top Hero state rather than mid-pin.
+- **Sharpened Depth-Sandwich Watermark:** Positioned specifically on the right half behind Yashi's upper shoulders/head (`top-[22%]` to `top-[25%]` within the portal coordinate system, completely clear of the left headline copy), styled with tuned contrast `text-zinc-900/[0.08] dark:text-white/[0.09]` and crisp edge shadow.

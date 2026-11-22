@@ -30,10 +30,12 @@ export function HeroSection() {
   // Manual scroll restoration on reload to prevent mid-pin jitter
   React.useEffect(() => {
     if (typeof window !== "undefined") {
-      if ("scrollRestoration" in window.history) {
-        window.history.scrollRestoration = "manual";
+      if (!window.location.hash) {
+        if ("scrollRestoration" in window.history) {
+          window.history.scrollRestoration = "manual";
+        }
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
       }
-      window.scrollTo(0, 0);
       ScrollTrigger.refresh();
     }
   }, []);
@@ -79,6 +81,13 @@ export function HeroSection() {
   // Full-Viewport Pinned Hero (100vh) & Shared 16:9 Coordinate-Locked Portal Timeline
   React.useEffect(() => {
     if (typeof window === "undefined") return;
+
+    if (!window.location.hash) {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    }
 
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mediaQuery.matches) {
@@ -136,8 +145,7 @@ export function HeroSection() {
         tl.to(
           watermarkEl,
           {
-            yPercent: -15,
-            opacity: 0.15,
+            yPercent: -12,
             ease: "none",
             duration: 0.8,
           },
@@ -235,17 +243,6 @@ export function HeroSection() {
         ref={portalStageRef}
         className="absolute inset-0 w-full h-screen pointer-events-none z-10 flex items-center justify-center overflow-hidden"
       >
-        {/* Hero 3D Depth Sandwich: z-0 Giant Subtle Display Watermark */}
-        <div
-          ref={watermarkRef}
-          aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 select-none overflow-hidden"
-        >
-          <span className="font-display font-black text-zinc-900/[0.035] dark:text-white/[0.04] text-[clamp(6rem,17vw,16rem)] leading-none tracking-tighter uppercase will-change-transform">
-            VALIDATE
-          </span>
-        </div>
-
         <div
           ref={portal16x9Ref}
           className="relative aspect-video h-screen max-w-none flex items-center justify-center will-change-transform z-10"
@@ -253,8 +250,19 @@ export function HeroSection() {
             transformOrigin: "50.0% 47.0%",
           }}
         >
+          {/* Hero 3D Depth Sandwich: z-0 Display Watermark positioned cleanly behind Yashi's upper shoulders/head */}
+          <div
+            ref={watermarkRef}
+            aria-hidden="true"
+            className="absolute top-[22%] sm:top-[24%] lg:top-[25%] left-1/2 -translate-x-1/2 pointer-events-none z-0 select-none overflow-hidden will-change-transform"
+          >
+            <span className="font-display font-black text-zinc-900/[0.08] dark:text-white/[0.09] text-[clamp(4.5rem,12vw,10.5rem)] leading-none tracking-[-0.04em] uppercase select-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.04)] dark:drop-shadow-[0_1px_2px_rgba(255,255,255,0.06)] block">
+              VALIDATE
+            </span>
+          </div>
+
           {/* Canvas scrubbing frames 1..41 with soft studio drop-shadow (z-10) */}
-          <div className="absolute inset-0 w-full h-full flex items-center justify-center filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_24px_50px_rgba(0,0,0,0.55)]">
+          <div className="absolute inset-0 w-full h-full flex items-center justify-center filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_24px_50px_rgba(0,0,0,0.55)] z-10">
             <YashiScrollCanvas ref={yashiRef} className="w-full h-full object-contain pointer-events-none" />
           </div>
 
