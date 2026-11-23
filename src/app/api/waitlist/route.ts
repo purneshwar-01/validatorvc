@@ -92,8 +92,96 @@ function getSupabaseClient() {
 }
 
 /**
- * Non-blocking Resend email dispatch:
- * 1. Confirmation receipt to the registered founder.
+ * Dispatches an email with primary Resend REST API and automatic fallback to Brevo REST API.
+ * 100% Cloudflare Edge compatible using standard native fetch().
+ */
+async function sendEmailWithFallback({
+  to,
+  subject,
+  html,
+  role,
+}: {
+  to: string;
+  subject: string;
+  html: string;
+  role: string;
+}): Promise<void> {
+  const resendApiKey = process.env.RESEND_API_KEY;
+  const brevoApiKey = process.env.BREVO_API_KEY;
+  const resendFrom = "ValidatorVc <onboarding@resend.dev>";
+  const brevoSenderEmail = process.env.BREVO_SENDER_EMAIL || "purneshwar.dev@gmail.com";
+
+  let sentViaResend = false;
+
+  // 1. Primary: Try Resend REST API
+  if (resendApiKey) {
+    try {
+      const resendRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: resendFrom,
+          to: [to],
+          subject,
+          html,
+        }),
+      });
+
+      if (resendRes.ok) {
+        console.log(`[Email] ${role} email dispatched successfully via resend.`);
+        sentViaResend = true;
+        return;
+      }
+
+      // Non-2xx response from Resend (e.g. 422 unverified domain sandbox check or quota)
+      console.warn(
+        `[Email] Resend returned non-2xx (${resendRes.status}) for ${role}. Attempting Brevo auto-fallback...`
+      );
+    } catch (resendErr) {
+      console.warn(`[Email] Resend connection exception for ${role}:`, resendErr);
+    }
+  }
+
+  // 2. Automatic Fallback: Try Brevo REST API
+  if (!sentViaResend && brevoApiKey) {
+    try {
+      const brevoRes = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+          accept: "application/json",
+          "api-key": brevoApiKey,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          sender: { name: "ValidatorVc", email: brevoSenderEmail },
+          to: [{ email: to }],
+          subject,
+          htmlContent: html,
+        }),
+      });
+
+      if (brevoRes.ok) {
+        console.log(`[Email] ${role} email dispatched successfully via brevo-fallback.`);
+        return;
+      }
+
+      console.warn(`[Email] Brevo fallback returned non-2xx (${brevoRes.status}) for ${role}.`);
+    } catch (brevoErr) {
+      console.warn(`[Email] Brevo fallback connection exception for ${role}:`, brevoErr);
+    }
+  }
+
+  if (!resendApiKey && !brevoApiKey) {
+    console.warn(`[Email] Neither RESEND_API_KEY nor BREVO_API_KEY configured for ${role}.`);
+  }
+}
+
+/**
+ * Non-blocking multi-provider email dispatch:
+ * 1. Confirmation receipt to the registered founder (Resend -> Brevo fallback).
  * 2. Instant notification alert to founder (purneshwar.dev@gmail.com).
  */
 async function dispatchNotificationEmails(
@@ -101,12 +189,6 @@ async function dispatchNotificationEmails(
   source: string,
   featureSuggestion?: string
 ) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    return;
-  }
-
-  const fromAddress = "ValidatorVc <onboarding@resend.dev>";
   const founderAlertEmail = "purneshwar.dev@gmail.com";
 
   // 1. User confirmation HTML
@@ -177,32 +259,18 @@ async function dispatchNotificationEmails(
     </html>
   `;
 
-  const userEmailPromise = fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: fromAddress,
-      to: [email],
-      subject: "You're on the ValidatorVc priority queue",
-      html: userHtml,
-    }),
+  const userEmailPromise = sendEmailWithFallback({
+    to: email,
+    subject: "You're on the ValidatorVc priority queue",
+    html: userHtml,
+    role: "user-welcome",
   });
 
-  const founderEmailPromise = fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: fromAddress,
-      to: [founderAlertEmail],
-      subject: `[ValidatorVc Signup] ${email} (${source})`,
-      html: founderHtml,
-    }),
+  const founderEmailPromise = sendEmailWithFallback({
+    to: founderAlertEmail,
+    subject: `[ValidatorVc Signup] ${email} (${source})`,
+    html: founderHtml,
+    role: "founder-alert",
   });
 
   await Promise.allSettled([userEmailPromise, founderEmailPromise]);

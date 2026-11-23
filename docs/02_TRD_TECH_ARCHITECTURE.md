@@ -395,25 +395,35 @@ flowchart TD
 
 ---
 
-### 2.8 Edge Waitlist API & Non-Blocking Notification Pipeline
+### 2.8 Edge Waitlist API & Non-Blocking Multi-Provider Notification Pipeline
 
 - **Runtime Specification:**
   - 100% Cloudflare Edge Runtime (`export const runtime = 'edge';`).
   - Zero Node-only packages (`nodemailer`, `fs`, `path`).
 - **Bot & Spam Defense:**
   - **Honeypot Input:** Hidden `website` input field. If filled, the route immediately and silently returns `200 { success: true, message: "Successfully added to waitlist" }` without database writes or email dispatch.
-  - **Cloudflare Turnstile:** Server-side verification via `POST https://challenges.cloudflare.com/turnstile/v0/siteverify` using `process.env.TURNSTILE_SECRET_KEY` and client IP (`cf-connecting-ip` / `x-forwarded-for`). If invalid or missing (when configured in production), requests are rejected with `400 Bad Request`.
+  - **Cloudflare Turnstile (Interaction-Only Mode):** 
+    - Frontend widget configured with `appearance: "interaction-only"` and zero container gap when hidden. Normal human visitors experience a frictionless signup without visible challenge boxes, while risk-flagged traffic receives interactive verification seamlessly.
+    - Server-side verification via `POST https://challenges.cloudflare.com/turnstile/v0/siteverify` using `process.env.TURNSTILE_SECRET_KEY` and client IP (`cf-connecting-ip` / `x-forwarded-for`). If invalid or missing (when configured in production), requests are rejected with `400 Bad Request`.
   - **Input Sanitization:** Email normalized to lowercase and validated with strict regex/Zod check. Optional `featureSuggestion` capped at 300 characters. Optional `source` validated as `'hero' | 'cta'`.
 - **Database-First Persistence:**
   - Inserts record directly into Supabase `public.waitlist` using server-only `process.env.SUPABASE_SERVICE_ROLE_KEY`.
   - Graceful duplicate handling: Catches Postgres unique violation `23505` (or HTTP 409) and responds with `200 { success: true, message: "You're already on the priority list!" }`.
-- **Non-Blocking Resend Email Notification:**
-  - Dispatched only after successful Supabase write.
-  - Wrapped in an isolated `try/catch` block calling `POST https://api.resend.com/emails` via native `fetch`.
-  - Dual Notification:
-    1. **User Confirmation:** Welcomes founder to ValidatorVc priority queue with proof points.
-    2. **Founder Instant Alert:** Dispatched to `purneshwar.dev@gmail.com` with signup email, timestamp, and source.
-  - Fallback Sender: `ValidatorVc <onboarding@resend.dev>` until domain verification is completed.
-  - Zero-Drop Guarantee: Resend API rate limits or network hiccups never fail a waitlist signup or return errors to the client.
+- **Primary + Auto-Fallback Email Notification Pipeline (Resend -> Brevo):**
+  - Dispatched only after Supabase persistence attempt.
+  - Wrapped in an isolated, non-blocking `try/catch` block.
+  - **Primary Provider (Resend REST API):**
+    - Calls `POST https://api.resend.com/emails` with `RESEND_API_KEY`.
+    - Dispatches user confirmation welcome email and founder instant alert (`purneshwar.dev@gmail.com`).
+  - **Automatic Secondary Fallback (Brevo REST API):**
+    - Whenever Resend returns a non-2xx status code (e.g. HTTP 422 unverified domain sandbox restriction or daily quota limit) or encounters an error, the system automatically catches it and retries delivery via `POST https://api.brevo.com/v3/smtp/email`.
+    - Authenticated via `api-key: process.env.BREVO_API_KEY`, using sender `{ name: "ValidatorVc", email: process.env.BREVO_SENDER_EMAIL }` and recipient `{ email }`.
+    - Zero Node-only dependencies: 100% native Edge `fetch()`.
+    - Diagnostic logging records which provider succeeded (`resend` vs `brevo-fallback`) without exposing sensitive API keys.
+  - **Zero-Drop Guarantee:** Email provider errors, quota limits, or network timeouts never fail a waitlist signup or return HTTP errors to the client.
+- **Preloader Session-Aware Instant Reveal (<200ms):**
+  - Session tracking via `sessionStorage.getItem('validatorvc_preloader_seen')`.
+  - When returning or reloading within the same session, the Preloader is skipped and immediately dispatches `preloaderComplete`.
+  - Hero left column copy, Mascots/Yashi canvas, and CTA reveal immediately (~200ms) with zero dark "VALIDATE" reload flash.
 - **Data Privacy & Leak Prevention:**
   - Never leak stack traces, database schemas, or environment variable names to client responses. Error responses are sanitized generic messages (`"Unable to process waitlist request. Please try again."`).

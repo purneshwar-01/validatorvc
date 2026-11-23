@@ -25,6 +25,7 @@ export function HeroSection() {
   const [turnstileToken, setTurnstileToken] = React.useState<string | null>(null);
   const [honeypot, setHoneypot] = React.useState("");
   const [readyToAnimate, setReadyToAnimate] = React.useState(false);
+  const [isInstantReveal, setIsInstantReveal] = React.useState(false);
 
   const heroRef = React.useRef<HTMLDivElement | null>(null);
   const leftCopyRef = React.useRef<HTMLDivElement | null>(null);
@@ -53,10 +54,12 @@ export function HeroSection() {
       try {
         const seen = sessionStorage.getItem("validatorvc_preloader_seen");
         if (seen === "true") {
+          setIsInstantReveal(true);
           setReadyToAnimate(true);
           return;
         }
       } catch {
+        setIsInstantReveal(true);
         setReadyToAnimate(true);
         return;
       }
@@ -289,7 +292,9 @@ export function HeroSection() {
           <div
             ref={watermarkRef}
             aria-hidden="true"
-            className="absolute top-[22%] sm:top-[24%] lg:top-[25%] left-1/2 -translate-x-1/2 pointer-events-none z-0 select-none overflow-hidden will-change-transform"
+            className={`absolute top-[22%] sm:top-[24%] lg:top-[25%] left-1/2 -translate-x-1/2 pointer-events-none z-0 select-none overflow-hidden will-change-transform transition-opacity duration-300 ${
+              readyToAnimate ? "opacity-100" : "opacity-0"
+            }`}
           >
             <span className="font-display font-black text-zinc-900/[0.08] dark:text-white/[0.09] text-[clamp(4.5rem,12vw,10.5rem)] leading-none tracking-[-0.04em] uppercase select-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.04)] dark:drop-shadow-[0_1px_2px_rgba(255,255,255,0.06)] block">
               VALIDATE
@@ -421,7 +426,11 @@ export function HeroSection() {
               <motion.h1
                 initial={{ y: "100%", opacity: 0 }}
                 animate={readyToAnimate ? { y: 0, opacity: 1 } : { y: "100%", opacity: 0 }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                transition={
+                  isInstantReveal
+                    ? { duration: 0.2, ease: "easeOut" }
+                    : { duration: 0.7, ease: [0.16, 1, 0.3, 1] }
+                }
                 className="hero-h1 text-foreground font-display"
               >
                 Validate Your Startup{" "}
@@ -436,7 +445,11 @@ export function HeroSection() {
               <motion.p
                 initial={{ y: "100%", opacity: 0 }}
                 animate={readyToAnimate ? { y: 0, opacity: 1 } : { y: "100%", opacity: 0 }}
-                transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                transition={
+                  isInstantReveal
+                    ? { duration: 0.2, delay: 0.05, ease: "easeOut" }
+                    : { duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
+                }
                 className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl font-sans"
               >
                 Without wasting 6 months building something nobody wants. Get cold, empirical market truth stress-tested across 100+ live databases before writing a single line of code.
@@ -447,7 +460,11 @@ export function HeroSection() {
             <motion.div
               initial={{ y: 20, opacity: 0 }}
               animate={readyToAnimate ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              transition={
+                isInstantReveal
+                  ? { duration: 0.2, delay: 0.08, ease: "easeOut" }
+                  : { duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }
+              }
               className="flex flex-wrap items-center gap-y-2 text-xs font-sans text-muted-foreground pt-1"
             >
               <span className="flex items-center gap-1.5 text-foreground font-medium">
@@ -471,7 +488,11 @@ export function HeroSection() {
               id="hero-waitlist"
               initial={{ y: 20, opacity: 0 }}
               animate={readyToAnimate ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
-              transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              transition={
+                isInstantReveal
+                  ? { duration: 0.2, delay: 0.1, ease: "easeOut" }
+                  : { duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }
+              }
               className="w-full max-w-md pt-2 space-y-3 scroll-mt-24"
             >
               {submitted ? (
@@ -530,11 +551,11 @@ export function HeroSection() {
                     </button>
                   </form>
 
-                  {/* Cloudflare Turnstile Verification Widget */}
+                  {/* Cloudflare Turnstile Verification Widget (Interaction-Only) */}
                   <TurnstileWidget
                     onSuccess={(token) => setTurnstileToken(token)}
                     onExpire={() => setTurnstileToken(null)}
-                    className="flex justify-start pt-1"
+                    className="empty:hidden"
                   />
 
                   {errorMsg && (

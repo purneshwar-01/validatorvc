@@ -131,11 +131,11 @@ export function CtaSection() {
                   </button>
                 </form>
 
-                {/* Cloudflare Turnstile Verification Widget */}
+                {/* Cloudflare Turnstile Verification Widget (Interaction-Only) */}
                 <TurnstileWidget
                   onSuccess={(token) => setTurnstileToken(token)}
                   onExpire={() => setTurnstileToken(null)}
-                  className="flex justify-center pt-1"
+                  className="empty:hidden"
                 />
 
                 {errorMsg && (

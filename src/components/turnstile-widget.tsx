@@ -44,12 +44,13 @@ export function TurnstileWidget({
   }
 
   return (
-    <div className={className ?? "flex justify-center my-2"}>
+    <div className={className ?? "empty:hidden"}>
       <Turnstile
         siteKey={siteKey}
         options={{
           theme: resolvedTheme === "dark" ? "dark" : "light",
           size: "flexible",
+          appearance: "interaction-only",
         }}
         onSuccess={onSuccess}
         onError={handleTurnstileError}

@@ -197,6 +197,38 @@ You are building Step 5 of Phase 1 for ValidatorVc following @docs/01_PRD_PRODUC
 
 ---
 
+## Prompt 5.5: Waitlist Polish, Brevo Auto-Fallback & Interaction-Only Turnstile
+
+```markdown
+/nextjs-on-cloudflare /brevo-automation /cloudflare-security-audit /verification-before-completion
+
+You are implementing Prompt 5.5 (Polish & Auto-Fallback) for ValidatorVc following @docs/02_TRD_TECH_ARCHITECTURE.md.
+
+### Task Objectives:
+1. Primary + Auto-Fallback Transactional Email Engine (`src/app/api/waitlist/route.ts`):
+   - Primary: Resend API (`POST https://api.resend.com/emails`) for user confirmation and founder alert.
+   - Automatic Fallback: Brevo REST API (`POST https://api.brevo.com/v3/smtp/email`) when Resend returns non-2xx (such as sandbox 422 on unverified domains or rate limits) or errors out.
+   - 100% Cloudflare Edge compatible (`fetch()` based, zero Node-only libraries).
+   - Log provider success (`resend` vs `brevo-fallback`) without exposing API keys or secrets.
+   - Supabase insert remains first and email dispatch remains strictly non-blocking.
+2. Interaction-Only Turnstile (`src/components/turnstile-widget.tsx`):
+   - Configure `appearance: "interaction-only"` so frictionless human visitors experience zero UI clutter or verification box below the input.
+   - Collapse container completely (`empty:hidden`) to eliminate extra vertical spacing.
+   - Strict server-side `/siteverify` remains active and required.
+3. Preloader Session-Aware Instant Reveal (<200ms):
+   - In `src/components/preloader.tsx` and `src/components/hero-section.tsx`, immediately dispatch `preloaderComplete` when `validatorvc_preloader_seen` is present in `sessionStorage`.
+   - Prevent the ~1.5s dark "VALIDATE" reload flash by ensuring Hero copy, Yashi canvas, and CTA reveal immediately (~200ms) with zero delay.
+
+### Verification & Security Gate (Tier 1):
+- Resend sandbox failure automatically triggers Brevo fallback.
+- Waitlist signup succeeds with 200 OK regardless of email delivery state.
+- Turnstile remains hidden for normal visitors without empty gaps.
+- Page reload renders Hero immediately without dark text flashes.
+- `npm run build` passes with zero errors.
+```
+
+---
+
 ## Prompt 6: Cloudflare Pages Deployment & CI/CD Security Pipeline (Tier 2 Gate)
 
 ```markdown

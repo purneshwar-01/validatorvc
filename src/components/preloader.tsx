@@ -45,6 +45,7 @@ export function Preloader() {
         const seen = sessionStorage.getItem("validatorvc_preloader_seen");
         if (seen === "true") {
           setIsDestroyed(true);
+          window.dispatchEvent(new CustomEvent("preloaderComplete"));
           return;
         }
       } catch {
