@@ -427,3 +427,39 @@ flowchart TD
   - Hero left column copy, Mascots/Yashi canvas, and CTA reveal immediately (~200ms) with zero dark "VALIDATE" reload flash.
 - **Data Privacy & Leak Prevention:**
   - Never leak stack traces, database schemas, or environment variable names to client responses. Error responses are sanitized generic messages (`"Unable to process waitlist request. Please try again."`).
+
+---
+
+### 2.9 Cloudflare Pages Production Build & Deploy Pipeline (Strictly ZERO Vercel)
+
+- **Strict Zero Vercel Mandate:**
+  - The entire repository, build pipeline, Edge functions, and production infrastructure run 100% on Cloudflare Pages / Workers.
+  - No proprietary Vercel deployment dependencies, `@vercel/*` proprietary runtimes, or Vercel platform hooks are permitted.
+- **Next.js 15 Cloudflare Adapter Architecture:**
+  - Standardized on **OpenNext Cloudflare (`@opennextjs/cloudflare` + `wrangler.jsonc`)**, the official modern Cloudflare deployment architecture for Next.js 15 App Router.
+  - Eliminates deprecated `@cloudflare/next-on-pages` Edge-only restrictions and peer-dependency conflicts.
+  - Workerd execution environment configured via `wrangler.jsonc` with `compatibility_date: "2025-02-15"` and `nodejs_compat` runtime flag.
+  - Compiles the Next.js App Router and dynamic API routes (`/api/waitlist`) directly into `.open-next/worker.js` while emitting static assets to `.open-next/assets`.
+- **Cloudflare Pages / Workers Build Settings:**
+  - **Framework Preset:** None / Next.js (OpenNext)
+  - **Build Command:** `npx @opennextjs/cloudflare build` (or `npm run build:cloudflare`)
+  - **Build Output Directory:** `.open-next`
+  - **Node.js Compatibility:** `NODE_VERSION: 20.x` or `22.x`
+- **Required Production Environment Variables (Cloudflare Dashboard):**
+  - `NEXT_PUBLIC_SUPABASE_URL`: Public Supabase REST URL (`https://<project-ref>.supabase.co`).
+  - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Public client anon key for browser Supabase SDK.
+  - `SUPABASE_SERVICE_ROLE_KEY`: Secret service-role key for backend edge route operations (Server-only / Secret).
+  - `TURNSTILE_SECRET_KEY`: Cloudflare Turnstile secret key for server `/siteverify` validation (Secret).
+  - `NEXT_PUBLIC_TURNSTILE_SITE_KEY`: Cloudflare Turnstile public site key for client widget.
+  - `RESEND_API_KEY`: Primary transactional email API key (`re_...`) (Secret).
+  - `BREVO_API_KEY`: Secondary fallback transactional email API key (`xkeysib-...`) (Secret).
+  - `BREVO_SENDER_EMAIL`: Sender email address registered in Brevo (`purneshwar.dev@gmail.com`).
+  - `NEXT_PUBLIC_ASSET_BASE_URL`: Optional custom R2 or CDN asset delivery base URL.
+- **Tier-2 CI/CD & Automated Security Gates:**
+  1. **GitHub CodeQL Analysis (`.github/workflows/codeql.yml`):**
+     - Automated semantic security scanning across JavaScript and TypeScript on push/PR to `main` and `master`.
+  2. **Supabase Free-Tier Keep-Alive (`.github/workflows/supabase-keepalive.yml`):**
+     - Automated cron workflow executing every 3 days (`cron: "0 0 */3 * *"`) via GitHub Actions.
+     - Pings `${{ secrets.SUPABASE_URL }}/rest/v1/` with `apikey: ${{ secrets.SUPABASE_ANON_KEY }}` to prevent Supabase's 7-day inactivity project pause on the Free Tier.
+  3. **Secret Scan & Zero-Leakage:**
+     - Enforces zero hardcoded credentials, `.env.local` exclusions, and automated entropy scanning before tagging releases.

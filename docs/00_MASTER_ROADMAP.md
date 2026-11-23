@@ -161,7 +161,7 @@ Turn every validation into an organic distribution flywheel that drives viral fo
 
 ### Step-by-Step Feature Specifications
 1. **Dynamic OpenGraph Score Share Cards:**
-   - Automatically generates custom 1200x630px social preview cards via `@vercel/og` / Satori.
+   - Automatically generates custom 1200x630px social preview cards via Satori / native edge SVG rendering (strictly zero Vercel).
    - Card displays: Idea title, Venture Viability Score (e.g., `87/100`), Top Unfair Advantage, and "Audited by ValidatorVc".
    - 1-click sharing to X/Twitter, LinkedIn, and WhatsApp.
 2. **Public Startup Ideas Leaderboard (Opt-In):**

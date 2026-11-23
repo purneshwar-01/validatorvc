@@ -1,0 +1,35 @@
+name: "Supabase Free-Tier Keep-Alive"
+
+on:
+  schedule:
+    # Runs at 00:00 UTC every 3 days to prevent 7-day inactivity pause
+    - cron: "0 0 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    name: "Ping Supabase REST Endpoint"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Ping Supabase REST API"
+        run: |
+          if [ -z "${{ secrets.SUPABASE_URL }}" ] || [ -z "${{ secrets.SUPABASE_ANON_KEY }}" ]; then
+            echo "::error::SUPABASE_URL or SUPABASE_ANON_KEY secret is missing in GitHub repository secrets."
+            exit 1
+          fi
+
+          # Lightweight GET request to root PostgREST metadata endpoint
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/")
+
+          echo "Supabase keep-alive ping returned HTTP status: $RESPONSE"
+
+          # 200 OK or 404/204 verifies the PostgREST server is active and warm
+          if [ "$RESPONSE" -ge 200 ] && [ "$RESPONSE" -lt 500 ]; then
+            echo "Supabase project is active and healthy."
+          else
+            echo "::error::Unexpected HTTP response from Supabase: $RESPONSE"
+            exit 1
+          fi

@@ -74,6 +74,12 @@ Groq provides 30 requests/minute (RPM) on `llama-3.3-70b-versatile`.
   - With Supabase 72h Scrape Cache: ~45% of ideas overlap in popular categories (AI wrappers, CRM, productivity), dropping queries to ~495/month.
   - If Tavily reaches 1,000: Auto-failover executes **DuckDuckGo HTML search + Jina Reader (`r.jina.ai`)**, providing $0.00 unlimited fallback.
 
+### 2.6 Supabase Free-Tier Inactivity Auto-Pause Prevention (3-Day GitHub Ping)
+- **Problem Statement:** Supabase automatically pauses Free Tier databases after 7 consecutive days of zero database requests, causing cold startup delays or temporary API errors for returning visitors.
+- **Automated Keep-Alive Solution:** `.github/workflows/supabase-keepalive.yml` runs every 3 days (`cron: "0 0 */3 * *"`) via GitHub Actions to send an authenticated `GET` request to `${{ secrets.SUPABASE_URL }}/rest/v1/` with `apikey: ${{ secrets.SUPABASE_ANON_KEY }}`.
+- **Resource Footprint:** Consumes < 10 seconds of GitHub Actions runner time per month ($0.00 cost within GitHub's 2,000 free minutes/month).
+- **Result:** Keeps the PostgreSQL instance and PostgREST connection pool persistently warm and active indefinitely.
+
 ---
 
 ## 3. Paid-Upgrade Trigger Thresholds
