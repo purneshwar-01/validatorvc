@@ -28,7 +28,7 @@ export function TopCornerLamp() {
   return (
     <div
       aria-hidden="false"
-      className="fixed top-0 right-2 sm:right-4 md:right-6 lg:right-8 z-50 pointer-events-none flex flex-col items-center select-none"
+      className="fixed top-0 right-[-10px] sm:right-2 md:right-4 lg:right-8 z-50 pointer-events-none flex flex-col items-center select-none"
     >
       {/* Ambient Radial Illumination when lamp is ON */}
       <div
@@ -39,14 +39,14 @@ export function TopCornerLamp() {
 
       {/* Interactive Ceiling Lamp Container with compact scale */}
       <div
-        className="pointer-events-auto relative origin-top scale-[0.42] sm:scale-[0.48] md:scale-[0.52] lg:scale-[0.56] transition-transform duration-200"
-        title={isLampOn ? "Pull to switch to Dark Mode" : "Pull to switch to Light Mode"}
+        className="pointer-events-auto relative origin-top scale-[0.42] sm:scale-[0.48] md:scale-[0.52] lg:scale-[0.56] transition-transform duration-200 drop-shadow-sm hover:drop-shadow-md"
+        title={isLampOn ? "💡 Pull lamp cord to switch to Dark Mode" : "💡 Pull lamp cord to switch to Light Mode"}
       >
         <PullCord
           checked={isLampOn}
           onCheckedChange={handleToggle}
           transparentBackdrop={true}
-          label="Ceiling Pull Cord Lamp"
+          label="Ceiling Pull Cord Lamp (Theme Switch)"
           className="bg-transparent border-0 shadow-none"
         />
       </div>
