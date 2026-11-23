@@ -14,6 +14,14 @@ export function CtaSection() {
   const [turnstileToken, setTurnstileToken] = React.useState<string | null>(null);
   const [honeypot, setHoneypot] = React.useState("");
 
+  const handleTurnstileSuccess = React.useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
+
+  const handleTurnstileExpire = React.useCallback(() => {
+    setTurnstileToken(null);
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
@@ -133,8 +141,8 @@ export function CtaSection() {
 
                 {/* Cloudflare Turnstile Verification Widget (Interaction-Only) */}
                 <TurnstileWidget
-                  onSuccess={(token) => setTurnstileToken(token)}
-                  onExpire={() => setTurnstileToken(null)}
+                  onSuccess={handleTurnstileSuccess}
+                  onExpire={handleTurnstileExpire}
                   className="empty:hidden"
                 />
 

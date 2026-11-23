@@ -27,6 +27,14 @@ export function HeroSection() {
   const [readyToAnimate, setReadyToAnimate] = React.useState(false);
   const [isInstantReveal, setIsInstantReveal] = React.useState(false);
 
+  const handleTurnstileSuccess = React.useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
+
+  const handleTurnstileExpire = React.useCallback(() => {
+    setTurnstileToken(null);
+  }, []);
+
   const heroRef = React.useRef<HTMLDivElement | null>(null);
   const leftCopyRef = React.useRef<HTMLDivElement | null>(null);
   const portalStageRef = React.useRef<HTMLDivElement | null>(null);
@@ -553,8 +561,8 @@ export function HeroSection() {
 
                   {/* Cloudflare Turnstile Verification Widget (Interaction-Only) */}
                   <TurnstileWidget
-                    onSuccess={(token) => setTurnstileToken(token)}
-                    onExpire={() => setTurnstileToken(null)}
+                    onSuccess={handleTurnstileSuccess}
+                    onExpire={handleTurnstileExpire}
                     className="empty:hidden"
                   />
 

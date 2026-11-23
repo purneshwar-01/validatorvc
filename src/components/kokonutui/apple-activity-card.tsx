@@ -393,8 +393,8 @@ function DetailedActivityInfo({
               sets them to a fixed, deeper lightness with the same hue and
               chroma (3:1 or better for this large text). */}
           <span
-            className="font-semibold text-2xl text-[oklch(from_var(--activity-color)_0.6_c_h)] tabular-nums dark:text-(--activity-color)"
-            style={{ "--activity-color": activity.color } as CSSProperties}
+            className="font-semibold text-2xl tabular-nums text-foreground"
+            style={{ color: activity.color }}
           >
             <span className="sr-only">
               {activity.current} of {activity.target} {activity.unit}

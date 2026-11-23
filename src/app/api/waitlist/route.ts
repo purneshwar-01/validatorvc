@@ -1,6 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
 
-export const runtime = "edge";
 
 interface WaitlistRequestBody {
   email?: string;

@@ -21,23 +21,29 @@ export function TurnstileWidget({
   const [mounted, setMounted] = React.useState(false);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
+  const onSuccessRef = React.useRef(onSuccess);
+  onSuccessRef.current = onSuccess;
+
+  const onErrorRef = React.useRef(onError);
+  onErrorRef.current = onError;
+
   React.useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Graceful fallback for local development or when site key is not configured
+  // Graceful fallback for local development or when site key is not configured (fires once)
   React.useEffect(() => {
     if (!siteKey && process.env.NODE_ENV !== "production") {
-      onSuccess("mock-turnstile-token");
+      onSuccessRef.current("mock-turnstile-token");
     }
-  }, [siteKey, onSuccess]);
+  }, [siteKey]);
 
   const handleTurnstileError = React.useCallback((err?: unknown) => {
-    if (onError) onError(err);
+    if (onErrorRef.current) onErrorRef.current(err);
     if (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
-      onSuccess("mock-turnstile-token");
+      onSuccessRef.current("mock-turnstile-token");
     }
-  }, [onError, onSuccess]);
+  }, []);
 
   if (!mounted || !siteKey) {
     return null;
