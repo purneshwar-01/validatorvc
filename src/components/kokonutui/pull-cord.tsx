@@ -438,9 +438,9 @@ export function PullCord({
         <line
           className={cn(
             "transition-[stroke] duration-300 ease-out",
-            checked ? "stroke-zinc-300" : "stroke-zinc-700"
+            checked ? "stroke-zinc-400" : "stroke-zinc-400"
           )}
-          strokeWidth={1.5}
+          strokeWidth={2}
           x1={WIDTH / 2}
           x2={WIDTH / 2}
           y1={0}
@@ -448,19 +448,24 @@ export function PullCord({
         />
         <path
           className={cn(
-            "transition-[fill] duration-300 ease-out",
-            checked ? "fill-zinc-900" : "fill-zinc-800"
+            "transition-[fill,stroke] duration-300 ease-out",
+            checked
+              ? "fill-zinc-900 stroke-zinc-600"
+              : "fill-zinc-800 stroke-zinc-500"
           )}
+          strokeWidth={1.5}
           d={`M${WIDTH / 2 - 14} 62 h28 l38 50 q2 4 -3 4 h-98 q-5 0 -3 -4 Z`}
         />
         {/* The bulb, lit or not. */}
         <path
           className={cn(
             "transition-[fill] duration-300 ease-out",
-            checked ? "fill-amber-300" : "fill-zinc-700"
+            checked ? "fill-amber-300" : "fill-zinc-600"
           )}
           style={{
-            filter: checked ? "drop-shadow(0 0 12px rgba(251, 191, 36, 0.75))" : undefined,
+            filter: checked
+              ? "drop-shadow(0 0 16px rgba(251, 191, 36, 0.85)) drop-shadow(0 0 32px rgba(251, 191, 36, 0.45))"
+              : "drop-shadow(0 0 4px rgba(255, 255, 255, 0.15))",
           }}
           d={`M${WIDTH / 2 - 15} 116 a15 13 0 0 0 30 0 Z`}
         />
@@ -468,13 +473,13 @@ export function PullCord({
         <path
           className={cn(
             "transition-[stroke] duration-300 ease-out",
-            checked ? "stroke-zinc-400" : "stroke-zinc-600"
+            checked ? "stroke-zinc-500" : "stroke-zinc-300"
           )}
           d={REST_PATH}
           fill="none"
           ref={cordRef}
           strokeLinecap="round"
-          strokeWidth={1.5}
+          strokeWidth={2}
         />
         {/* A wider invisible copy of the cord, so it's easy to grab. */}
         <path
@@ -485,7 +490,7 @@ export function PullCord({
           pointerEvents="stroke"
           ref={hitRef}
           stroke="transparent"
-          strokeWidth={22}
+          strokeWidth={28}
         />
         <g
           className={cn(!grabbing && "cursor-grab")}
@@ -493,27 +498,35 @@ export function PullCord({
           ref={beadRef}
           transform={`translate(${ANCHOR.x} ${ANCHOR.y + LINKS * LINK})`}
         >
-          <circle fill="transparent" r={20} />
+          <circle fill="transparent" r={24} />
           {focused && (
             <rect
               className="fill-none stroke-zinc-400"
-              height={30}
+              height={32}
               rx={9}
               strokeWidth={2}
-              width={20}
-              x={-10}
+              width={22}
+              x={-11}
               y={-4}
             />
           )}
           <rect
             className={cn(
-              "transition-[fill] duration-300 ease-out",
-              checked ? "fill-zinc-800" : "fill-zinc-300"
+              "transition-[fill,stroke] duration-300 ease-out",
+              checked
+                ? "fill-zinc-900 stroke-zinc-600"
+                : "fill-amber-400 stroke-amber-300"
             )}
-            height={20}
+            style={{
+              filter: !checked
+                ? "drop-shadow(0 0 8px rgba(251, 191, 36, 0.75))"
+                : undefined,
+            }}
+            height={22}
             rx={5}
-            width={10}
-            x={-5}
+            strokeWidth={1}
+            width={12}
+            x={-6}
             y={1}
           />
         </g>

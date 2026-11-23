@@ -5,18 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { getAssetUrl } from "@/lib/utils";
-import { ArrowRight, Menu, X, Sun, Moon } from "lucide-react";
-import { useTheme } from "next-themes";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-  const [mounted, setMounted] = React.useState(false);
-  const { setTheme, resolvedTheme } = useTheme();
   const logoUrl = getAssetUrl("/brand/logo-static.jpg");
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const scrollToTop = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -105,23 +98,7 @@ export function Navbar() {
         </nav>
 
         {/* Header Right Actions */}
-        <div className="flex items-center gap-2">
-          {/* Theme Toggle Button */}
-          <button
-            type="button"
-            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-            className="p-1.5 rounded-full border border-border/70 bg-surface/80 text-foreground hover:bg-surface-elevated transition-colors cursor-pointer flex items-center justify-center"
-            aria-label="Toggle color theme"
-            title={mounted ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode` : "Toggle theme"}
-          >
-            {mounted && resolvedTheme === "dark" ? (
-              <Sun className="w-3.5 h-3.5 text-amber-400" />
-            ) : (
-              <Moon className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-300" />
-            )}
-            {!mounted && <span className="w-3.5 h-3.5 block" />}
-          </button>
-
+        <div className="flex items-center gap-2.5">
           <a
             href="#waitlist"
             onClick={(e) => scrollToSection(e, "waitlist")}
@@ -189,27 +166,6 @@ export function Navbar() {
               >
                 FAQ
               </a>
-              <div className="pt-2 border-t border-border/60 flex items-center justify-between px-3">
-                <span className="text-xs text-muted-foreground font-sans">Theme</span>
-                <button
-                  type="button"
-                  onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-                  className="p-1.5 rounded-full border border-border/80 bg-surface text-foreground hover:bg-surface-elevated transition-colors cursor-pointer flex items-center gap-1.5 text-xs px-2.5"
-                  aria-label="Toggle color theme"
-                >
-                  {mounted && resolvedTheme === "dark" ? (
-                    <>
-                      <Sun className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Light</span>
-                    </>
-                  ) : (
-                    <>
-                      <Moon className="w-3.5 h-3.5 text-zinc-600" />
-                      <span>Dark</span>
-                    </>
-                  )}
-                </button>
-              </div>
             </nav>
           </motion.div>
         )}
