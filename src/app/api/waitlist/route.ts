@@ -106,10 +106,14 @@ async function sendEmailWithFallback({
   html: string;
   role: string;
 }): Promise<void> {
-  const resendApiKey = process.env.RESEND_API_KEY;
-  const brevoApiKey = process.env.BREVO_API_KEY;
+  const resendApiKey = process.env.RESEND_API_KEY?.trim().replace(/^["']|["']$/g, "");
+  const brevoApiKey = process.env.BREVO_API_KEY?.trim().replace(/^["']|["']$/g, "");
   const resendFrom = "ValidatorVc <onboarding@resend.dev>";
-  const brevoSenderEmail = process.env.BREVO_SENDER_EMAIL || "purneshwar.dev@gmail.com";
+  const brevoSenderEmail = (
+    process.env.BREVO_SENDER_EMAIL || "purneshwar.dev@gmail.com"
+  )
+    .trim()
+    .replace(/^["']|["']$/g, "");
 
   let sentViaResend = false;
 
@@ -131,15 +135,30 @@ async function sendEmailWithFallback({
       });
 
       if (resendRes.ok) {
-        console.log(`[Email] ${role} email dispatched successfully via resend.`);
-        sentViaResend = true;
-        return;
-      }
+        const resendData = (await resendRes.json().catch(() => null)) as {
+          id?: string;
+          error?: unknown;
+          statusCode?: number;
+        } | null;
 
-      // Non-2xx response from Resend (e.g. 422 unverified domain sandbox check or quota)
-      console.warn(
-        `[Email] Resend returned non-2xx (${resendRes.status}) for ${role}. Attempting Brevo auto-fallback...`
-      );
+        if (resendData && (resendData.error || (resendData.statusCode && resendData.statusCode >= 400))) {
+          console.warn(
+            `[Email] Resend returned 2xx but contained error payload for ${role}:`,
+            JSON.stringify(resendData.error || resendData)
+          );
+        } else {
+          console.log(
+            `[Email] ${role} email dispatched successfully via resend. ID: ${resendData?.id || "ok"}`
+          );
+          sentViaResend = true;
+          return;
+        }
+      } else {
+        const resendErrText = await resendRes.text().catch(() => "");
+        console.warn(
+          `[Email] Resend returned non-2xx (${resendRes.status}) for ${role}: ${resendErrText}. Attempting Brevo auto-fallback...`
+        );
+      }
     } catch (resendErr) {
       console.warn(`[Email] Resend connection exception for ${role}:`, resendErr);
     }
@@ -164,11 +183,19 @@ async function sendEmailWithFallback({
       });
 
       if (brevoRes.ok) {
-        console.log(`[Email] ${role} email dispatched successfully via brevo-fallback.`);
+        const brevoData = (await brevoRes.json().catch(() => null)) as {
+          messageId?: string;
+        } | null;
+        console.log(
+          `[Email] ${role} email dispatched successfully via brevo-fallback. Message ID: ${brevoData?.messageId || "sent"}`
+        );
         return;
       }
 
-      console.warn(`[Email] Brevo fallback returned non-2xx (${brevoRes.status}) for ${role}.`);
+      const brevoErrText = await brevoRes.text().catch(() => "");
+      console.warn(
+        `[Email] Brevo fallback returned non-2xx (${brevoRes.status}) for ${role}: ${brevoErrText}`
+      );
     } catch (brevoErr) {
       console.warn(`[Email] Brevo fallback connection exception for ${role}:`, brevoErr);
     }
