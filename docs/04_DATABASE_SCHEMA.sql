@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS public.waitlist (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     email TEXT NOT NULL,
     feature_suggestion TEXT,
+    source TEXT NOT NULL DEFAULT 'hero',
     referral_code TEXT UNIQUE DEFAULT encode(gen_random_bytes(6), 'hex'),
     referred_by TEXT,
     ip_hash TEXT,
@@ -51,6 +52,9 @@ CREATE INDEX IF NOT EXISTS idx_waitlist_created_at ON public.waitlist (created_a
 
 -- Enable RLS for Waitlist
 ALTER TABLE public.waitlist ENABLE ROW LEVEL SECURITY;
+
+-- Explicit Table Grants (Required so anon and service_role have PostgreSQL table privileges)
+GRANT ALL ON TABLE public.waitlist TO anon, authenticated, service_role;
 
 -- Waitlist RLS Policies
 -- Anon users can insert their own email into the waitlist
@@ -93,6 +97,8 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 CREATE INDEX IF NOT EXISTS idx_profiles_email ON public.profiles (email);
 
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+
+GRANT ALL ON TABLE public.profiles TO authenticated, service_role;
 
 -- Profiles RLS Policies
 CREATE POLICY "Users can read their own profile"
@@ -142,6 +148,8 @@ CREATE INDEX IF NOT EXISTS idx_validations_competitors_gin ON public.validations
 
 ALTER TABLE public.validations ENABLE ROW LEVEL SECURITY;
 
+GRANT ALL ON TABLE public.validations TO anon, authenticated, service_role;
+
 -- Validations RLS Policies
 CREATE POLICY "Users can manage their own validations"
     ON public.validations
@@ -173,6 +181,8 @@ CREATE INDEX IF NOT EXISTS idx_scrape_cache_query_hash ON public.scrape_cache (q
 CREATE INDEX IF NOT EXISTS idx_scrape_cache_expires_at ON public.scrape_cache (expires_at);
 
 ALTER TABLE public.scrape_cache ENABLE ROW LEVEL SECURITY;
+
+GRANT ALL ON TABLE public.scrape_cache TO service_role;
 
 -- Scrape Cache RLS: Strictly accessible to backend service_role only
 CREATE POLICY "Allow service_role full control on scrape_cache"

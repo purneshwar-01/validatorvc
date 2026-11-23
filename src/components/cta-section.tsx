@@ -2,22 +2,53 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Sparkles, ShieldCheck, Database, Zap } from "lucide-react";
+import { ArrowRight, Check, AlertCircle, Loader2 } from "lucide-react";
+import { TurnstileWidget } from "./turnstile-widget";
 
 export function CtaSection() {
   const [email, setEmail] = React.useState("");
   const [submitted, setSubmitted] = React.useState(false);
+  const [duplicate, setDuplicate] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
+  const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = React.useState<string | null>(null);
+  const [honeypot, setHoneypot] = React.useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    setErrorMsg(null);
+    if (!email.trim() || !email.includes("@")) {
+      setErrorMsg("Please enter a valid founder email address.");
+      return;
+    }
     setLoading(true);
-    // Simulating instant edge registration
-    setTimeout(() => {
-      setSubmitted(true);
+
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim(),
+          source: "cta",
+          turnstileToken: turnstileToken || "mock-turnstile-token",
+          website: honeypot,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setErrorMsg(data.message || "Failed to join waitlist. Please try again.");
+      } else {
+        setSubmitted(true);
+        if (data.duplicate) {
+          setDuplicate(true);
+        }
+      }
+    } catch {
+      setErrorMsg("Connection error. Please try again.");
+    } finally {
       setLoading(false);
-    }, 400);
+    }
   };
 
   return (
@@ -27,11 +58,6 @@ export function CtaSection() {
     >
       <div className="relative rounded-3xl border border-border/80 bg-surface backdrop-blur-xl p-8 sm:p-12 lg:p-16 shadow-2xl overflow-hidden text-center max-w-5xl mx-auto">
         <div className="max-w-2xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-xs font-sans font-medium text-primary shadow-xs">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Phase 1 Private Beta</span>
-          </div>
-
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -50,51 +76,82 @@ export function CtaSection() {
           {/* Waitlist Form */}
           <div className="w-full max-w-md mx-auto pt-2">
             {submitted ? (
-              <div className="flex items-center justify-center gap-2 p-4 rounded-2xl border border-accent-success/30 bg-accent-success/10 text-accent-success text-sm font-medium">
+              <div className="p-4 rounded-2xl border border-accent-success/30 bg-accent-success/10 text-accent-success text-sm font-medium flex items-center justify-center gap-2.5">
                 <Check className="w-4 h-4 shrink-0" />
-                <span>You&apos;re on the priority waitlist! We&apos;ll be in touch soon.</span>
+                <span>
+                  {duplicate
+                    ? "You're already on the priority list! We'll notify you as soon as invites open."
+                    : "You're on the priority waitlist! We'll be in touch soon."}
+                </span>
               </div>
             ) : (
-              <form
-                onSubmit={handleSubmit}
-                className="flex flex-col sm:flex-row items-center gap-2.5 p-1 rounded-2xl border border-border bg-surface shadow-xs"
-              >
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter founder email..."
-                  required
-                  className="w-full bg-transparent px-4 py-2.5 text-sm text-foreground placeholder:text-zinc-500 dark:placeholder:text-zinc-400 outline-hidden font-sans"
-                  aria-label="Founder email address for final waitlist"
-                />
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full sm:w-auto shrink-0 bg-primary hover:bg-primary-hover text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98] shadow-xs hover:shadow-primary/25 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 font-sans"
+              <div className="space-y-2">
+                <form
+                  onSubmit={handleSubmit}
+                  className="flex flex-col sm:flex-row items-center gap-2.5 p-1 rounded-2xl border border-border bg-surface shadow-xs"
                 >
-                  <span>{loading ? "Joining..." : "Get Early Access"}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
+                  {/* Honeypot field for anti-bot protection */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    className="hidden"
+                    aria-hidden="true"
+                  />
+
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter founder email..."
+                    required
+                    disabled={loading}
+                    className="w-full bg-transparent px-4 py-2.5 text-sm text-foreground placeholder:text-zinc-500 dark:placeholder:text-zinc-400 outline-hidden font-sans"
+                    aria-label="Founder email address for final waitlist"
+                  />
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full sm:w-auto shrink-0 bg-primary hover:bg-primary-hover text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98] shadow-xs hover:shadow-primary/25 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 font-sans"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Joining...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Get Early Access</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+                </form>
+
+                {/* Cloudflare Turnstile Verification Widget */}
+                <TurnstileWidget
+                  onSuccess={(token) => setTurnstileToken(token)}
+                  onExpire={() => setTurnstileToken(null)}
+                  className="flex justify-center pt-1"
+                />
+
+                {errorMsg && (
+                  <div className="flex items-center justify-center gap-1.5 text-xs text-accent-danger font-sans px-1">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+              </div>
             )}
           </div>
 
-          {/* Trust Guarantees */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-4 text-xs font-sans font-medium text-muted-foreground">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-accent-success" />
-              <span><span className="font-mono tabular-nums">100%</span> Private &amp; Confidential</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Database className="w-3.5 h-3.5 text-primary" />
-              <span><span className="font-mono tabular-nums">100+</span> Live Databases</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Zap className="w-3.5 h-3.5 text-accent-warning" />
-              Free During Beta
-            </span>
-          </div>
+          {/* Crisp Inline Trust Caption */}
+          <p className="text-xs text-muted-foreground font-sans pt-2">
+            Instant priority queue access · Zero spam guaranteed · 100% confidential audit telemetry
+          </p>
         </div>
       </div>
     </section>
@@ -102,3 +159,4 @@ export function CtaSection() {
 }
 
 export default CtaSection;
+

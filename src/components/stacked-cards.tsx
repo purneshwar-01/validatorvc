@@ -210,13 +210,13 @@ export function StackedCards() {
                       </span>
                     </div>
 
-                    {/* Step 1: Stress-Test findings */}
+                    {/* Step 1: Stress-Test findings with visual telemetry severity meters */}
                     {card.preview.type === "stress-test" && card.preview.findings && (
                       <div className="space-y-2.5">
                         {card.preview.findings.map((finding, fIdx) => (
                           <div
                             key={fIdx}
-                            className={`p-3 rounded-xl border text-xs text-left ${
+                            className={`p-3 rounded-xl border text-xs text-left space-y-1.5 ${
                               finding.type === "danger"
                                 ? "border-accent-danger/30 bg-accent-danger/5 text-foreground"
                                 : finding.type === "warning"
@@ -224,56 +224,93 @@ export function StackedCards() {
                                 : "border-accent-success/30 bg-accent-success/5 text-foreground"
                             }`}
                           >
-                            <div className="flex items-center gap-1.5 font-semibold font-sans mb-1">
-                              {finding.type === "danger" ? (
-                                <AlertTriangle className="w-3.5 h-3.5 text-accent-danger" />
-                              ) : finding.type === "warning" ? (
-                                <AlertTriangle className="w-3.5 h-3.5 text-accent-warning" />
-                              ) : (
-                                <CheckCircle2 className="w-3.5 h-3.5 text-accent-success" />
-                              )}
-                              <span>{finding.label}</span>
-                            </div>
-                            <p className="text-muted-foreground leading-relaxed font-sans">
-                              {finding.text}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Step 2: Live source streams */}
-                    {card.preview.type === "sources" && card.preview.streams && (
-                      <div className="space-y-2">
-                        {card.preview.streams.map((stream, sIdx) => (
-                          <div
-                            key={sIdx}
-                            className="flex items-center justify-between p-2.5 rounded-lg border border-border/60 bg-surface text-left"
-                          >
-                            <div className="flex items-center gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-accent-success" />
-                              <span className="text-xs font-sans font-medium text-foreground">
-                                {stream.name}
+                            <div className="flex items-center justify-between font-semibold font-sans">
+                              <div className="flex items-center gap-1.5">
+                                {finding.type === "danger" ? (
+                                  <AlertTriangle className="w-3.5 h-3.5 text-accent-danger" />
+                                ) : finding.type === "warning" ? (
+                                  <AlertTriangle className="w-3.5 h-3.5 text-accent-warning" />
+                                ) : (
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-accent-success" />
+                                )}
+                                <span>{finding.label}</span>
+                              </div>
+                              <span className="font-mono text-[10px] tabular-nums font-bold">
+                                {fIdx === 0 ? "82% Risk" : fIdx === 1 ? "64% Overlap" : "92% Whitespace"}
                               </span>
                             </div>
-                            <span className="text-[11px] font-sans text-muted-foreground truncate max-w-[180px]">
-                              {stream.status}
-                            </span>
+                            <p className="text-muted-foreground leading-relaxed font-sans text-[11px]">
+                              {finding.text}
+                            </p>
+                            <div className="w-full h-1 rounded-full bg-border/60 overflow-hidden">
+                              <div
+                                className={`h-full rounded-full ${
+                                  finding.type === "danger"
+                                    ? "bg-accent-danger w-[82%]"
+                                    : finding.type === "warning"
+                                    ? "bg-accent-warning w-[64%]"
+                                    : "bg-accent-success w-[92%]"
+                                }`}
+                              />
+                            </div>
                           </div>
                         ))}
                       </div>
                     )}
 
-                    {/* Step 3: Viability Scorecard */}
+                    {/* Step 2: Live source streams with latency telemetry */}
+                    {card.preview.type === "sources" && card.preview.streams && (
+                      <div className="space-y-2">
+                        {card.preview.streams.map((stream, sIdx) => {
+                          const latencies = ["18ms", "42ms", "26ms", "14ms", "35ms"];
+                          return (
+                            <div
+                              key={sIdx}
+                              className="flex items-center justify-between p-2.5 rounded-lg border border-border/60 bg-surface text-left"
+                            >
+                              <div className="flex items-center gap-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-accent-success animate-pulse" />
+                                <span className="text-xs font-sans font-medium text-foreground">
+                                  {stream.name}
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="text-[11px] font-sans text-muted-foreground truncate max-w-[150px]">
+                                  {stream.status}
+                                </span>
+                                <span className="font-mono text-[10px] text-primary tabular-nums hidden sm:inline">
+                                  {latencies[sIdx % latencies.length]}
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Step 3: Viability Scorecard with Concentric Activity Rings */}
                     {card.preview.type === "scorecard" && card.preview.metrics && (
                       <div className="space-y-4 text-left">
                         <div className="flex items-center justify-between p-3.5 rounded-xl border border-accent-success/30 bg-accent-success/5">
-                          <div>
-                            <span className="text-[10px] font-sans font-medium uppercase text-muted-foreground">
-                              Overall Viability
-                            </span>
-                            <div className="text-2xl font-bold font-mono tabular-nums text-foreground">
-                              <Counter value={card.preview.score} /> / 100
+                          <div className="flex items-center gap-3">
+                            {/* Mini 3-Ring Concentric Activity Gauge (Apple Activity Card pattern) */}
+                            <div className="relative w-12 h-12 shrink-0 flex items-center justify-center">
+                              <svg className="w-full h-full -rotate-90 overflow-visible" viewBox="0 0 60 60">
+                                <circle cx="30" cy="30" r="24" className="text-emerald-500/20" strokeWidth="3" stroke="currentColor" fill="none" />
+                                <circle cx="30" cy="30" r="24" className="text-emerald-500" strokeWidth="3" strokeDasharray={150.8} strokeDashoffset={150.8 * (1 - 0.88)} strokeLinecap="round" stroke="currentColor" fill="none" />
+                                <circle cx="30" cy="30" r="17" className="text-indigo-500/20" strokeWidth="3" stroke="currentColor" fill="none" />
+                                <circle cx="30" cy="30" r="17" className="text-indigo-500" strokeWidth="3" strokeDasharray={106.8} strokeDashoffset={106.8 * (1 - 0.76)} strokeLinecap="round" stroke="currentColor" fill="none" />
+                                <circle cx="30" cy="30" r="10" className="text-amber-500/20" strokeWidth="3" stroke="currentColor" fill="none" />
+                                <circle cx="30" cy="30" r="10" className="text-amber-500" strokeWidth="3" strokeDasharray={62.8} strokeDashoffset={62.8 * (1 - 0.84)} strokeLinecap="round" stroke="currentColor" fill="none" />
+                              </svg>
+                            </div>
+                            <div>
+                              <span className="text-[10px] font-sans font-medium uppercase text-muted-foreground">
+                                Overall Viability
+                              </span>
+                              <div className="text-2xl font-bold font-mono tabular-nums text-foreground">
+                                <Counter value={card.preview.score} /> / 100
+                              </div>
                             </div>
                           </div>
                           <span className="inline-flex items-center gap-1 text-xs font-sans font-medium text-accent-success bg-accent-success/10 px-2 py-1 rounded-md">

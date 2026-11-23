@@ -4,11 +4,13 @@ import * as React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Database, ShieldAlert, Cpu, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Database, ShieldAlert, Cpu, Sparkles, BookOpen, AlertCircle, Loader2 } from "lucide-react";
 import { YashiScrollCanvas, YashiScrollCanvasHandle } from "./yashi-scroll-canvas";
 import { MercuryTiltCard } from "./mercury-tilt-card";
 import { DotField } from "./kokonutui/dot-field";
 import { XRayWipeSlider } from "./xray-wipe-slider";
+import { PageFlip } from "./kokonutui/page-flip";
+import { TurnstileWidget } from "./turnstile-widget";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -17,6 +19,11 @@ if (typeof window !== "undefined") {
 export function HeroSection() {
   const [email, setEmail] = React.useState("");
   const [submitted, setSubmitted] = React.useState(false);
+  const [duplicate, setDuplicate] = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
+  const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = React.useState<string | null>(null);
+  const [honeypot, setHoneypot] = React.useState("");
   const [readyToAnimate, setReadyToAnimate] = React.useState(false);
 
   const heroRef = React.useRef<HTMLDivElement | null>(null);
@@ -71,10 +78,38 @@ export function HeroSection() {
     };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim() && email.includes("@")) {
-      setSubmitted(true);
+    setErrorMsg(null);
+    if (!email.trim() || !email.includes("@")) {
+      setErrorMsg("Please enter a valid founder email address.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim(),
+          source: "hero",
+          turnstileToken: turnstileToken || "mock-turnstile-token",
+          website: honeypot,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setErrorMsg(data.message || "Failed to join waitlist. Please try again.");
+      } else {
+        setSubmitted(true);
+        if (data.duplicate) {
+          setDuplicate(true);
+        }
+      }
+    } catch {
+      setErrorMsg("Connection error. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -408,24 +443,26 @@ export function HeroSection() {
               </motion.p>
             </div>
 
-            {/* Value Prop Badges */}
+            {/* Sleek Inline Editorial Trust Strip */}
             <motion.div
               initial={{ y: 20, opacity: 0 }}
               animate={readyToAnimate ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
               transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-wrap gap-2 pt-1 text-xs font-sans font-medium"
+              className="flex flex-wrap items-center gap-y-2 text-xs font-sans text-muted-foreground pt-1"
             >
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface text-foreground shadow-xs">
+              <span className="flex items-center gap-1.5 text-foreground font-medium">
                 <Database className="w-3.5 h-3.5 text-primary" />
-                <span><span className="font-mono tabular-nums">100+</span> Live Databases</span>
+                <span><span className="font-mono tabular-nums">100+</span> Live Databases Queried</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface text-foreground shadow-xs">
+              <span className="mx-3 text-border font-light select-none hidden sm:inline">|</span>
+              <span className="flex items-center gap-1.5 text-foreground font-medium">
                 <ShieldAlert className="w-3.5 h-3.5 text-accent-danger" />
-                Venture Viability Audit
+                <span>Venture Viability Audit</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface text-foreground shadow-xs">
+              <span className="mx-3 text-border font-light select-none hidden sm:inline">|</span>
+              <span className="flex items-center gap-1.5 text-foreground font-medium">
                 <Cpu className="w-3.5 h-3.5 text-accent-success" />
-                Zero Hallucinations
+                <span>Zero Sycophantic Hallucinations</span>
               </span>
             </motion.div>
 
@@ -438,32 +475,75 @@ export function HeroSection() {
               className="w-full max-w-md pt-2 space-y-3 scroll-mt-24"
             >
               {submitted ? (
-                <div className="flex items-center gap-2 p-3.5 rounded-xl border border-accent-success/30 bg-accent-success/10 text-accent-success text-sm font-medium">
-                  <Check className="w-4 h-4 shrink-0" />
-                  <span>You&apos;re on the priority waitlist! Yashi will invite you soon.</span>
+                <div className="p-4 rounded-xl border border-accent-success/30 bg-accent-success/10 text-accent-success text-sm font-medium flex items-center gap-2.5">
+                  <Check className="w-4 h-4 shrink-0 text-accent-success" />
+                  <span>
+                    {duplicate
+                      ? "You're already on the priority list! We'll notify you as soon as invites open."
+                      : "You're on the priority waitlist! Yashi will invite you soon."}
+                  </span>
                 </div>
               ) : (
-                <form
-                  onSubmit={handleSubmit}
-                  className="flex flex-col sm:flex-row items-center gap-2.5 p-1 rounded-2xl border border-border bg-surface shadow-xs w-full"
-                >
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter founder email..."
-                    required
-                    className="w-full bg-transparent px-4 py-2 text-sm text-foreground placeholder:text-zinc-500 dark:placeholder:text-zinc-400 outline-hidden font-sans"
-                    aria-label="Founder email address for waitlist"
-                  />
-                  <button
-                    type="submit"
-                    className="w-full sm:w-auto shrink-0 bg-primary hover:bg-primary-hover text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98] shadow-xs hover:shadow-primary/25 cursor-pointer flex items-center justify-center gap-2 font-sans"
+                <div className="space-y-2">
+                  <form
+                    onSubmit={handleSubmit}
+                    className="flex flex-col sm:flex-row items-center gap-2.5 p-1 rounded-2xl border border-border bg-surface shadow-xs w-full"
                   >
-                    <span>Join Waitlist</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </form>
+                    {/* Honeypot field for anti-bot protection */}
+                    <input
+                      type="text"
+                      name="website"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      className="hidden"
+                      aria-hidden="true"
+                    />
+
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Enter founder email..."
+                      required
+                      disabled={loading}
+                      className="w-full bg-transparent px-4 py-2 text-sm text-foreground placeholder:text-zinc-500 dark:placeholder:text-zinc-400 outline-hidden font-sans"
+                      aria-label="Founder email address for waitlist"
+                    />
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="w-full sm:w-auto shrink-0 bg-primary hover:bg-primary-hover text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98] shadow-xs hover:shadow-primary/25 cursor-pointer flex items-center justify-center gap-2 font-sans disabled:opacity-60"
+                    >
+                      {loading ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Joining...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Join Waitlist</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </>
+                      )}
+                    </button>
+                  </form>
+
+                  {/* Cloudflare Turnstile Verification Widget */}
+                  <TurnstileWidget
+                    onSuccess={(token) => setTurnstileToken(token)}
+                    onExpire={() => setTurnstileToken(null)}
+                    className="flex justify-start pt-1"
+                  />
+
+                  {errorMsg && (
+                    <div className="flex items-center gap-1.5 text-xs text-accent-danger font-sans px-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      <span>{errorMsg}</span>
+                    </div>
+                  )}
+                </div>
               )}
 
               <div className="flex items-center justify-between px-1 text-xs text-muted-foreground font-sans">
@@ -492,14 +572,14 @@ export function StartupAuditSection() {
     <section
       id="solution"
       data-section="report-preview"
-      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 border-t border-border/60 scroll-mt-24 space-y-20"
+      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 border-t border-border/60 scroll-mt-24 space-y-24"
     >
-      {/* Part 1: 15-Page Startup Audit 3D Tilt Teaser */}
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-        <div className="max-w-xl text-left space-y-3">
+      {/* Part 1: Interactive Flippable 15-Page Startup Audit Dossier (Kokonut UI PageFlip) */}
+      <div className="space-y-8">
+        <div className="max-w-3xl mx-auto text-center space-y-3">
           <div className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-primary px-3 py-1 rounded-full border border-primary/30 bg-primary/5 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Interactive Report Teaser</span>
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Interactive Audit Dossier</span>
           </div>
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -508,9 +588,33 @@ export function StartupAuditSection() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <h2 className="section-h2 font-display text-foreground">
-              The 15-Page &ldquo;Startup Audit&rdquo;
+              Sample 15-Page &ldquo;Startup Audit&rdquo; Dossier
             </h2>
           </motion.div>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans max-w-2xl mx-auto">
+            Click or drag corners to flip through an empirical audit dossier generated for an Autonomous B2B Agent thesis. 
+            Real receipts across viability, competitor radar, unit economics, IP clearance, and actionable pivot roadmaps.
+          </p>
+        </div>
+
+        {/* Flippable PageFlip Dossier Container */}
+        <div className="flex justify-center items-center py-4">
+          <div className="w-full max-w-2xl px-2 sm:px-4">
+            <PageFlip className="mx-auto" />
+          </div>
+        </div>
+      </div>
+
+      {/* Part 2: 15-Page Startup Audit 3D Tilt Teaser Card */}
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-8 pt-8 border-t border-border/50">
+        <div className="max-w-xl text-left space-y-3">
+          <div className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-primary px-3 py-1 rounded-full border border-primary/30 bg-primary/5 shadow-xs">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>3D Diagnostic Teaser</span>
+          </div>
+          <h3 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
+            Dynamic 3D Audit Card
+          </h3>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans">
             Move your cursor over the card to test dynamic 3D tilt. Every audit generates empirical scorecards, competitor radar signals, and verbatim user sentiment extracted from 100+ live databases.
           </p>
@@ -521,7 +625,7 @@ export function StartupAuditSection() {
         </div>
       </div>
 
-      {/* Part 2: Interactive Before/After X-Ray Wipe Slider */}
+      {/* Part 3: Interactive Before/After X-Ray Wipe Slider */}
       <div className="space-y-8 pt-8 border-t border-border/50">
         <div className="max-w-3xl mx-auto text-center space-y-3">
           <div className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-muted-foreground px-3 py-1 rounded-full border border-border bg-surface shadow-xs">

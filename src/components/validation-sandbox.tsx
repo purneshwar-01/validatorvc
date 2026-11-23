@@ -58,7 +58,17 @@ function YashiScoreReaction({ score }: { score: number }) {
   );
 }
 
-function ScoreRingAndMeter({ score }: { score: number }) {
+function ScoreRingAndMeter({
+  score,
+  marketDemand,
+  competitiveMoat,
+  unitEconomics,
+}: {
+  score: number;
+  marketDemand?: number;
+  competitiveMoat?: number;
+  unitEconomics?: number;
+}) {
   const isHighRisk = score < 50;
   const isModerate = score >= 50 && score < 75;
   const strokeColor = isHighRisk
@@ -67,70 +77,157 @@ function ScoreRingAndMeter({ score }: { score: number }) {
     ? "text-accent-warning"
     : "text-accent-success";
 
-  // SVG circular ring calculation (radius 24, circumference ~150.8)
-  const radius = 24;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (score / 100) * circumference;
+  const demand = marketDemand ?? Math.min(96, Math.max(25, Math.round(score * 1.05)));
+  const moat = competitiveMoat ?? Math.min(95, Math.max(18, Math.round(score * 0.88)));
+  const economics = unitEconomics ?? Math.min(95, Math.max(22, Math.round(score * 0.94)));
+
+  // 3 Concentric Activity Rings Geometry (Apple Activity Card Pattern)
+  const r1 = 42; // Outer: Market Demand
+  const c1 = 2 * Math.PI * r1;
+  const off1 = c1 * (1 - Math.min(100, demand) / 100);
+
+  const r2 = 32; // Middle: Competitive Moat
+  const c2 = 2 * Math.PI * r2;
+  const off2 = c2 * (1 - Math.min(100, moat) / 100);
+
+  const r3 = 22; // Inner: Unit Economics
+  const c3 = 2 * Math.PI * r3;
+  const off3 = c3 * (1 - Math.min(100, economics) / 100);
 
   return (
-    <div className="w-full space-y-2.5 pt-1">
-      <div className="flex items-center gap-4">
-        {/* Circular SVG Score Ring */}
-        <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
-          <svg className="w-full h-full -rotate-90" viewBox="0 0 60 60">
+    <div className="w-full space-y-3 pt-1">
+      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+        {/* Concentric 3-Ring Activity Rings (Apple Activity Card adapted for Venture Viability) */}
+        <div className="relative w-24 h-24 shrink-0 flex items-center justify-center">
+          <svg className="w-full h-full -rotate-90 overflow-visible" viewBox="0 0 100 100">
+            {/* Ring 1: Market Demand (Outer - Emerald) */}
             <circle
-              cx="30"
-              cy="30"
-              r={radius}
-              className="text-border/60"
+              cx="50"
+              cy="50"
+              r={r1}
+              className="text-emerald-500/15"
               strokeWidth="5"
               stroke="currentColor"
               fill="transparent"
             />
             <circle
-              cx="30"
-              cy="30"
-              r={radius}
-              className={`${strokeColor} transition-[stroke-dashoffset] duration-500 ease-out`}
+              cx="50"
+              cy="50"
+              r={r1}
+              className="text-emerald-500 transition-[stroke-dashoffset] duration-500 ease-out"
               strokeWidth="5"
-              strokeDasharray={circumference}
-              strokeDashoffset={strokeDashoffset}
+              strokeDasharray={c1}
+              strokeDashoffset={off1}
+              strokeLinecap="round"
+              stroke="currentColor"
+              fill="transparent"
+            />
+
+            {/* Ring 2: Competitive Moat (Middle - Indigo) */}
+            <circle
+              cx="50"
+              cy="50"
+              r={r2}
+              className="text-indigo-500/15"
+              strokeWidth="5"
+              stroke="currentColor"
+              fill="transparent"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r={r2}
+              className="text-indigo-500 transition-[stroke-dashoffset] duration-500 ease-out"
+              strokeWidth="5"
+              strokeDasharray={c2}
+              strokeDashoffset={off2}
+              strokeLinecap="round"
+              stroke="currentColor"
+              fill="transparent"
+            />
+
+            {/* Ring 3: Unit Economics (Inner - Amber) */}
+            <circle
+              cx="50"
+              cy="50"
+              r={r3}
+              className="text-amber-500/15"
+              strokeWidth="5"
+              stroke="currentColor"
+              fill="transparent"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r={r3}
+              className="text-amber-500 transition-[stroke-dashoffset] duration-500 ease-out"
+              strokeWidth="5"
+              strokeDasharray={c3}
+              strokeDashoffset={off3}
               strokeLinecap="round"
               stroke="currentColor"
               fill="transparent"
             />
           </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className={`text-sm font-black font-mono tabular-nums leading-none ${strokeColor}`}>
+
+          {/* Centered Composite Score */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span className={`text-base font-black font-mono tabular-nums leading-none ${strokeColor}`}>
               {score}
             </span>
             <span className="text-[8px] font-mono text-muted-foreground leading-none mt-0.5">/100</span>
           </div>
         </div>
 
-        {/* Risk Level & Segmented Meter Bar */}
-        <div className="flex-1 space-y-1">
+        {/* 3 Activity Ring Metrics Legend + Risk Bar */}
+        <div className="flex-1 w-full space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-sans font-semibold text-foreground">
-              {isHighRisk ? "Red-Ocean Risk" : isModerate ? "Moderate Traction Risk" : "High Viability"}
+              {isHighRisk ? "Red-Ocean Risk" : isModerate ? "Moderate Traction Risk" : "High Viability Moat"}
             </span>
             <span className={`text-[10px] font-mono font-bold uppercase ${strokeColor}`}>
               {isHighRisk ? "Caution" : isModerate ? "Feasible" : "Defensible"}
             </span>
           </div>
+
+          {/* 3 Rings Live Breakdown Metrics */}
+          <div className="grid grid-cols-3 gap-2 py-1 text-[11px] font-sans">
+            <div className="flex flex-col">
+              <span className="text-muted-foreground text-[10px] flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span className="truncate">Demand</span>
+              </span>
+              <span className="font-mono tabular-nums font-bold text-foreground mt-0.5">
+                {demand}%
+              </span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-muted-foreground text-[10px] flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
+                <span className="truncate">Moat</span>
+              </span>
+              <span className="font-mono tabular-nums font-bold text-foreground mt-0.5">
+                {moat}%
+              </span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-muted-foreground text-[10px] flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+                <span className="truncate">Economics</span>
+              </span>
+              <span className="font-mono tabular-nums font-bold text-foreground mt-0.5">
+                {economics}%
+              </span>
+            </div>
+          </div>
+
           {/* Segmented Risk Meter Bar */}
-          <div className="w-full h-2 rounded-full bg-muted/80 overflow-hidden flex gap-0.5 p-0.5 border border-border/40">
+          <div className="w-full h-1.5 rounded-full bg-muted/80 overflow-hidden flex gap-0.5 p-0.5 border border-border/40">
             <div className={`h-full rounded-xs transition-all duration-300 ${score < 30 ? "w-[20%] bg-accent-danger animate-pulse" : "w-[20%] bg-accent-danger/40"}`} />
             <div className={`h-full rounded-xs transition-all duration-300 ${score >= 30 && score < 50 ? "w-[20%] bg-rose-500" : score >= 50 ? "w-[20%] bg-rose-500/40" : "w-[20%] bg-muted"}`} />
             <div className={`h-full rounded-xs transition-all duration-300 ${score >= 50 && score < 65 ? "w-[20%] bg-accent-warning" : score >= 65 ? "w-[20%] bg-accent-warning/40" : "w-[20%] bg-muted"}`} />
             <div className={`h-full rounded-xs transition-all duration-300 ${score >= 65 && score < 80 ? "w-[20%] bg-emerald-500/80" : score >= 80 ? "w-[20%] bg-emerald-500/40" : "w-[20%] bg-muted"}`} />
             <div className={`h-full rounded-xs transition-all duration-300 ${score >= 80 ? "w-[20%] bg-accent-success" : "w-[20%] bg-muted"}`} />
-          </div>
-          <div className="flex justify-between text-[9px] font-mono text-muted-foreground pt-0.5">
-            <span>Fatal</span>
-            <span>Fragile</span>
-            <span>Viable</span>
-            <span>Moat</span>
           </div>
         </div>
       </div>
@@ -241,6 +338,18 @@ export function ValidationSandbox() {
     score += pricingIndex * 5; // +0 to +15
     return Math.max(18, Math.min(94, score));
   }, [tamIndex, densityIndex, pricingIndex]);
+
+  const marketDemandVal = React.useMemo(() => {
+    return Math.round(30 + (tamIndex / (tamValues.length - 1)) * 65);
+  }, [tamIndex, tamValues.length]);
+
+  const moatVal = React.useMemo(() => {
+    return Math.round(90 - (densityIndex / (densityValues.length - 1)) * 65);
+  }, [densityIndex, densityValues.length]);
+
+  const economicsVal = React.useMemo(() => {
+    return Math.round(35 + (pricingIndex / (pricingValues.length - 1)) * 55);
+  }, [pricingIndex, pricingValues.length]);
 
   const handleSelectPreset = (preset: PresetIdea) => {
     setIsSimulating(true);
@@ -588,7 +697,12 @@ export function ValidationSandbox() {
                       <YashiScoreReaction score={calculatedScore} />
                     </div>
 
-                    <ScoreRingAndMeter score={calculatedScore} />
+                    <ScoreRingAndMeter
+                      score={calculatedScore}
+                      marketDemand={marketDemandVal}
+                      competitiveMoat={moatVal}
+                      unitEconomics={economicsVal}
+                    />
 
                     <p className="text-xs text-muted-foreground leading-relaxed font-sans pt-1">
                       {calculatedScore >= 75

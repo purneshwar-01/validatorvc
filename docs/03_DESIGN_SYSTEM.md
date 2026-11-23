@@ -228,14 +228,26 @@ All visual and 3D implementations MUST reference these exact verified workspace 
 - **Velocity-Driven Scroll Boost:** Utilizes Framer Motion `useVelocity` + `useSpring` with a dialed-down gentle nudge multiplier during active page scrolling, returning smoothly to base speed.
 - **Container & Hover:** `overflow-hidden w-full mask-gradient-x` (linear fade on left and right edges so content smoothly fades into viewport); pauses smoothly on user hover for effortless brand inspection.
 
-### 5.5 Interactive X-Ray Wipe Slider & Diagnostic Sandbox
+### 5.5 Interactive X-Ray Wipe Slider, PageFlip Dossier & Activity Gauges
+- **Interactive `@kokonutui/page-flip` Dossier (`#solution`):**
+  - Integrated 6-page interactive flippable booklet providing an empirical sample of the 15-page Startup Audit (Cover, Viability Score 84/100, Competitor Cluster, CAC/LTV Breakdown, Patent Clearance, Executive Go/No-Go Verdict).
+  - Custom drag and click page-turning with realistic 3D paper curvature, drop shadow gradients, and high-contrast typography.
 - **Before/After X-Ray Wipe Slider (`#solution`):**
-  - Interactive comparative slider splitting *Generic AI Hype* (superficial compliments, zero citations) against *ValidatorVc Empirical Audit* (cold hard SEC/Reddit/Patent citations, CAC risk, viability score).
-  - Draggable and touch-responsive divider with smooth hover preview.
+  - Interactive comparative slider splitting *Generic AI Hype* (styled as a conversational chat bubble with polite hallucination) against *ValidatorVc Empirical Audit* (crisp Swiss-typography Audit Dossier with cold hard SEC/Reddit/Patent citations, CAC risk, viability score).
+  - Draggable and touch-responsive divider with smooth hover preview and zero raw monospace wall clutter.
+- **`@kokonutui/apple-activity-card` Concentric Activity Rings:**
+  - Integrated into the Validation Sandbox and Sticky Card 03 (`VC-Ready Scorecard`).
+  - Animates 3 live concentric rings on slider adjustments:
+    - Ring 1 (Cyan): Market Demand / TAM Velocity.
+    - Ring 2 (Emerald): Competitive Moat & IP Defensibility.
+    - Ring 3 (Violet): Unit Economics & CAC:LTV Ratio.
+- **`@kokonutui/metric-card` Sparklines:**
+  - Integrated into the Hero In-Laptop Preview and Social Proof founder cards.
+  - Hover-scrubbable SVG micro-sparklines visualizing financial burn, runway velocity, and IP protection trajectories.
 - **Validation Sandbox Reactive Verifications (`validation-sandbox.tsx`):**
   - Live Viability Score (`0–100`) with dynamic formula calculations, responsive badges, and a precision **Score Ring / Risk Meter Bar** for low-score audits (<50).
 - **Sticky Stacked Cards (`stacked-cards.tsx`):**
-  - Step 02 `"Yashi • Scraping 100+ sites"` mini pill enforced with `whitespace-nowrap px-3 py-1` to prevent text truncation across narrow devices.
+  - Right-hand telemetry panels upgraded with interactive activity rings, risk distribution bars, and streaming query badges.
 - **Frame Budget & Navigation Offsets (`emilkowalski/skills`):**
   - Hardened `2.9s` non-blocking preloader with session tracking (`sessionStorage.getItem('validatorvc_intro_seen')`).
   - Pure CSS Radix Accordion `@keyframes accordion-down` and `@keyframes accordion-up` in `src/app/globals.css`.
@@ -246,8 +258,12 @@ All visual and 3D implementations MUST reference these exact verified workspace 
   - Cards across Social Proof, Problem Statement, Validation Sandbox, Sticky Steps, and the Final CTA are styled with clean `#FFFFFF` (light mode) and `#111114` (dark mode) surfaces (`bg-surface`).
   - Crisp neutral `#E4E4E7` / `#27272A` borders (`border-border/80`).
   - No decorative canvas particle waves, cursor-following spotlights, or blue card hover tints, providing a calm, professional Swiss Neo-Grotesque finish.
+- **Problem Card Visual Meter Bars:**
+  - Generic red circle icons eliminated. Each Problem Trap card features an authoritative visual meter bar (Market Saturation, 6-Month Burn decay, AI Sycophancy vs Reality).
+- **Social Proof Outcome Sparklines:**
+  - Generic `"20"` blue square icons eliminated. Each founder testimonial features an outcome micro-sparkline and sharp editorial quote typography.
 - **Pure Monochrome Final CTA Surface:**
-  - Removal of the legacy blue spotlight tint (`bg-primary/10 blur-3xl`) to establish a clean, high-contrast monochrome surface.
+  - Removal of `"Phase 1 Private Beta"` filler pill and redundant bottom pills in favor of clean architectural card framing and inline trust guarantee ("Instant priority queue access · Zero spam guaranteed").
 - **Non-Blocking Yashi Sidekick Pill:**
   - Sized compactly (`max-w-xs`, bottom-5 right-5) with collapsible behavior ensuring it never covers the Final CTA "Get Early Access" button or Sandbox controls.
 

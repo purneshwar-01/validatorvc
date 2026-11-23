@@ -253,13 +253,13 @@ export function retargetMixamoAnimation(
   - `devicePixelRatio` clamped at `Math.min(window.devicePixelRatio, 2)`.
   - On `prefers-reduced-motion: reduce`, pinning and scrubbing are disabled, presenting static frame `1.png` with standard linear scrolling.
 - **7-Step High-Converting Page Architecture:**
-  - **Step 1: Hero (100vh Pinned Laptop Portal):** Single unified GSAP ScrollTrigger timeline pins the 100vh hero while scrubbing frames 1..41, centering the laptop and expanding the in-laptop report card with 3D depth sandwich (watermark positioned on right half behind Yashi's upper shoulders/head, `text-zinc-900/[0.08] dark:text-white/[0.09]`, and clean reload scroll reset to `top: 0`).
-  - **Step 2: Social Proof (#social-proof):** Immediate post-hero trust anchor featuring founder proof cards ($140,000 saved, 6 months runway saved, 100% IP confidentiality) and velocity-accelerated monochrome SVG brand marquee (50s/55s calm base pacing with gentle velocity nudge and hover pause).
-  - **Step 3: Problem Statement (#problem):** Preceded by word-by-word scroll-illuminated statement. The brutal financial and runway cost of building in the dark ($100k+ burned, 6-9 months lost) with `clip-path` curtain reveals.
-  - **Step 4: Solution / Value (#solution):** 15-Page Startup Audit 3D tilt report preview + Interactive Before/After X-Ray Wipe Slider + Interactive Validation Sandbox with parametric sliders and low-score diagnostic meter.
-  - **Step 5: How It Works (#how-it-works):** Sticky Stacked Cards `01: Thesis Stress-Test`, `02: 100+ Live Scrapers`, `03: VC-Ready Scorecard` with dynamic sticky top offsets (`calc(5rem + idx * 1.5rem)`).
+  - **Step 1: Hero (100vh Pinned Laptop Portal):** Single unified GSAP ScrollTrigger timeline pins the 100vh hero while scrubbing frames 1..41, centering the laptop and expanding the in-laptop report card with 3D depth sandwich (watermark positioned on right half behind Yashi's upper shoulders/head, `text-zinc-900/[0.08] dark:text-white/[0.09]`, clean reload scroll reset to `top: 0`, and sleek inline editorial trust strip replacing generic pill badges).
+  - **Step 2: Social Proof (#social-proof):** Immediate post-hero trust anchor featuring founder proof cards ($140,000 saved, 6 months runway saved, 100% IP confidentiality) with `@kokonutui/metric-card` micro-sparklines, and velocity-accelerated monochrome SVG brand marquee (50s/55s calm base pacing with gentle velocity nudge and hover pause).
+  - **Step 3: Problem Statement (#problem):** Preceded by word-by-word scroll-illuminated statement. The brutal financial and runway cost of building in the dark ($100k+ burned, 6-9 months lost) with `clip-path` curtain reveals and custom visual telemetry meters.
+  - **Step 4: Solution / Value (#solution):** 15-Page Startup Audit 3D tilt report preview + `@kokonutui/page-flip` 6-page interactive flippable audit dossier + Swiss-typography Before/After X-Ray Wipe Slider + Interactive Validation Sandbox with `@kokonutui/apple-activity-card` 3-ring live gauges.
+  - **Step 5: How It Works (#how-it-works):** Sticky Stacked Cards `01: Thesis Stress-Test`, `02: 100+ Live Scrapers`, `03: VC-Ready Scorecard` with dynamic sticky top offsets (`calc(5rem + idx * 1.5rem)`) and live activity rings/bars.
   - **Step 6: FAQs (#faq):** Accessible Radix Accordion resolving core founder objections.
-  - **Step 7: Final Benefit-Driven CTA & Footer (#waitlist):** Waitlist conversion form with Turnstile protection and clean footer.
+  - **Step 7: Final Benefit-Driven CTA & Footer (#waitlist):** Waitlist conversion form with Turnstile protection, architectural card framing, and clean footer.
 - **Dynamic Viability Scoring Telemetry:**
   - Score `>= 75` (High Viability): `text-accent-success bg-accent-success/10`.
   - Score `50–74` (Analytical / Medium): `text-accent-warning bg-accent-warning/10`.
@@ -392,3 +392,28 @@ flowchart TD
    Semantic multi-domain neural search extracting structured startup data, funding stages, and pricing tiers.
 3. **Tier 3 (Zero-Cost Resilient Scraper):**
    DuckDuckGo instant search + Jina Reader (`https://r.jina.ai/<url>`) markdown proxy. Requires no browser automation infrastructure and bypasses standard anti-bot firewalls cleanly.
+
+---
+
+### 2.8 Edge Waitlist API & Non-Blocking Notification Pipeline
+
+- **Runtime Specification:**
+  - 100% Cloudflare Edge Runtime (`export const runtime = 'edge';`).
+  - Zero Node-only packages (`nodemailer`, `fs`, `path`).
+- **Bot & Spam Defense:**
+  - **Honeypot Input:** Hidden `website` input field. If filled, the route immediately and silently returns `200 { success: true, message: "Successfully added to waitlist" }` without database writes or email dispatch.
+  - **Cloudflare Turnstile:** Server-side verification via `POST https://challenges.cloudflare.com/turnstile/v0/siteverify` using `process.env.TURNSTILE_SECRET_KEY` and client IP (`cf-connecting-ip` / `x-forwarded-for`). If invalid or missing (when configured in production), requests are rejected with `400 Bad Request`.
+  - **Input Sanitization:** Email normalized to lowercase and validated with strict regex/Zod check. Optional `featureSuggestion` capped at 300 characters. Optional `source` validated as `'hero' | 'cta'`.
+- **Database-First Persistence:**
+  - Inserts record directly into Supabase `public.waitlist` using server-only `process.env.SUPABASE_SERVICE_ROLE_KEY`.
+  - Graceful duplicate handling: Catches Postgres unique violation `23505` (or HTTP 409) and responds with `200 { success: true, message: "You're already on the priority list!" }`.
+- **Non-Blocking Resend Email Notification:**
+  - Dispatched only after successful Supabase write.
+  - Wrapped in an isolated `try/catch` block calling `POST https://api.resend.com/emails` via native `fetch`.
+  - Dual Notification:
+    1. **User Confirmation:** Welcomes founder to ValidatorVc priority queue with proof points.
+    2. **Founder Instant Alert:** Dispatched to `purneshwar.dev@gmail.com` with signup email, timestamp, and source.
+  - Fallback Sender: `ValidatorVc <onboarding@resend.dev>` until domain verification is completed.
+  - Zero-Drop Guarantee: Resend API rate limits or network hiccups never fail a waitlist signup or return errors to the client.
+- **Data Privacy & Leak Prevention:**
+  - Never leak stack traces, database schemas, or environment variable names to client responses. Error responses are sanitized generic messages (`"Unable to process waitlist request. Please try again."`).

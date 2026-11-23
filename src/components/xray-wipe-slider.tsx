@@ -93,45 +93,56 @@ export function XRayWipeSlider() {
         <div className="absolute inset-0 w-full h-full p-6 sm:p-8 flex flex-col justify-between bg-zinc-100/90 dark:bg-zinc-900/90 text-foreground overflow-hidden">
           <div className="space-y-4 max-w-lg">
             {/* Header Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-danger/30 bg-accent-danger/10 text-accent-danger text-xs font-sans font-medium">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-sans font-medium">
               <Bot className="w-3.5 h-3.5" />
               <span>Generic AI Chatbot (Sycophantic Mode)</span>
             </div>
 
-            {/* Simulated Query & Sweet Nothing */}
-            <div className="space-y-2">
-              <span className="text-xs font-mono text-muted-foreground uppercase">User Prompt</span>
-              <p className="text-sm sm:text-base font-semibold text-foreground font-sans">
-                &ldquo;What do you think of my legal AI contract review tool?&rdquo;
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl border border-accent-danger/20 bg-accent-danger/5 space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-accent-danger font-sans">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>AI Output: Enthusiastic Affirmation</span>
+            {/* Conversational Chat Dialogue Bubble Interface */}
+            <div className="space-y-3">
+              {/* User Bubble */}
+              <div className="flex items-start gap-2.5">
+                <div className="w-6 h-6 rounded-full bg-zinc-300 dark:bg-zinc-700 flex items-center justify-center text-[10px] font-sans font-bold text-zinc-700 dark:text-zinc-200 shrink-0">
+                  U
+                </div>
+                <div className="p-3 rounded-2xl rounded-tl-xs bg-zinc-200/80 dark:bg-zinc-800 text-xs sm:text-sm text-foreground font-sans">
+                  &ldquo;What do you think of my legal AI contract review tool?&rdquo;
+                </div>
               </div>
-              <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed font-sans">
-                &ldquo;This is a revolutionary idea! The legal tech market is worth $850 Billion and lawyers spend 70% of their day reviewing contracts. With AI you can save them hours. You should quit your job, build the MVP immediately, and raise venture capital!&rdquo;
-              </p>
+
+              {/* Bot Bubble */}
+              <div className="flex items-start gap-2.5">
+                <div className="w-6 h-6 rounded-full bg-rose-500/20 text-rose-500 flex items-center justify-center shrink-0">
+                  <Bot className="w-3.5 h-3.5" />
+                </div>
+                <div className="p-3.5 rounded-2xl rounded-tl-xs bg-rose-500/10 border border-rose-500/20 text-xs sm:text-sm text-foreground/90 leading-relaxed font-sans space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-rose-500 uppercase tracking-wide">
+                    <Sparkles className="w-3 h-3" />
+                    <span>Enthusiastic Hallucination</span>
+                  </div>
+                  <p>
+                    &ldquo;This is a revolutionary idea! The legal tech market is worth $850B and lawyers spend 70% of their day reviewing contracts. You should quit your job and build the MVP immediately!&rdquo;
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* Fatal Blindspots */}
             <div className="space-y-1.5 pt-1">
-              <span className="text-xs font-sans font-bold text-accent-danger uppercase tracking-wider">
+              <span className="text-xs font-sans font-bold text-rose-500 uppercase tracking-wider">
                 Fatal Blindspots Ignored
               </span>
               <ul className="text-xs space-y-1 text-muted-foreground font-sans">
                 <li className="flex items-center gap-1.5">
-                  <span className="text-accent-danger font-bold">✕</span>
+                  <span className="text-rose-500 font-bold">✕</span>
                   <span>Zero competitor detection (14 identical startups already funded)</span>
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <span className="text-accent-danger font-bold">✕</span>
+                  <span className="text-rose-500 font-bold">✕</span>
                   <span>Zero IP patent clearance (Infringes public 2021 docket claim)</span>
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <span className="text-accent-danger font-bold">✕</span>
+                  <span className="text-rose-500 font-bold">✕</span>
                   <span>Zero CAC/LTV unit economics (Legal CAC &gt; $1,200 vs $49 pricing)</span>
                 </li>
               </ul>
@@ -139,8 +150,8 @@ export function XRayWipeSlider() {
           </div>
 
           <div className="pt-3 border-t border-border/50 text-[11px] font-sans text-muted-foreground flex items-center justify-between">
-            <span>Result: Founder burns $120k on an unviable clone</span>
-            <span className="text-accent-danger font-bold">Viability: 0% Tested</span>
+            <span>Outcome: $120,000 burned on an unviable clone</span>
+            <span className="text-rose-500 font-bold font-mono">Viability: 0% Tested</span>
           </div>
         </div>
 
@@ -153,16 +164,16 @@ export function XRayWipeSlider() {
         >
           <div className="space-y-4 max-w-lg ml-auto text-left">
             {/* Header Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-success/40 bg-accent-success/10 text-accent-success text-xs font-sans font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-sans font-semibold">
               <Database className="w-3.5 h-3.5" />
-              <span>ValidatorVc 100+ Live Database Stream</span>
+              <span>ValidatorVc • 100+ Live Databases Queried</span>
             </div>
 
             {/* Thesis Header */}
             <div className="space-y-1">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-sans font-semibold text-primary uppercase">Empirical Verdict</span>
-                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-accent-danger/10 text-accent-danger border border-accent-danger/20">
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-500 border border-rose-500/20">
                   FATAL COMMODITIZATION
                 </span>
               </div>
@@ -175,7 +186,7 @@ export function XRayWipeSlider() {
             <div className="p-4 rounded-2xl border border-primary/20 bg-primary/5 space-y-2.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-foreground font-sans flex items-center gap-1.5">
-                  <Flame className="w-3.5 h-3.5 text-accent-danger" />
+                  <Flame className="w-3.5 h-3.5 text-rose-500" />
                   Crunchbase / PitchBook Radar
                 </span>
                 <span className="font-mono tabular-nums text-foreground font-bold">14 Clones ($38.5M)</span>
@@ -183,10 +194,10 @@ export function XRayWipeSlider() {
 
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-foreground font-sans flex items-center gap-1.5">
-                  <Scale className="w-3.5 h-3.5 text-accent-warning" />
+                  <Scale className="w-3.5 h-3.5 text-amber-500" />
                   USPTO Patent Infringement
                 </span>
-                <span className="font-mono text-accent-danger font-bold">US Patent #10,482,912</span>
+                <span className="font-mono text-rose-500 font-bold">US Patent #10,482,912</span>
               </div>
 
               <div className="flex items-center justify-between text-xs">
@@ -194,13 +205,13 @@ export function XRayWipeSlider() {
                   <FileSearch className="w-3.5 h-3.5 text-primary" />
                   Unit Economics (CAC vs LTV)
                 </span>
-                <span className="font-mono text-accent-danger font-bold">0.4x Ratio (Underwater)</span>
+                <span className="font-mono text-rose-500 font-bold">0.4x Ratio (Underwater)</span>
               </div>
             </div>
 
             {/* Empirical Recommendation */}
             <div className="space-y-1 pt-1">
-              <span className="text-xs font-sans font-bold text-accent-success uppercase tracking-wider">
+              <span className="text-xs font-sans font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
                 Actionable Pivot Route
               </span>
               <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed font-sans">
@@ -210,7 +221,7 @@ export function XRayWipeSlider() {
           </div>
 
           <div className="pt-3 border-t border-border/50 text-[11px] font-sans text-muted-foreground flex items-center justify-between">
-            <span className="text-accent-success font-semibold flex items-center gap-1">
+            <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Preserved 6 Months Runway
             </span>

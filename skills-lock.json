@@ -14920,6 +14920,13 @@
       "skillPath": "skills/research-prompt/SKILL.md",
       "computedHash": "2729c0a9f13f6e2e0113ec3e025a2702c2d123f64d491e47b0527e8539e250a5"
     },
+    "resend": {
+      "source": "resend/resend-skills",
+      "commit": "063246e39987faebc2608f968ca13a02d994a0d4",
+      "sourceType": "github",
+      "skillPath": "skills/resend/SKILL.md",
+      "computedHash": "5d09dbdf01bc6d640f2340f24069307c53a7b58c6c94c1276932c22c3abc8cb1"
+    },
     "resolving-merge-conflicts": {
       "source": "sickn33/agentic-awesome-skills",
       "sourceType": "github",

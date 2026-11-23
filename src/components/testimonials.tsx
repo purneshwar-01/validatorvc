@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { Quote, CheckCircle2, TrendingUp, ShieldCheck } from "lucide-react";
+import { CheckCircle2, TrendingUp, ShieldCheck } from "lucide-react";
 import { Counter } from "@/components/ui/counter";
 
 interface Testimonial {
@@ -12,6 +12,61 @@ interface Testimonial {
   company: string;
   highlightMetric: string;
   metricLabel: string;
+}
+
+function OutcomeSparkline({ type }: { type: number }) {
+  if (type === 0) {
+    // Capital burn preserved: steep upward curve with peak protection point
+    return (
+      <svg className="w-20 h-7 overflow-visible" viewBox="0 0 100 32" fill="none">
+        <path
+          d="M0 26 Q 30 22, 55 12 T 100 4"
+          className="stroke-accent-success"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M0 26 Q 30 22, 55 12 T 100 4 L 100 32 L 0 32 Z"
+          className="fill-accent-success/10"
+        />
+        <circle cx="100" cy="4" r="2.5" className="fill-accent-success" />
+      </svg>
+    );
+  }
+  if (type === 1) {
+    // 6 Months saved: turnaround from burn slope to steady positive trajectory
+    return (
+      <svg className="w-20 h-7 overflow-visible" viewBox="0 0 100 32" fill="none">
+        <path
+          d="M0 20 Q 35 28, 65 14 T 100 4"
+          className="stroke-primary"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M0 20 Q 35 28, 65 14 T 100 4 L 100 32 L 0 32 Z"
+          className="fill-primary/10"
+        />
+        <circle cx="100" cy="4" r="2.5" className="fill-primary" />
+      </svg>
+    );
+  }
+  // 100% IP clearance: clean confident rise to ceiling
+  return (
+    <svg className="w-20 h-7 overflow-visible" viewBox="0 0 100 32" fill="none">
+      <path
+        d="M0 28 C 35 24, 60 10, 100 4"
+        className="stroke-accent-success"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M0 28 C 35 24, 60 10, 100 4 L 100 32 L 0 32 Z"
+        className="fill-accent-success/10"
+      />
+      <circle cx="100" cy="4" r="2.5" className="fill-accent-success" />
+    </svg>
+  );
 }
 
 const TESTIMONIALS: Testimonial[] = [
@@ -74,13 +129,16 @@ export function Testimonials() {
             className="relative overflow-hidden p-8 rounded-3xl border border-border/80 bg-surface backdrop-blur-md shadow-lg hover:border-foreground/20 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between space-y-6"
           >
             <div className="space-y-4">
-              {/* Highlight Metric Badge */}
-              <div className="flex items-center justify-between">
-                <span className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
-                  <Quote className="w-4 h-4" />
-                </span>
+              {/* Telemetry Micro-Sparkline & Highlight Metric */}
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-col gap-1">
+                  <OutcomeSparkline type={idx} />
+                  <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+                    {idx === 0 ? "Saved Runway" : idx === 1 ? "Pivoted Fast" : "Patent Clear"}
+                  </span>
+                </div>
                 <div className="text-right">
-                  <p className="text-2xl font-black font-mono text-foreground tracking-tight tabular-nums">
+                  <p className="text-2xl sm:text-3xl font-black font-mono text-foreground tracking-tight tabular-nums">
                     {idx === 0 ? (
                       <Counter prefix="$" value={140000} />
                     ) : idx === 1 ? (
