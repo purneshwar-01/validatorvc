@@ -456,8 +456,8 @@ flowchart TD
   - `BREVO_SENDER_EMAIL`: Sender email address registered in Brevo (`purneshwar.dev@gmail.com`).
   - `NEXT_PUBLIC_ASSET_BASE_URL`: Optional custom R2 or CDN asset delivery base URL.
 - **Tier-2 CI/CD & Automated Security Gates:**
-  1. **GitHub CodeQL Analysis (`.github/workflows/codeql.yml`):**
-     - Automated semantic security scanning across JavaScript and TypeScript on push/PR to `main` and `master`.
+  1. **GitHub Security & CI Gate (`.github/workflows/security-ci.yml`):**
+     - Free, private-repo-compatible CI security gate executing `npm ci`, strict TypeScript type-checking (`npx tsc --noEmit`), production vulnerability auditing (`npm audit --omit=dev --audit-level=high`), and secret leak pattern detection across `src/` on push and PR to `main`. Replaces GHAS-gated CodeQL for private repos on GitHub Free tier.
   2. **Supabase Free-Tier Keep-Alive (`.github/workflows/supabase-keepalive.yml`):**
      - Automated cron workflow executing every 3 days (`cron: "0 0 */3 * *"`) via GitHub Actions.
      - Pings `${{ secrets.SUPABASE_URL }}/rest/v1/` with `apikey: ${{ secrets.SUPABASE_ANON_KEY }}` to prevent Supabase's 7-day inactivity project pause on the Free Tier.

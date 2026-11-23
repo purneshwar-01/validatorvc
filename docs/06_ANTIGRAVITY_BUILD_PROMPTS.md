@@ -247,14 +247,15 @@ You are completing Step 6 of Phase 1 for ValidatorVc following @docs/02_TRD_TECH
    - Public: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `NEXT_PUBLIC_ASSET_BASE_URL`.
    - Secrets: `SUPABASE_SERVICE_ROLE_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`.
 3. Tier-2 Security Gate & Automation Workflows:
-   - Automated CodeQL workflow (`.github/workflows/codeql.yml`) for continuous JS/TS AST vulnerability scanning on push/PR.
+   - Automated Security & CI Gate (`.github/workflows/security-ci.yml`) for continuous JS/TS type safety (`npx tsc --noEmit`), production vulnerability auditing (`npm audit --omit=dev --audit-level=high`), and secret pattern detection on push/PR (100% free and private-repo compatible without requiring GitHub Advanced Security).
    - Supabase Keep-Alive automation (`.github/workflows/supabase-keepalive.yml`) executing every 3 days (`cron: "0 0 */3 * *"`) via PostgREST metadata ping to prevent 7-day auto-pause on Supabase Free Tier.
    - Full repository secret scan guaranteeing 0 API keys or `.env.local` files tracked in Git.
 
 ### Verification & Security Gate (Tier 2):
 - `npx @opennextjs/cloudflare build` passes locally with exit code 0.
 - `npx tsc --noEmit` passes with 0 errors.
-- CodeQL workflow committed and syntax-checked.
+- `npm audit --omit=dev --audit-level=high` passes with 0 vulnerabilities.
+- Security & CI workflow committed and syntax-checked.
 - Supabase keepalive cron workflow committed and syntax-checked.
 - Zero secrets or sensitive keys leaked in Git history or tracked files.
 ```

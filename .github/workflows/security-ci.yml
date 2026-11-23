@@ -1,0 +1,53 @@
+name: Security & CI Gate
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  security-and-typecheck:
+    name: Security Audit & Type Safety
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: TypeScript strict verification
+        run: npx tsc --noEmit
+
+      - name: Production dependency security audit
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Secret and API key leak scanner
+        run: |
+          echo "Scanning src/ and repository configuration for hardcoded secrets..."
+
+          # Detect common secret prefixes and sensitive patterns
+          LEAKS=$(grep -rnE "(re_[a-zA-Z0-9]{30,}|xkeysib-[a-zA-Z0-9]{60,}|sbp_[a-zA-Z0-9]{30,}|eyJhbGciOi[a-zA-Z0-9_\-\.]{50,}|sk-[a-zA-Z0-9]{20,})" src/ || true)
+
+          if [ -n "$LEAKS" ]; then
+            echo "::error::Potential hardcoded secrets detected in src/:"
+            echo "$LEAKS"
+            exit 1
+          fi
+
+          # Verify .env.local is not tracked or present
+          if git ls-files --error-unmatch .env.local > /dev/null 2>&1; then
+            echo "::error::.env.local file is tracked in Git! Untrack it immediately."
+            exit 1
+          fi
+
+          echo "Secret scan clean: 0 leaks detected."
