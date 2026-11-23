@@ -1,6 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
 
-
 interface WaitlistRequestBody {
   email?: string;
   featureSuggestion?: string;
