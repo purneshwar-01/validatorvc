@@ -9,6 +9,7 @@ export interface TurnstileWidgetHandle {
 }
 
 interface TurnstileWidgetProps {
+  id?: string;
   onSuccess: (token: string) => void;
   onError?: (error?: unknown) => void;
   onExpire?: () => void;
@@ -19,7 +20,7 @@ export const TurnstileWidget = React.forwardRef<
   TurnstileWidgetHandle,
   TurnstileWidgetProps
 >(function TurnstileWidget(
-  { onSuccess, onError, onExpire, className }: TurnstileWidgetProps,
+  { id, onSuccess, onError, onExpire, className }: TurnstileWidgetProps,
   ref
 ) {
   const { resolvedTheme } = useTheme();
@@ -59,30 +60,35 @@ export const TurnstileWidget = React.forwardRef<
     }
   }, [siteKey]);
 
-  const handleTurnstileError = React.useCallback((err?: unknown) => {
-    if (onErrorRef.current) onErrorRef.current(err);
-    if (
-      typeof window !== "undefined" &&
-      (window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1")
-    ) {
-      onSuccessRef.current("mock-turnstile-token");
-    }
-  }, []);
+  const handleTurnstileError = React.useCallback(
+    (err?: unknown) => {
+      console.error(`[Turnstile] Client verification error (${id || "widget"}):`, err);
+      if (onErrorRef.current) onErrorRef.current(err);
+      if (
+        typeof window !== "undefined" &&
+        (window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1")
+      ) {
+        onSuccessRef.current("mock-turnstile-token");
+      }
+    },
+    [id]
+  );
 
   if (!mounted || !siteKey) {
     return null;
   }
 
   return (
-    <div className={className ?? "empty:hidden"}>
+    <div className={className ?? "my-2 min-h-[65px] flex items-center justify-center w-full"}>
       <Turnstile
         ref={turnstileInstanceRef}
+        id={id || "cf-turnstile-widget"}
         siteKey={siteKey}
         options={{
           theme: resolvedTheme === "dark" ? "dark" : "light",
           size: "flexible",
-          appearance: "interaction-only",
+          appearance: "always",
         }}
         onSuccess={onSuccess}
         onError={handleTurnstileError}

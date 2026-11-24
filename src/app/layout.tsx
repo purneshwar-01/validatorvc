@@ -113,7 +113,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head />
+      <head>
+        <script
+          id="esbuild-name-polyfill"
+          dangerouslySetInnerHTML={{
+            __html: "var __name = function(e) { return e; }; window.__name = __name;",
+          }}
+        />
+      </head>
       <body 
         suppressHydrationWarning 
         className={`${dmSans.variable} ${bricolage.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} min-h-screen flex flex-col font-sans antialiased selection:bg-primary/20 selection:text-primary`}

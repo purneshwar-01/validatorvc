@@ -23,6 +23,7 @@ export function HeroSection() {
   const [loading, setLoading] = React.useState(false);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = React.useState<string | null>(null);
+  const [turnstileError, setTurnstileError] = React.useState<string | null>(null);
   const [honeypot, setHoneypot] = React.useState("");
   const [readyToAnimate, setReadyToAnimate] = React.useState(false);
   const [isInstantReveal, setIsInstantReveal] = React.useState(false);
@@ -33,6 +34,15 @@ export function HeroSection() {
   const handleTurnstileSuccess = React.useCallback((token: string) => {
     setTurnstileToken(token);
     turnstileTokenRef.current = token;
+    setTurnstileError(null);
+  }, []);
+
+  const handleTurnstileError = React.useCallback((err?: unknown) => {
+    const code = err ? String(err) : "error";
+    console.error(`[Hero] Turnstile client error: ${code}`);
+    setTurnstileError(code);
+    setTurnstileToken(null);
+    turnstileTokenRef.current = null;
   }, []);
 
   const handleTurnstileExpire = React.useCallback(() => {
@@ -107,13 +117,27 @@ export function HeroSection() {
       .replace(/^["']|["']$/g, "");
     let token = turnstileTokenRef.current;
 
+    // If Turnstile reported a client error, fail early with code
+    if (turnstileError) {
+      setErrorMsg(`Verification error (${turnstileError}). Please reload or check adblocker.`);
+      turnstileRef.current?.reset();
+      return;
+    }
+
     // If Turnstile site key is configured and token is not ready yet, wait up to 2.5s
     if (siteKey && !token) {
       setLoading(true);
       const start = Date.now();
-      while (!token && Date.now() - start < 2500) {
+      while (!token && !turnstileError && Date.now() - start < 2500) {
         await new Promise((resolve) => setTimeout(resolve, 200));
         token = turnstileTokenRef.current;
+      }
+
+      if (turnstileError) {
+        setLoading(false);
+        setErrorMsg(`Verification error (${turnstileError}). Please reload or check adblocker.`);
+        turnstileRef.current?.reset();
+        return;
       }
 
       if (!token) {
@@ -602,12 +626,14 @@ export function HeroSection() {
                     </button>
                   </form>
 
-                  {/* Cloudflare Turnstile Verification Widget (Interaction-Only) */}
+                  {/* Cloudflare Turnstile Verification Widget */}
                   <TurnstileWidget
                     ref={turnstileRef}
+                    id="hero-turnstile"
                     onSuccess={handleTurnstileSuccess}
+                    onError={handleTurnstileError}
                     onExpire={handleTurnstileExpire}
-                    className="empty:hidden"
+                    className="my-2 min-h-[65px] flex items-center justify-center w-full"
                   />
 
                   {errorMsg && (
