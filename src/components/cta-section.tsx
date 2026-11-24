@@ -3,7 +3,7 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, AlertCircle, Loader2 } from "lucide-react";
-import { TurnstileWidget } from "./turnstile-widget";
+import { TurnstileWidget, type TurnstileWidgetHandle } from "./turnstile-widget";
 
 export function CtaSection() {
   const [email, setEmail] = React.useState("");
@@ -14,12 +14,17 @@ export function CtaSection() {
   const [turnstileToken, setTurnstileToken] = React.useState<string | null>(null);
   const [honeypot, setHoneypot] = React.useState("");
 
+  const turnstileRef = React.useRef<TurnstileWidgetHandle | null>(null);
+  const turnstileTokenRef = React.useRef<string | null>(null);
+
   const handleTurnstileSuccess = React.useCallback((token: string) => {
     setTurnstileToken(token);
+    turnstileTokenRef.current = token;
   }, []);
 
   const handleTurnstileExpire = React.useCallback(() => {
     setTurnstileToken(null);
+    turnstileTokenRef.current = null;
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -29,6 +34,38 @@ export function CtaSection() {
       setErrorMsg("Please enter a valid founder email address.");
       return;
     }
+
+    const siteKey = (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "")
+      .trim()
+      .replace(/^["']|["']$/g, "");
+    let token = turnstileTokenRef.current;
+
+    // If Turnstile site key is configured and token is not ready yet, wait up to 2.5s
+    if (siteKey && !token) {
+      setLoading(true);
+      const start = Date.now();
+      while (!token && Date.now() - start < 2500) {
+        await new Promise((resolve) => setTimeout(resolve, 200));
+        token = turnstileTokenRef.current;
+      }
+
+      if (!token) {
+        setLoading(false);
+        setErrorMsg("Security check pending. Please complete the verification check.");
+        turnstileRef.current?.reset();
+        return;
+      }
+    }
+
+    const finalToken =
+      token || (process.env.NODE_ENV !== "production" ? "mock-turnstile-token" : "");
+
+    if (!finalToken) {
+      setErrorMsg("Please complete the security check to continue.");
+      turnstileRef.current?.reset();
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -38,7 +75,7 @@ export function CtaSection() {
         body: JSON.stringify({
           email: email.trim(),
           source: "cta",
-          turnstileToken: turnstileToken || "mock-turnstile-token",
+          turnstileToken: finalToken,
           website: honeypot,
         }),
       });
@@ -46,6 +83,9 @@ export function CtaSection() {
       const data = await res.json();
       if (!res.ok || !data.success) {
         setErrorMsg(data.message || "Failed to join waitlist. Please try again.");
+        setTurnstileToken(null);
+        turnstileTokenRef.current = null;
+        turnstileRef.current?.reset();
       } else {
         setSubmitted(true);
         if (data.duplicate) {
@@ -54,6 +94,9 @@ export function CtaSection() {
       }
     } catch {
       setErrorMsg("Connection error. Please try again.");
+      setTurnstileToken(null);
+      turnstileTokenRef.current = null;
+      turnstileRef.current?.reset();
     } finally {
       setLoading(false);
     }
@@ -141,6 +184,7 @@ export function CtaSection() {
 
                 {/* Cloudflare Turnstile Verification Widget (Interaction-Only) */}
                 <TurnstileWidget
+                  ref={turnstileRef}
                   onSuccess={handleTurnstileSuccess}
                   onExpire={handleTurnstileExpire}
                   className="empty:hidden"

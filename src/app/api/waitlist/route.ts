@@ -26,25 +26,46 @@ async function hashIp(ip: string): Promise<string> {
  * Verify Cloudflare Turnstile token server-side via official siteverify endpoint.
  */
 async function verifyTurnstile(token: string | undefined, ip: string): Promise<boolean> {
-  const secretKey = process.env.TURNSTILE_SECRET_KEY;
+  const rawSecret = process.env.TURNSTILE_SECRET_KEY;
+  // Sanitize TURNSTILE_SECRET_KEY to remove accidental surrounding quotes or whitespace
+  const secretKey = rawSecret ? rawSecret.trim().replace(/^["']|["']$/g, "") : "";
+  const cleanToken = token ? token.trim().replace(/^["']|["']$/g, "") : "";
+  const isDev = process.env.NODE_ENV !== "production";
 
   // In local development or staging without configured Turnstile, allow mock tokens
   if (!secretKey) {
-    return process.env.NODE_ENV !== "production";
+    if (!isDev) {
+      console.error("[Turnstile] TURNSTILE_SECRET_KEY is not configured in production.", {
+        hasSecretKey: false,
+        hasToken: Boolean(cleanToken),
+      });
+    }
+    return isDev;
   }
 
   // Allow explicit mock token during non-production and automated testing
-  if (token === "mock-turnstile-token") {
-    return true;
+  if (cleanToken === "mock-turnstile-token") {
+    if (isDev) {
+      return true;
+    }
+    console.error("[Turnstile] Mock token rejected in production environment.", {
+      hasSecretKey: true,
+      hasToken: true,
+    });
+    return false;
   }
 
-  if (!token) {
+  if (!cleanToken) {
+    console.error("[Turnstile] Verification failed: missing token from client.", {
+      hasSecretKey: true,
+      hasToken: false,
+    });
     return false;
   }
 
   const formData = new URLSearchParams();
   formData.append("secret", secretKey);
-  formData.append("response", token);
+  formData.append("response", cleanToken);
   if (ip) {
     formData.append("remoteip", ip);
   }
@@ -59,13 +80,45 @@ async function verifyTurnstile(token: string | undefined, ip: string): Promise<b
     });
 
     if (!res.ok) {
+      console.error("[Turnstile] siteverify HTTP non-200 response:", {
+        status: res.status,
+        statusText: res.statusText,
+        hasSecretKey: Boolean(secretKey),
+        hasToken: Boolean(cleanToken),
+      });
       return false;
     }
 
-    const outcome = (await res.json()) as { success?: boolean };
-    return outcome.success === true;
+    const outcome = (await res.json()) as {
+      success?: boolean;
+      "error-codes"?: string[];
+      challenge_ts?: string;
+      hostname?: string;
+      action?: string;
+      cdata?: string;
+    };
+
+    const siteverifySuccess = outcome.success === true;
+    const errorCodes = outcome["error-codes"] || [];
+
+    if (!siteverifySuccess) {
+      console.error("[Turnstile] Verification failed:", {
+        hasSecretKey: Boolean(secretKey),
+        secretLength: secretKey.length,
+        hasToken: Boolean(cleanToken),
+        siteverifySuccess,
+        errorCodes,
+        hostname: outcome.hostname,
+      });
+    }
+
+    return siteverifySuccess;
   } catch (error) {
-    console.error("Turnstile verification connection error:", error);
+    console.error("[Turnstile] Verification connection error:", {
+      hasSecretKey: Boolean(secretKey),
+      hasToken: Boolean(cleanToken),
+      error: error instanceof Error ? error.message : String(error),
+    });
     return false;
   }
 }
@@ -74,8 +127,10 @@ async function verifyTurnstile(token: string | undefined, ip: string): Promise<b
  * Create isolated Supabase service-role client for edge route operations.
  */
 function getSupabaseClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/^["']|["']$/g, "");
+  const serviceKey = (
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  )?.trim().replace(/^["']|["']$/g, "");
 
   if (!url || !serviceKey) {
     return null;
