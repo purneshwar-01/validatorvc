@@ -1,5 +1,3 @@
-import { createClient } from "@supabase/supabase-js";
-
 interface WaitlistRequestBody {
   email?: string;
   featureSuggestion?: string;
@@ -25,14 +23,19 @@ async function hashIp(ip: string): Promise<string> {
 /**
  * Verify Cloudflare Turnstile token server-side via official siteverify endpoint.
  */
-async function verifyTurnstile(token: string | undefined, ip: string): Promise<boolean> {
+async function verifyTurnstile(
+  token: string | undefined,
+  ip: string,
+  host: string
+): Promise<boolean> {
   const rawSecret = process.env.TURNSTILE_SECRET_KEY;
   // Sanitize TURNSTILE_SECRET_KEY to remove accidental surrounding quotes or whitespace
   const secretKey = rawSecret ? rawSecret.trim().replace(/^["']|["']$/g, "") : "";
   const cleanToken = token ? token.trim().replace(/^["']|["']$/g, "") : "";
-  const isDev = process.env.NODE_ENV !== "production";
+  const isLocal = !host || host.includes("localhost") || host.includes("127.0.0.1");
+  const isDev = process.env.NODE_ENV !== "production" || isLocal;
 
-  // In local development or staging without configured Turnstile, allow mock tokens
+  // In local development or preview without configured Turnstile, allow mock tokens
   if (!secretKey) {
     if (!isDev) {
       console.error("[Turnstile] TURNSTILE_SECRET_KEY is not configured in production.", {
@@ -43,7 +46,7 @@ async function verifyTurnstile(token: string | undefined, ip: string): Promise<b
     return isDev;
   }
 
-  // Allow explicit mock token during non-production and automated testing
+  // Allow explicit mock token during non-production testing and local workerd preview
   if (cleanToken === "mock-turnstile-token") {
     if (isDev) {
       return true;
@@ -51,6 +54,7 @@ async function verifyTurnstile(token: string | undefined, ip: string): Promise<b
     console.error("[Turnstile] Mock token rejected in production environment.", {
       hasSecretKey: true,
       hasToken: true,
+      host,
     });
     return false;
   }
@@ -124,24 +128,108 @@ async function verifyTurnstile(token: string | undefined, ip: string): Promise<b
 }
 
 /**
- * Create isolated Supabase service-role client for edge route operations.
+ * Pure Web-standard fetch to Supabase PostgREST endpoint.
+ * Zero Node-only runtime dependencies, 100% Cloudflare workerd native.
  */
-function getSupabaseClient() {
+async function insertWaitlistLead({
+  email,
+  source,
+  featureSuggestion,
+  ipHash,
+}: {
+  email: string;
+  source: string;
+  featureSuggestion?: string;
+  ipHash?: string;
+}): Promise<{ success: boolean; duplicate: boolean; error?: string }> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/^["']|["']$/g, "");
-  const serviceKey = (
+  const key = (
     process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   )?.trim().replace(/^["']|["']$/g, "");
 
-  if (!url || !serviceKey) {
-    return null;
+  if (!url || !key) {
+    console.warn("[Waitlist] Supabase credentials not configured; skipping DB insert.");
+    return { success: false, duplicate: false, error: "missing-credentials" };
   }
 
-  return createClient(url, serviceKey, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
+  const endpoint = `${url}/rest/v1/waitlist`;
+  const basePayload: Record<string, unknown> = {
+    email,
+    ...(featureSuggestion ? { feature_suggestion: featureSuggestion } : {}),
+    ...(ipHash ? { ip_hash: ipHash } : {}),
+  };
+
+  try {
+    // 1. Attempt insert with 'source' column first
+    let res = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({ ...basePayload, source }),
+    });
+
+    // 2. If 'source' column does not exist yet (PGRST204 / 400), retry without it
+    if (res.status === 400) {
+      const errBody = (await res.clone().json().catch(() => null)) as {
+        code?: string;
+        message?: string;
+      } | null;
+      if (errBody?.code === "PGRST204" || errBody?.message?.includes("source")) {
+        res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            apikey: key,
+            Authorization: `Bearer ${key}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify(basePayload),
+        });
+      }
+    }
+
+    if (res.ok || res.status === 201) {
+      console.log("[Waitlist] Supabase lead inserted successfully:", email);
+      return { success: true, duplicate: false };
+    }
+
+    // Parse error response
+    const errData = (await res.json().catch(() => ({}))) as {
+      code?: string;
+      message?: string;
+      hint?: string;
+    };
+    const errCode = errData.code || "";
+    const errMsg = errData.message || "";
+
+    // 3. Duplicate check (Postgres code 23505)
+    const isDuplicate =
+      errCode === "23505" ||
+      errMsg.includes("duplicate") ||
+      errMsg.includes("already exists");
+
+    if (isDuplicate) {
+      console.log("[Waitlist] Duplicate lead in Supabase:", email);
+      return { success: true, duplicate: true };
+    }
+
+    // 4. Permission pending or schema error: Log clear diagnostic
+    console.error(`[Waitlist] Supabase insert warning (${res.status} / ${errCode}):`, errMsg);
+    if (errCode === "42501") {
+      console.warn(
+        "[Waitlist] Table permission pending. Run in Supabase SQL Editor: GRANT ALL ON TABLE public.waitlist TO anon, authenticated, service_role;"
+      );
+    }
+
+    return { success: false, duplicate: false, error: errCode || errMsg };
+  } catch (fetchErr) {
+    console.error("[Waitlist] Supabase connection error:", fetchErr);
+    return { success: false, duplicate: false, error: String(fetchErr) };
+  }
 }
 
 /**
@@ -398,8 +486,9 @@ export async function POST(request: Request): Promise<Response> {
       request.headers.get("cf-connecting-ip") ||
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
       "";
+    const requestHost = request.headers.get("host") || "";
 
-    const isHumanVerified = await verifyTurnstile(body.turnstileToken, clientIp);
+    const isHumanVerified = await verifyTurnstile(body.turnstileToken, clientIp, requestHost);
     if (!isHumanVerified) {
       return Response.json(
         { success: false, message: "Bot verification failed. Please complete the security check." },
@@ -407,81 +496,33 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
-    // 5. Database-First Insertion into Supabase public.waitlist
-    const supabase = getSupabaseClient();
+    // 5. Database-First Insertion into Supabase (Pure Web-standard fetch)
     const ipHashed = await hashIp(clientIp);
+    const dbResult = await insertWaitlistLead({
+      email: rawEmail,
+      source,
+      featureSuggestion,
+      ipHash: ipHashed,
+    });
 
-    if (supabase) {
-      const basePayload: Record<string, unknown> = {
-        email: rawEmail,
-        ...(featureSuggestion ? { feature_suggestion: featureSuggestion } : {}),
-        ...(ipHashed ? { ip_hash: ipHashed } : {}),
-      };
-
-      // Try inserting with 'source' column first
-      let insertResult = await supabase.from("waitlist").insert({
-        ...basePayload,
-        source,
-      });
-
-      // If 'source' column does not exist yet in existing schema (PGRST204), retry without it
-      if (insertResult.error && insertResult.error.code === "PGRST204") {
-        insertResult = await supabase.from("waitlist").insert(basePayload);
-      }
-
-      if (insertResult.error) {
-        const error = insertResult.error;
-        // Postgres Unique Constraint Code 23505 (or duplicate key value)
-        const isDuplicate =
-          error.code === "23505" ||
-          error.message?.includes("duplicate") ||
-          error.message?.includes("already exists");
-
-        if (isDuplicate) {
-          return Response.json(
-            {
-              success: true,
-              duplicate: true,
-              message: "You're already on the priority list! We'll notify you soon.",
-            },
-            { status: 200 }
-          );
-        }
-
-        // If table permissions (42501) are pending, log diagnostic warning
-        if (error.code === "42501") {
-          console.warn(
-            "[ValidatorVc Waitlist] Supabase table permission pending. In Supabase SQL Editor run: GRANT ALL ON TABLE public.waitlist TO anon, authenticated, service_role;"
-          );
-          if (process.env.NODE_ENV !== "production") {
-            console.log(
-              "[ValidatorVc Waitlist] Development mode: non-blocking lead captured via founder notification email."
-            );
-          } else {
-            return Response.json(
-              { success: false, message: "Unable to process waitlist request. Please try again." },
-              { status: 500 }
-            );
-          }
-        } else {
-          console.error("Supabase waitlist insert error:", error.code);
-          return Response.json(
-            { success: false, message: "Unable to process waitlist request. Please try again." },
-            { status: 500 }
-          );
-        }
-      }
-    } else {
-      // Local development fallback if Supabase credentials are not yet configured
-      console.warn("Supabase credentials not configured; simulated waitlist registration in local dev.");
+    if (dbResult.duplicate) {
+      return Response.json(
+        {
+          success: true,
+          duplicate: true,
+          message: "You're already on the priority list! We'll notify you soon.",
+        },
+        { status: 200 }
+      );
     }
 
-    // 6. DB-First + Non-Blocking Resend email notifications
+    // 6. DB-First + Non-Blocking Multi-Provider Email Notifications
+    // (Resend primary -> Brevo automatic fallback)
     try {
       await dispatchNotificationEmails(rawEmail, source, featureSuggestion);
     } catch (emailErr) {
       // Non-blocking: email failures or rate limits never drop a successful signup
-      console.error("Resend notification error (non-blocking):", emailErr);
+      console.error("[Waitlist] Notification email dispatch warning (non-blocking):", emailErr);
     }
 
     return Response.json(

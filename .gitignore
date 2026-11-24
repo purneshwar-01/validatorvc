@@ -26,6 +26,8 @@ yarn-error.log*
 .env
 .env*.local
 .env.*
+.dev.vars
+.dev.vars.*
 !.env.example
 
 # cloudflare & open-next
